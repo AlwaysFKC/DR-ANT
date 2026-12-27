@@ -1,0 +1,51 @@
+sanity: all open -> Dmax = 5.34 dBi (theory 5.16), Zin = 34.8+20.7j
+
+state set A: short/open/+50j/-50j: 192/4096 configs with return loss > 6 dB
+  beam   0 deg: max realized gain  9.24 dBi
+  beam  60 deg: max realized gain  9.24 dBi
+  beam 120 deg: max realized gain  9.24 dBi
+  beam 180 deg: max realized gain  9.24 dBi
+  beam 240 deg: max realized gain  9.24 dBi
+  beam 300 deg: max realized gain  9.24 dBi
+  beam/null separation  60 deg: best G_beam - G_null = min  11.7 / median  12.3 / max  12.8 dB
+  beam/null separation  90 deg: best G_beam - G_null = min  14.4 / median  14.8 / max  15.1 dB
+  beam/null separation 120 deg: best G_beam - G_null = min  15.3 / median  15.9 / max  16.4 dB
+  beam/null separation 180 deg: best G_beam - G_null = min  14.8 / median  17.2 / max  19.5 dB
+
+state set B: short/open/+25j/-100j: 1040/4096 configs with return loss > 6 dB
+  beam   0 deg: max realized gain  9.55 dBi
+  beam  60 deg: max realized gain  9.55 dBi
+  beam 120 deg: max realized gain  9.55 dBi
+  beam 180 deg: max realized gain  9.55 dBi
+  beam 240 deg: max realized gain  9.55 dBi
+  beam 300 deg: max realized gain  9.55 dBi
+  beam/null separation  60 deg: best G_beam - G_null = min  20.0 / median  20.7 / max  21.3 dB
+  beam/null separation  90 deg: best G_beam - G_null = min  22.4 / median  23.1 / max  23.7 dB
+  beam/null separation 120 deg: best G_beam - G_null = min  24.4 / median  25.0 / max  25.7 dB
+  beam/null separation 180 deg: best G_beam - G_null = min  22.5 / median  24.6 / max  26.7 dB
+
+state set C: +100j/+30j/-30j/-100j: 394/4096 configs with return loss > 6 dB
+  beam   0 deg: max realized gain  9.10 dBi
+  beam  60 deg: max realized gain  9.10 dBi
+  beam 120 deg: max realized gain  9.10 dBi
+  beam 180 deg: max realized gain  9.10 dBi
+  beam 240 deg: max realized gain  9.10 dBi
+  beam 300 deg: max realized gain  9.10 dBi
+  beam/null separation  60 deg: best G_beam - G_null = min  15.0 / median  18.0 / max  21.1 dB
+  beam/null separation  90 deg: best G_beam - G_null = min  15.7 / median  19.6 / max  23.5 dB
+  beam/null separation 120 deg: best G_beam - G_null = min  17.6 / median  20.8 / max  24.0 dB
+  beam/null separation 180 deg: best G_beam - G_null = min  17.6 / median  21.5 / max  25.5 dB
+
+continuous reactance (-150..150 j ohm), best G_beam - G_null (dB):
+  separation  60 deg:  31.4 dB
+  separation  90 deg:  31.4 dB
+  separation 120 deg:  30.6 dB
+  separation 180 deg:  33.7 dB
+
+set B beam statistics (best-gain config per direction):
+  beam   0: peak 9.6 dBi, HPBW 111 deg, front/back 12.0 dB, min -7.6 dBi
+  beam  60: peak 9.6 dBi, HPBW 111 deg, front/back 12.0 dB, min -7.6 dBi
+  beam 120: peak 9.6 dBi, HPBW 111 deg, front/back 12.0 dB, min -7.6 dBi
+  beam 180: peak 9.6 dBi, HPBW 111 deg, front/back 12.0 dB, min -7.6 dBi
+  beam 240: peak 9.6 dBi, HPBW 111 deg, front/back 12.0 dB, min -7.6 dBi
+  beam 300: peak 9.6 dBi, HPBW 111 deg, front/back 12.0 dB, min -7.6 dBi
