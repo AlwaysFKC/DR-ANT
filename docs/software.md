@@ -22,7 +22,7 @@ El IDE de Arduino también trae el núcleo de ESP32, pero ahí no se controla la
 | Python 3.12, uv, NumPy, SciPy, Matplotlib | modelos, escena, figuras |
 | **PyNEC 2.4 (NEC-2, método de momentos)** | `sim/espar_nec.py`, `sim/espar_design.py`: antena completa con tierra en malla de hilos y faldón |
 | pypdf, BeautifulSoup, PyMuPDF | extracción de texto de las referencias y revisión del PDF |
-| python-docx y MS Word (por COM) | `proposal/build_proposal.py` genera el DOCX y el PDF, y cuenta páginas |
+| python-docx y MS Word (por COM) | `proposal/build.py` genera el DOCX y el PDF y verifica páginas, fuente, tamaño y presupuesto |
 
 ## Lo que necesitas instalar tú, y cuándo
 

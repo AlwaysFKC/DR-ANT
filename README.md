@@ -13,7 +13,7 @@ DR-ANT (Dual-Role ANTenna) es una ESPAR de 7 monopolos y un solo puerto, con con
 
 | Hito | Fecha | Estado |
 |---|---|---|
-| Propuesta de 4 págs y carta del mentor | **2026-12-31, 23:59 GMT-10** (2027-01-01, 04:59 en Colombia) | borrador listo en `proposal/` (4 págs, TNR 12). Falta: datos de portada, revisión, carta firmada |
+| Propuesta de 4 págs y carta del mentor | **2026-12-31, 23:59 GMT-10** (2027-01-01, 04:59 en Colombia) | borrador en `proposal/out/DR-ANT_proposal.pdf` (4 págs, TNR 12, verificado por `build.py`). Falta: portada en `team.json`, revisión, carta firmada |
 | Semifinalistas | 2027-01-22 | |
 | Entrega final | 2027-05-24 | |
 | Simposio, Kioto | 2027-06-20 a 25 | |
@@ -22,7 +22,7 @@ DR-ANT (Dual-Role ANTenna) es una ESPAR de 7 monopolos y un solo puerto, con con
 
 | Ruta | Contenido |
 |---|---|
-| `proposal/DR-ANT_proposal.pdf` | **Borrador de la propuesta** (se regenera con `proposal/build_proposal.py`) |
+| `proposal/` | **Propuesta**: texto en `content.md`, portada en `team.json`, PDF en `out/`. Guía y lista de envío en `proposal/README.md` |
 | `docs/fundamentos.md` | Lo que hay que saber: ESPAR, tierra finita, conmutadores, CSI, micro-Doppler, ESP32 |
 | `docs/evaluacion.md` | Evaluación de la idea original contra los criterios |
 | `docs/carta-mentor-plantilla.md` | Plantilla de la carta del mentor |
@@ -39,7 +39,7 @@ uv pip install --python .venv\Scripts\python.exe numpy scipy matplotlib PyNEC py
 .venv\Scripts\python.exe sim\espar_design.py     # NEC-2: diseño y libro de códigos (~2 min)
 .venv\Scripts\python.exe sim\isac_scene.py       # escena: Pareto y rotor
 .venv\Scripts\python.exe sim\proposal_figs.py    # figuras
-.venv\Scripts\python.exe proposal\build_proposal.py   # DOCX + PDF (requiere MS Word)
+.venv\Scripts\python.exe proposal\build.py       # DOCX + PDF + verificación de reglas (requiere MS Word)
 ```
 
 ## Convenciones

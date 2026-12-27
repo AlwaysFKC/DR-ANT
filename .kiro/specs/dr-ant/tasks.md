@@ -40,10 +40,11 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 - [x] **T1.2** Equipo: 2 estudiantes de pregrado.
 - [ ] **T1.3** Carta del mentor (**hoy**). Confirmar que el mentor es miembro de **AP-S** (no solo de IEEE) y obtener su número. La carta firmada debe incluir: acuerdo de supervisar, el trabajo lo hacen los estudiantes, compromiso de adelantar costos iniciales si hace falta, seguimiento regular, número de membresía y verificación de que los dos son estudiantes. Plantilla en `docs/carta-mentor-plantilla.md`.
 - [x] **T1.4a** Diseño simulado: NEC (antena) y escena (ISAC). `sim/`.
-- [ ] **T1.4b** Borrador en inglés de la propuesta (`proposal/`). Revisión del equipo y del mentor.
+- [x] **T1.4b** Borrador en inglés de la propuesta: texto en `proposal/content.md`, construcción y verificación en `proposal/build.py`.
+- [ ] **T1.4c** Revisión del borrador por el equipo y el mentor (lista en `proposal/README.md`).
 - [ ] **T1.5** Confirmar precios de la lista de materiales con los proveedores reales de Colombia (envío incluido). `docs/bom.md`.
-- [ ] **T1.6** Nombre del equipo, universidad, nombres y correos en la portada.
-- [ ] **T1.7** Generar el PDF, verificar 4 páginas y Times New Roman 12 pt, y subirlo con la carta en Wizehive. Guardar el acuse.
+- [ ] **T1.6** Completar la portada en `proposal/team.json`: compañero, universidad, país, mentor y número AP-S.
+- [ ] **T1.7** Ejecutar `proposal/build.py --final` (debe decir READY FOR SUBMISSION) y subir el PDF y la carta en Wizehive. Guardar el acuse.
 
 **Puerta G1:** PDF de ≤ 4 páginas, toda cifra con fuente o marcada como simulada u objetivo, carta firmada con número AP-S.
 
