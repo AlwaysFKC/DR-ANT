@@ -8,3 +8,6 @@ proposal/out/preview/
 data/cache/
 .pytest_cache/
 .hypothesis/
+sim/out/ems/work/
+sim/out/ems_*.log
+sim/out/ems/*.npz.tmp

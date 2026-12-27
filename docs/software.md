@@ -70,6 +70,15 @@ Estimación para la ESPAR (T2.1), a confirmar:
 - **Número de corridas:** con la geometría ideal (simetría de 60°) bastan **2**, una con el puerto central excitado y otra con un parásito. Las demás columnas de la matriz S y los patrones salen por rotación. Si las pistas de control rompen la simetría, se necesitan las 7.
 - Correr de noche y sin otras aplicaciones pesadas abiertas.
 
+### Agregado el 2026-12-28 en `.venv` (Python 3.12)
+
+| Paquete | Uso |
+|---|---|
+| pytest, hypothesis | pruebas (`python -m pytest`, 60 pruebas) |
+| pyserial | `dr_ant/serialrx.py`, `tools/capture.py` |
+| PySide6, pyqtgraph | `dashboard/` |
+| **ziglang** | trae `zig cc`, un compilador de C que se usa para compilar y ejecutar en el PC las pruebas del firmware (`tests/test_firmware_host.py`). No hay otro compilador de C instalado en este equipo |
+
 ## Lo que falta instalar, y cuándo
 
 | Software | Para qué | Cuándo |

@@ -10,6 +10,34 @@ Para retomar el trabajo si se cierra la conversación. Cada prompt va en un bloq
 
 ---
 
+## Qué prompts cambiaron tras el avance del 28 de diciembre
+
+El código de varias tareas ya existe (ver `continuidad/contexto.md` §5.3). Estos prompts **ya no deben pedir crear** lo que existe: P11, P12, P30 a P34 y P50. Use en su lugar estas variantes.
+
+### P11b Compilar y depurar el firmware con la placa (T0.2)
+
+```text
+Sigue las reglas de P00. Ya existe firmware/csi-probe/ (protocolo y control de antena verificados en el PC; capture.c y serial_out.c sin compilar). Con ESP-IDF 5.5 instalado: compila (idf.py set-target esp32s3, build), corrige los errores de compilación sin cambiar el protocolo (firmware/PROTOCOL.md), y ayúdame a grabarlo y a comprobar, con tools/capture.py, la lista de verificaciones de firmware/csi-probe/README.md: CSI en WIFI_MODE_NULL (o en STA sin conectar), número de secuencia desde info->hdr, tasa real y contadores drop_queue/drop_serial. Registra cada resultado en docs/medidas/f0-tasa-ganancia.md. Si hay que tocar protocol.c, regenera los vectores con tools/gen_vectors.py y corre pytest.
+```
+
+### P12b Primera captura real (T0.3)
+
+```text
+Sigue las reglas de P00. Tengo el firmware grabado. Guíame para la primera sesión con tools/traffic_gen.py (portátil por Ethernet, celular como destino) y tools/capture.py, primero con --gain auto y luego con --gain force. Después analiza los .npz en data/f0/ (tasa por el reloj del dispositivo, jitter, pérdida por secuencia, desviación de amplitud por subportadora, estadística de peine sin blanco con dr_ant.sense.CombDetector), compara con los supuestos de sim/isac_scene.py y escribe docs/medidas/f0-tasa-ganancia.md.
+```
+
+### P31b Modo comunicación con hardware real (T5.2)
+
+```text
+Sigue las reglas de P00. dr_ant/comm.py ya funciona en simulación (continuidad/contexto.md §5.3). Conéctalo al receptor real: crea un script tools/run_comm.py que use dr_ant.serialrx.SerialReceiver con el firmware dr-ant-rx y los patrones medidos (sim/out/ppcc_patterns.npz, o los de E2 cuando existan), mida SIR y pérdida de tramas con y sin adaptación, y guarde los resultados en data/e4/. Añade BLE pasivo en el firmware solo si no compromete el protocolo existente.
+```
+
+### P50b Panel con el receptor real (T6.1)
+
+```text
+Sigue las reglas de P00. dashboard/ ya existe con SimBackend (dashboard/backend.py). Crea un RealBackend con la misma salida de tick() que usa dr_ant.serialrx.SerialReceiver, el supervisor y los patrones calibrados; añade --port a dashboard/app.py, un modo de grabación y uno de reproducción de sesiones (plan B de la demo), y sincroniza las casillas de la barra con los flags del backend. Mantén la etiqueta "Simulated room" solo cuando la fuente sea simulada.
+```
+
 ## Prompts base
 
 ### P00 Arranque de sesión (siempre el primero)

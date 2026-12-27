@@ -51,7 +51,7 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 ## F0. Viabilidad (antes del 22 de enero, con presupuesto propio de ~US$70)
 
 - [ ] **T0.1** Comprar un ESP32-S3-DevKitC-1U, un motor sin escobillas con ESC y probador de servo, y una hélice de carbono de 10".
-- [ ] **T0.2** Firmware de captura pasiva: `WIFI_MODE_NULL`, promiscuo, CSI y marca de tiempo. Tráfico generado por un portátil que hace streaming por el router. Medir paquetes por segundo, jitter y pérdidas durante 10 min. Registrar `agc_gain` y `fft_gain`.
+- [ ] **T0.2** Firmware de captura pasiva: `WIFI_MODE_NULL`, promiscuo, CSI y marca de tiempo. Tráfico generado por un portátil que hace streaming por el router. Medir paquetes por segundo, jitter y pérdidas durante 10 min. Registrar `agc_gain` y `fft_gain`. **Avance 2026-12-28:** firmware `firmware/csi-probe/` escrito. Protocolo, control de antena y comandos verificados en el PC; la captura Wi-Fi/CSI falta compilarla y probarla con la placa. Herramientas del PC en `tools/capture.py` y `tools/traffic_gen.py`.
 - [ ] **T0.3** Repetir con la ganancia fija (`esp_csi_gain_ctrl`) y comparar la estabilidad de amplitud sin blanco.
 - [ ] **T0.4** Rotor a 1 y 2 m, a 1200, 2400 y 3600 rpm, con hélice de carbono y de plástico. Aplicar el detector de `sim/isac_scene.py` a los datos reales.
 - [ ] **T0.5** Verificar que no se transmite nada, con un segundo ESP32 en modo sniffer filtrando la MAC del receptor.
@@ -60,7 +60,7 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 
 ## F2. Diseño y simulación (M)
 
-- [ ] **T2.1** openEMS (instalado: v0.37.0 en `C:\openEMS`, entorno `.venv-ems`): ESPAR sobre FR4 con conector y faldón. Se hacen 7 corridas, una por puerto excitado con los demás en carga, para obtener la matriz S de 7 puertos y los patrones embebidos. Con esos datos el mismo álgebra de red de `sim/espar_design.py` evalúa los 4096 estados sin 4096 corridas. Comparar con NEC (ganancia, inclinación, RL). Primero hay que hacer una prueba de convergencia de la malla con un monopolo solo. Por la simetría de 60° de la geometría ideal bastan 2 corridas (puerto central y un parásito), de una a dos horas cada una en este portátil según la prueba del 2026-12-27 (`docs/software.md`).
+- [ ] **T2.1** openEMS (instalado: v0.37.0 en `C:\openEMS`, entorno `.venv-ems`): ESPAR sobre FR4 con conector y faldón. Se hacen 7 corridas, una por puerto excitado con los demás en carga, para obtener la matriz S de 7 puertos y los patrones embebidos. Con esos datos el mismo álgebra de red de `sim/espar_design.py` evalúa los 4096 estados sin 4096 corridas. Comparar con NEC (ganancia, inclinación, RL). Primero hay que hacer una prueba de convergencia de la malla con un monopolo solo. Por la simetría de 60° de la geometría ideal bastan 2 corridas (puerto central y un parásito), de una a dos horas cada una en este portátil según la prueba del 2026-12-27 (`docs/software.md`). **Avance 2026-12-28:** scripts listos (`sim/ems/espar_ems.py`, `assemble.py`, `post_ems.py`, `run_all.ps1`), formulaciÃ³n de ondas validada contra NEC. Malla de ~0.8 M celdas con 2 mm; falta lanzar las corridas largas (`run_all.ps1`).
 - [ ] **T2.2** Red de adaptación fija en el puerto central. Reoptimizar L y C de los estados con el modelo S2P del conmutador.
 - [ ] **T2.3** Sensibilidad: ±5% en componentes y ±0.5 mm en la altura. Estimar la profundidad de nulo esperada.
 - [ ] **T2.4** KiCad (instalado: 10.0.9): tierra, 6 SP4T con vías cortas, expansores, conector al ESP32, LEDs de estado. Archivos para PCBA, exportados con `kicad-cli` para que sean reproducibles.
@@ -70,11 +70,11 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 
 ## F5. Firmware y algoritmos (P)
 
-- [ ] **T5.1** Captura etiquetada por estado de antena. Cambio entre paquetes y descarte de los que cruzan el cambio.
-- [ ] **T5.2** Modo C: barrido, PPCC, libro de códigos, ascenso por coordenadas, pérdida de tramas por secuencia, BLE pasivo.
-- [ ] **T5.3** Modo S: estado de sensing, mapa angular, detector de peine con Lomb-Scargle.
-- [ ] **T5.4** Supervisor ISAC: frente de Pareto, intercalado y disparadores.
-- [ ] **T5.5** Pruebas con señales sintéticas (`sim/isac_scene.py` como generador) y de propiedades del detector (Pfa sin blanco).
+- [ ] **T5.1** Captura etiquetada por estado de antena. Cambio entre paquetes y descarte de los que cruzan el cambio. **Avance 2026-12-28:** etiquetado y descarte de la trama de guarda implementados en el firmware y en `dr_ant/serialrx.py`; probado con un ESP32 simulado (`dr_ant/fakeserial.py`). Falta hardware.
+- [ ] **T5.2** Modo C: barrido, PPCC, libro de códigos, ascenso por coordenadas, pérdida de tramas por secuencia, BLE pasivo. **Avance 2026-12-28:** `dr_ant/comm.py` hecho y probado en simulaciÃ³n: ganancia mediana de SIR de 18.5 dB sobre el modo omni, 90% de las colocaciones por encima de 10 dB, 3.2 s por ejecuciÃ³n (modelo, no medido). Falta BLE y la prueba con hardware.
+- [ ] **T5.3** Modo S: estado de sensing, mapa angular, detector de peine con Lomb-Scargle. **Avance 2026-12-28:** `dr_ant/sense.py` hecho (mapa por beam, detector de peine con Lomb-Scargle, calibraciÃ³n de Pfa); probado con seÃ±ales sintÃ©ticas. Falta calibrar con datos reales de F0.
+- [ ] **T5.4** Supervisor ISAC: frente de Pareto, intercalado y disparadores. **Avance 2026-12-28:** `dr_ant/supervisor.py` hecho (frente de Pareto, intercalado, transiciones con histÃ©resis) con pruebas.
+- [ ] **T5.5** Pruebas con señales sintéticas (`sim/isac_scene.py` como generador) y de propiedades del detector (Pfa sin blanco). **Avance 2026-12-28:** 60 pruebas en `tests/` (incluye propiedades con hypothesis y los tests en C del firmware).
 
 ## F3. Construcción (M)
 
@@ -93,14 +93,14 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 
 ## F6. Sistema (P + M)
 
-- [ ] **T6.1** Panel en tiempo real.
+- [ ] **T6.1** Panel en tiempo real. **Avance 2026-12-28:** `dashboard/` hecho con datos simulados (PySide6 y pyqtgraph). Falta conectarlo al receptor real.
 - [ ] **T6.2** E4 comunicación, E5 sensing A/B, E6 rotor y ROC, E7 convergencia, E8 frente de Pareto.
 - [ ] **T6.3** Ensayo portátil: instalación < 30 min.
 
 ## F7, F8, F9
 
-- [ ] **T7.1** Teoría para no ingenieros: antena, acoplamiento, haz, nulo, eco, Doppler.
-- [ ] **T7.2** Guía de ≤ 5 páginas con las prácticas B1 a B3.
+- [ ] **T7.1** Teoría para no ingenieros: antena, acoplamiento, haz, nulo, eco, Doppler. **Avance 2026-12-28:** borrador en `docs/edu/theory.md` (falta la prueba con lectores no tÃ©cnicos).
+- [ ] **T7.2** Guía de ≤ 5 páginas con las prácticas B1 a B3. **Avance 2026-12-28:** esqueleto en `docs/edu/build-guide.md`; los pasos marcados [verify] se completan al construir el prototipo.
 - [ ] **T7.3** Prueba con un estudiante ajeno.
 - [ ] **T8.1** Reporte IEEE TAP de 5 páginas con simulación y medición.
 - [ ] **T8.2** Video ≤ 10 min.

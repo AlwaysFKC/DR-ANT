@@ -171,6 +171,33 @@ Detalle y fuentes en `docs/fundamentos.md`.
 7. Costa 2024: líneas a N·f_rot, extensión 2v·cos(β/2)/λ, que se reduce con el ángulo biestático. El rotor no va en la línea router–receptor.
 8. ESP32: CSI en int8; el modo AUTO de antenas múltiples no se recomienda; `esp_csi_gain_ctrl` puede fijar la ganancia; lecciones prácticas de 14sea (USB 3.0 añade ~4 dB de ruido, un proceso por puerto serie, uint32 que da la vuelta).
 
+### 5.3 Avance del 27 al 28 de diciembre (trabajo de enero adelantado, sin hardware)
+
+| Qué | Dónde | Estado verificado |
+|---|---|---|
+| Protocolo serie con CRC y COBS | `firmware/PROTOCOL.md`, `dr_ant/frames.py`, `firmware/csi-probe/main/protocol.c` | El código C del firmware **reproduce byte a byte** las tramas del decodificador Python (compilado con `zig cc`; `tests/test_firmware_host.py`) |
+| Control de antena (3 × 74HC595) y comandos de texto | `firmware/csi-probe/main/ant_ctrl.c`, `cmd.c` | Compilan sin avisos y pasan sus pruebas en el PC con cabeceras simuladas de FreeRTOS |
+| Captura Wi-Fi y CSI pasiva | `firmware/csi-probe/main/capture.c`, `serial_out.c` | **Escrita, sin compilar ni probar**: necesita ESP-IDF y la placa. Lista de comprobaciones en `firmware/csi-probe/README.md` |
+| Herramientas del PC | `tools/capture.py`, `tools/traffic_gen.py`, `dr_ant/serialrx.py`, `dr_ant/fakeserial.py` | Probadas contra un ESP32 simulado |
+| Pérdida de tramas por secuencia | `dr_ant/seq.py` | Con pruebas de propiedades |
+| Modo comunicación | `dr_ant/comm.py` | **En simulación (modelo): ganancia mediana de SIR 18.5 dB sobre el modo omni, 90% de 10 colocaciones aleatorias por encima de 10 dB, 3.2 s por ejecución.** Falla de forma visible cuando el PPCC se equivoca (un caso de 10, error de 89°) |
+| Modo sensing y detector de peine | `dr_ant/sense.py` | Probado con señales sintéticas; Pfa calibrable. Falta calibrar con datos reales |
+| Supervisor ISAC | `dr_ant/supervisor.py` | Pareto, intercalado y transiciones con histéresis, con pruebas |
+| Panel en tiempo real | `dashboard/` (PySide6 y pyqtgraph) | Funciona con la escena simulada (`dashboard/out/smoke.png`). Falta conectarlo al receptor real |
+| openEMS: scripts y formulación | `sim/ems/espar_ems.py`, `waves.py`, `assemble.py`, `post_ems.py`, `run_all.ps1` | La formulación de ondas **reproduce NEC** (reflexión, patrón y ganancia a 0.15 dB). La corrida de prueba con malla gruesa terminó bien. Las corridas largas se lanzaron el 2026-12-28 (ver `sim/out/ems_run_all.log`) |
+| Material educativo | `docs/edu/theory.md`, `docs/edu/build-guide.md` | Borradores en inglés. Faltan pruebas con lectores y los pasos marcados [verify] |
+
+**Pruebas:** `.venv\Scripts\python.exe -m pytest` (60 pruebas). Las que usan el simulador necesitan `sim/out/espar_design.npz`; las de C necesitan `pip install ziglang`.
+
+### 5.4 Cambios de enfoque que salieron de este trabajo
+
+1. **Mapa de actividad.** Con ventanas de 200 ms por haz no se pueden resolver 0.5 a 3 Hz. El mapa usa la desviación estándar de la amplitud **dentro** de cada ventana respecto a una línea base con la sala vacía (el rasgo "ΔH" de Santoboni 2022). La relación de bandas 0.5–3 Hz frente a 10–20 Hz (`motion_snr_db`) se queda para series largas con un solo estado de antena (E5).
+2. **Tiempo de espera por evaluación.** `comm.py` usa 0.1 s por evaluación (no 0.2 s): con 400 y 200 tramas por segundo salen 40 y 20 tramas, y la convergencia queda en 3.2 s. En el hardware real hay que confirmar que la tasa de tramas lo permite (T0.3).
+3. **Tráfico para la medición.** Para que el ESP32 oiga tramas **del router** (no del portátil), el portátil va por **Ethernet** y el tráfico UDP se dirige a **otro cliente Wi-Fi** (un celular). Está explicado en `tools/traffic_gen.py`.
+4. **Marco de tiempo del paso de openEMS.** Una línea de malla a 0.1 mm (el espesor del cobre) bajaba el paso de tiempo unas 4 veces. Se quitó; el cobre queda como lámina en la línea de malla. Con 2 mm de celda en la antena la malla tiene unas 830 mil celdas.
+5. **No era una inestabilidad.** Una primera prueba mostró energía creciente; era el pulso de excitación cortado por un límite de pasos demasiado bajo.
+6. **Bits del conmutador.** El estado "todo apagado" (CTL = 100) es el que aísla el puerto común: coincide con el modelo del "abierto capacitivo" de NEC. El cableado de los 74HC595 está en `firmware/PROTOCOL.md` y debe respetarse en la PCB.
+
 ## 6. Entorno y herramientas
 
 | Elemento | Detalle |
