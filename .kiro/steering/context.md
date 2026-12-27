@@ -1,11 +1,12 @@
 # Contexto del proyecto DR-ANT (leer primero en cada sesión)
 
-- Concurso: 2027 IEEE AP-S Student Design Contest, "Reconfigurable Receiving Antennas for ISAC". Proyecto independiente de SYNAPSE Studio.
-- Usuario: Martin (habla español). Responder en español. Documentos internos en español, entregables al comité en inglés.
-- Trabajo spec-first: `.kiro/specs/dr-ant/` (requirements, design, tasks). El plan vive en `tasks.md`.
-- Fechas duras: propuesta 2026-12-31 (GMT-10), semifinalistas 2027-01-22, entrega final 2027-05-24, simposio 2027-06-20 a 25.
-- Restricciones del reto: hardware propio solo receptor, COTS sin modificar como fuentes, costo total < US$1,500, equipo de 2 a 5 estudiantes (≥50% pregrado), mentor miembro IEEE AP-S.
-- Idea base: ESPAR de 7 monopolos con terminaciones reactivas conmutables, ESP32-S3 (CSI/RSSI por MAC) y lazo cerrado. Aplicación: detección pasiva de drones sin enlace RF.
-- Regla de honestidad: toda cifra de desempeño es objetivo hasta que haya medición. El modelo de `sim/` es de primer orden y optimista.
-- Pendiente de datos del usuario: tamaño del equipo, mentor, licencias de simulación en su universidad.
-- Repo remoto https://github.com/AlwaysFKC/DR-ANT (vacío). No subir sin confirmación del usuario.
+- Concurso: 2027 IEEE AP-S Student Design Contest, "Reconfigurable Receiving Antennas for ISAC". Independiente de SYNAPSE Studio.
+- Usuario: Martin Acevedo (git: martinacevedo0811@outlook.es). Responder en español. Documentos internos en español; entregables al comité en inglés.
+- Equipo: 2 estudiantes de pregrado (Martin y su compañero) y un docente mentor asignado. Hay que confirmar que el mentor es miembro de AP-S y tiene número. No hay licencias de CST ni HFSS: se usa NEC-2 (PyNEC, ya instalado) y openEMS.
+- Fechas: propuesta 2026-12-31 23:59 GMT-10 (= 01-01 04:59 en Colombia), semifinalistas 2027-01-22, entrega final 2027-05-24, simposio 2027-06-20 a 25.
+- Diseño vigente: `.kiro/specs/dr-ant/design.md` v0.2. ESPAR de 7 monopolos, disco de 0.5 λ con faldón de 0.25 λ, SP4T BGSA143GL10 por parásito, ESP32-S3 pasivo. Supervisor ISAC sobre el frente de Pareto. Rotor como blanco (drones de fibra óptica).
+- Plan: `.kiro/specs/dr-ant/tasks.md`. Fundamentos: `docs/fundamentos.md`.
+- Regla de honestidad: las cifras de `sim/` son modelos con supuestos (AGC, RCS). Nada está medido hasta F0.
+- Reglas técnicas: el ESP32 nunca transmite (nada de ping, ESP-NOW ni sondas). La interferencia de la demo va en canal solapado. Solo transmisores certificados en Japón en el simposio.
+- Terminal: la carpeta está en OneDrive (archivos con *reparse point*). A veces la herramienta de edición falla al guardar: reintentar o reescribir el archivo completo. Las rutas con `\n` en reemplazos de PowerShell fallan si el archivo tiene CRLF.
+- Repo remoto: https://github.com/AlwaysFKC/DR-ANT (rama `main`).

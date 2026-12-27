@@ -1,126 +1,118 @@
 # Plan de trabajo: DR-ANT
 
-Convenciones: `[ ]` pendiente, `[x]` hecho. **Dueño** se completa cuando se conozca el equipo. **Puerta** = decisión go/no-go con criterio escrito. Cada tarea cierra con su entregable en el repo. Fechas ancladas a los plazos del reto. La semana 0 es la del 7 de diciembre de 2026 (confirmar).
+Actualizado: **2026-12-27**. Equipo: 2 estudiantes de pregrado (elegibles: 2 a 5 integrantes, ≥ 50% de pregrado) y un docente mentor asignado.
+
+Roles propuestos, a confirmar:
+- **M (Martin):** antena y RF. Simulación NEC/openEMS, KiCad, mediciones de S11 y patrón.
+- **P (compañero):** receptor y aplicación. Firmware ESP32, procesado, panel, banco del rotor.
+- **Ambos:** propuesta, material educativo, video, viaje.
+
+Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio escrito.
+
+## Plazos duros
+
+| Fecha | Hito |
+|---|---|
+| **2026-12-31, 23:59 GMT-10** (= 2027-01-01, 04:59 en Colombia, UTC−5) | Propuesta de 4 páginas y carta del mentor, en el portal Wizehive. La sube un estudiante. **Meta interna: 30 de diciembre** |
+| 2027-01-22 | Semifinalistas (reciben US$1,500) |
+| 2027-05-24 | Video ≤ 10 min, instrucciones ≤ 5 págs, reporte ≤ 5 págs IEEE TAP |
+| 2027-06-20 a 25 | Simposio en Kioto (viajan los dos) |
 
 ## Línea de tiempo
 
-| Etapa | Ventana | Resultado | Puerta |
-|---|---|---|---|
-| F0 Viabilidad | 7 a 18 dic 2026 | Se sabe si el rotor es detectable con ESP32-S3 | G0 |
-| F1 Propuesta | 7 a 29 dic 2026 | PDF de 4 páginas, BOM y carta del mentor enviados | G1 |
-| F2 Diseño y simulación de la antena | 25 ene a 28 feb 2027 | PCB lista para fabricar | G2 |
-| F3 Construcción | 1 a 31 mar 2027 | Antena y electrónica montadas | |
-| F4 Caracterización | 1 a 25 abr 2027 | Mediciones E1 a E3 | G3 |
-| F5 Firmware y algoritmos | 1 feb a 30 abr 2027 (en paralelo) | Supervisor, lazo cerrado, procesamiento | |
-| F6 Panel y experimentos de sistema | 15 mar a 10 may 2027 | E4 a E8 | G4 |
-| F7 Material educativo | 15 abr a 15 may 2027 | Guía, teoría, kit | |
-| F8 Entrega final | 10 a 24 may 2027 | Video, instrucciones, reporte | G5 |
-| F9 Viaje y demostración | 1 a 25 jun 2027 | Equipo en Kioto | |
+| Etapa | Ventana | Dueño | Resultado | Puerta |
+|---|---|---|---|---|
+| F1 Propuesta | 27 a 30 dic | M + P | PDF y carta enviados | G1 |
+| F0 Viabilidad | 2 a 21 ene | P (M apoya) | Tasa de CSI pasiva y rotor medidos | G0 |
+| F2 Diseño y simulación | 23 ene a 20 feb | M | PCB lista | G2 |
+| F5 Firmware y algoritmos | 23 ene a 30 abr | P | Captura, control, lazos, detectores | |
+| F3 Construcción | 21 feb a 20 mar | M | Antena y electrónica | |
+| F4 Caracterización | 21 mar a 15 abr | M | E1 a E3 | G3 |
+| F6 Sistema y experimentos | 1 abr a 10 may | P + M | E4 a E8, panel | G4 |
+| F7 Material educativo | 15 abr a 15 may | M + P | Guía, teoría, prueba con usuario | |
+| F8 Entrega final | 10 a 24 may | M + P | Video, instrucciones, reporte | G5 |
+| F9 Viaje | 1 a 25 jun | M + P | Demo en Kioto | |
 
-Antes del 22 de enero solo se gasta lo necesario para F0 y F1. El presupuesto de US$1,500 llega con la selección.
+## F1. Propuesta (urgente)
 
-## F0. Viabilidad (la más urgente)
+- [x] **T1.1a** Lectura completa de las fuentes y síntesis en `docs/fundamentos.md`.
+- [ ] **T1.1b** El equipo lee `docs/fundamentos.md` y, completos, Sun 2004, Niu 2018, Costa 2024 y Rzymowski 2022. Están en `refs/raw/`, local y fuera de git.
+- [x] **T1.2** Equipo: 2 estudiantes de pregrado.
+- [ ] **T1.3** Carta del mentor (**hoy**). Confirmar que el mentor es miembro de **AP-S** (no solo de IEEE) y obtener su número. La carta firmada debe incluir: acuerdo de supervisar, el trabajo lo hacen los estudiantes, compromiso de adelantar costos iniciales si hace falta, seguimiento regular, número de membresía y verificación de que los dos son estudiantes. Plantilla en `docs/carta-mentor-plantilla.md`.
+- [x] **T1.4a** Diseño simulado: NEC (antena) y escena (ISAC). `sim/`.
+- [ ] **T1.4b** Borrador en inglés de la propuesta (`proposal/`). Revisión del equipo y del mentor.
+- [ ] **T1.5** Confirmar precios de la lista de materiales con los proveedores reales de Colombia (envío incluido). `docs/bom.md`.
+- [ ] **T1.6** Nombre del equipo, universidad, nombres y correos en la portada.
+- [ ] **T1.7** Generar el PDF, verificar 4 páginas y Times New Roman 12 pt, y subirlo con la carta en Wizehive. Guardar el acuse.
 
-Objetivo: decidir con datos si la detección del rotor es la aplicación central o un extra.
+**Puerta G1:** PDF de ≤ 4 páginas, toda cifra con fuente o marcada como simulada u objetivo, carta firmada con número AP-S.
 
-- [ ] **T0.1** Montar el banco mínimo: 1 ESP32-S3 con conector u.FL y antena externa, 1 router, 1 portátil que genera tráfico a otro cliente. Firmware basado en un proyecto de CSI pasivo existente. Entregable: `firmware/csi-probe/` y registro de datos.
-- [ ] **T0.2** Medir la tasa real de CSI en modo promiscuo con tráfico alto: tramas por segundo, jitter, pérdidas. Entregable: `docs/medidas/f0-tasa-csi.md` con histograma.
-- [ ] **T0.3** Medir CSI con una persona caminando y con un rotor de banco (motor sin escobillas con hélice) a 1 y 2 m, a 3000, 4500 y 6000 rpm. Calcular la STFT. Entregable: espectrogramas y notebook `analysis/f0_rotor.ipynb`.
-- [ ] **T0.4** Medir el efecto de una configuración no omni (una varilla parásita pasiva a 90°, solo para ver si el RSSI cambia). Opcional, solo si hay tiempo.
-- [ ] **T0.5** Confirmar BLE en escaneo pasivo con una baliza y que no se transmite nada (revisar con un analizador o un segundo receptor).
+## F0. Viabilidad (antes del 22 de enero, con presupuesto propio de ~US$70)
 
-**Puerta G0.** Criterio: ¿aparece una línea espectral a la frecuencia de paso de pala esperada (± 5%) con relación a ruido ≥ 6 dB a 1 m, repetible en 3 de 3 tomas?
+- [ ] **T0.1** Comprar un ESP32-S3-DevKitC-1U, un motor sin escobillas con ESC y probador de servo, y una hélice de carbono de 10".
+- [ ] **T0.2** Firmware de captura pasiva: `WIFI_MODE_NULL`, promiscuo, CSI y marca de tiempo. Tráfico generado por un portátil que hace streaming por el router. Medir paquetes por segundo, jitter y pérdidas durante 10 min. Registrar `agc_gain` y `fft_gain`.
+- [ ] **T0.3** Repetir con la ganancia fija (`esp_csi_gain_ctrl`) y comparar la estabilidad de amplitud sin blanco.
+- [ ] **T0.4** Rotor a 1 y 2 m, a 1200, 2400 y 3600 rpm, con hélice de carbono y de plástico. Aplicar el detector de `sim/isac_scene.py` a los datos reales.
+- [ ] **T0.5** Verificar que no se transmite nada, con un segundo ESP32 en modo sniffer filtrando la MAC del receptor.
 
-- Sí: la aplicación central es el rotor y el peine armónico (P4 completo).
-- No, pero se ve a 0.5 m o con el ventilador: se declara alcance reducido y blanco ventilador.
-- No: P4 pasa a persona y ventilador. La narrativa de dron queda como motivación y trabajo futuro. La propuesta sigue siendo válida (el reto pide "movimiento humano o posición de objetos").
+**Puerta G0:** ¿tasa ≥ 250 paquetes/s y línea a 2·f_rot con estadística ≥ 12 dB a 1 m en 3 de 3 tomas, con carbono? Sí: el rotor es el blanco central. No: rotor a menor rpm o ventilador, y persona como blanco principal. La narrativa de dron pasa a motivación.
 
-## F1. Propuesta (plazo 31 dic, entregar antes del 29)
+## F2. Diseño y simulación (M)
 
-- [ ] **T1.1** Lectura completa de las referencias clave (`docs/referencias.md`, columna "leído"). Hoy solo se han leído resúmenes.
-- [ ] **T1.2** Cerrar el equipo (2 a 5 estudiantes, ≥ 50% de pregrado a fin de mayo de 2027) y reparto de roles.
-- [ ] **T1.3** Mentor: identificar un miembro IEEE AP-S, pedir carta (número de membresía, aval del equipo, compromiso de adelantar costos). Es la tarea con más riesgo de retraso. Empezar ya.
-- [ ] **T1.4** Redactar la propuesta en inglés, Times New Roman 12 pt, 4 páginas: (i) montaje y magnitudes medidas, (ii) antena, (iii) BOM. Plantilla en `proposal/`. Revisión interna y de un lector no técnico.
-- [ ] **T1.5** Finalizar BOM con precios verificados y enlaces (`docs/bom.md`). Declarar el equipo reutilizado.
-- [ ] **T1.6** Figuras de la propuesta: diagrama de bloques, patrón simulado (modelo), espectrograma de F0. Entregable: `proposal/figs/`.
-- [ ] **T1.7** Enviar el paquete (PDF y carta). Guardar el acuse.
+- [ ] **T2.1** openEMS: ESPAR sobre FR4 con conector y faldón. Comparar con NEC (ganancia, inclinación, RL).
+- [ ] **T2.2** Red de adaptación fija en el puerto central. Reoptimizar L y C de los estados con el modelo S2P del conmutador.
+- [ ] **T2.3** Sensibilidad: ±5% en componentes y ±0.5 mm en la altura. Estimar la profundidad de nulo esperada.
+- [ ] **T2.4** KiCad: tierra, 6 SP4T con vías cortas, expansores, conector al ESP32, LEDs de estado. Archivos para PCBA.
+- [ ] **T2.5** Libro de códigos final y patrones exportados para el PPCC.
 
-**Puerta G1.** El PDF cumple el límite de páginas y de fuente, las cifras tienen fuente o dicen "objetivo", y la carta está firmada.
+**Puerta G2:** RL > 6 dB en ≥ 300 estados y contraste ≥ 15 dB a 120° en openEMS.
 
-## F2. Diseño y simulación de la antena
+## F5. Firmware y algoritmos (P)
 
-- [ ] **T2.1** Modelo de onda completa de la ESPAR (openEMS o el simulador de la universidad): monopolos sobre PCB finita, terminaciones ideales. Comparar con `sim/espar_model.py`. Entregable: `sim/openems/` y comparación.
-- [ ] **T2.2** Optimizar radio, altura, diámetro del plano de tierra y juego de 4 reactancias. Objetivo: RL > 6 dB en 2.4 a 2.5 GHz y haz con nulo.
-- [ ] **T2.3** Elegir conmutadores y componentes reactivos con datasheet (pérdida de inserción, aislamiento, parásitos del encapsulado). Reemplazar las terminaciones ideales por el modelo S2P del fabricante.
-- [ ] **T2.4** Generar el libro de códigos: mejor configuración para cada par (dirección de haz, dirección de nulo) en pasos de 15°.
-- [ ] **T2.5** Esquemático y PCB (KiCad): plano de tierra, líneas de control con filtrado, expansor GPIO, conectores. Revisión de reglas y de acoplamiento.
-- [ ] **T2.6** Análisis de sensibilidad: ±5% en componentes, ±0.5 mm en altura, para estimar cuánto cae el nulo.
+- [ ] **T5.1** Captura etiquetada por estado de antena. Cambio entre paquetes y descarte de los que cruzan el cambio.
+- [ ] **T5.2** Modo C: barrido, PPCC, libro de códigos, ascenso por coordenadas, pérdida de tramas por secuencia, BLE pasivo.
+- [ ] **T5.3** Modo S: estado de sensing, mapa angular, detector de peine con Lomb-Scargle.
+- [ ] **T5.4** Supervisor ISAC: frente de Pareto, intercalado y disparadores.
+- [ ] **T5.5** Pruebas con señales sintéticas (`sim/isac_scene.py` como generador) y de propiedades del detector (Pfa sin blanco).
 
-**Puerta G2.** Simulación de onda completa con RL > 6 dB en al menos 20 estados y nulo ≥ 15 dB en simulación. Si no, se recurre a la reserva: reducir el alcance a 6 haces sin nulos y mantener el nulo solo como objetivo.
+## F3. Construcción (M)
 
-## F3. Construcción
+- [ ] **T3.1** Pedido de PCBA (2 unidades más 1 de repuesto), latón, faldón y conectores.
+- [ ] **T3.2** Montaje y registro fotográfico.
+- [ ] **T3.3** Prueba de cada estado con el VNA.
+- [ ] **T3.4** Banco del rotor con protector y fuente.
 
-- [ ] **T3.1** Pedir la PCB (2 unidades más repuestos), varillas de latón, conectores, conmutadores y componentes. Registrar proveedores y plazos.
-- [ ] **T3.2** Soldar y montar. Mástil impreso en 3D. Registro fotográfico.
-- [ ] **T3.3** Prueba eléctrica: continuidad, lógica de control, cada estado conmuta (medir con NanoVNA).
-- [ ] **T3.4** Montar el banco del rotor con protector y fuente de laboratorio.
+## F4. Caracterización (M)
 
-## F4. Caracterización
+- [ ] **T4.1** E1: S11 por estado.
+- [ ] **T4.2** E2: giratoria motorizada y RSSI de una baliza fija como fuente. Patrón de 12 haces y de los nulos.
+- [ ] **T4.3** E3: comparación con la simulación y recalibración del libro de códigos.
 
-- [ ] **T4.1** E1: S11 por estado (NanoVNA). Tabla de los estados útiles.
-- [ ] **T4.2** E2: patrón de 6 haces y de nulos en una configuración de giratoria motorizada y antena de referencia. Procedimiento escrito.
-- [ ] **T4.3** E3: comparar con la simulación y corregir el libro de códigos con datos medidos.
-- [ ] **T4.4** Documentar incertidumbre (posición, reflexiones del laboratorio, resolución del RSSI).
+**Puerta G3:** ≥ 12 haces utilizables y nulo medido ≥ 10 dB. Si no, segunda PCB con los ajustes.
 
-**Puerta G3.** Hay al menos 6 haces utilizables y 1 nulo ≥ 10 dB medido. Si no, segunda iteración de PCB (reservada en el BOM) con ajustes de F2.
+## F6. Sistema (P + M)
 
-## F5. Firmware y algoritmos
+- [ ] **T6.1** Panel en tiempo real.
+- [ ] **T6.2** E4 comunicación, E5 sensing A/B, E6 rotor y ROC, E7 convergencia, E8 frente de Pareto.
+- [ ] **T6.3** Ensayo portátil: instalación < 30 min.
 
-- [ ] **T5.1** Captura: promiscuo + CSI + RSSI por MAC, BLE pasivo, filtro por MAC objetivo e interferente. Prueba de que no se transmite (R1).
-- [ ] **T5.2** Control de la antena: API por USB, cambio de estado atómico, tabla de estados.
-- [ ] **T5.3** Lazo cerrado de comunicación (sección 5.2 del diseño) con simulador de tramas para pruebas sin hardware.
-- [ ] **T5.4** Sensing: mapa angular, nulo sobre el iluminador, STFT y detector de peine armónico.
-- [ ] **T5.5** Supervisor de modos y división de tiempo.
-- [ ] **T5.6** Pruebas: unitarias del procesamiento (con señales sintéticas) y propiedades (p. ej. el detector no dispara con ruido blanco más allá de la Pfa fijada).
+## F7, F8, F9
 
-## F6. Panel y experimentos de sistema
+- [ ] **T7.1** Teoría para no ingenieros: antena, acoplamiento, haz, nulo, eco, Doppler.
+- [ ] **T7.2** Guía de ≤ 5 páginas con las prácticas B1 a B3.
+- [ ] **T7.3** Prueba con un estudiante ajeno.
+- [ ] **T8.1** Reporte IEEE TAP de 5 páginas con simulación y medición.
+- [ ] **T8.2** Video ≤ 10 min.
+- [ ] **T8.3** Entrega.
+- [ ] **T9.1** Visas y cartas.
+- [ ] **T9.2** Envío del equipo sin baterías sueltas.
+- [ ] **T9.3** Fuentes certificadas en Japón.
+- [ ] **T9.4** Demo de respaldo grabada.
 
-- [ ] **T6.1** Panel en tiempo real (Python): modo, polar en vivo, J, tasa de tramas, mapa de actividad, espectrograma.
-- [ ] **T6.2** E4: comunicación con interferente en 10 posiciones, con y sin adaptación. Intervalos de confianza.
-- [ ] **T6.3** E5: A/B del nulo sobre el iluminador.
-- [ ] **T6.4** E6: detección del rotor y ROC frente a persona y ventilador (según G0).
-- [ ] **T6.5** E7: tiempo de convergencia en reubicaciones.
-- [ ] **T6.6** Ensayo del montaje portátil: tiempo de instalación < 30 min, todo en dos maletas.
+## Acciones humanas (no automatizables)
 
-**Puerta G4.** E4 y E7 cumplen. E5 y E6 se reportan tal como salgan, positivas o negativas.
-
-## F7. Material educativo
-
-- [ ] **T7.1** Teoría para no ingenieros: qué es una antena, haz, nulo, eco, Doppler, con analogías y figuras (1 a 2 páginas).
-- [ ] **T7.2** Guía paso a paso (≤ 5 páginas, ≤ 5 MB): lista de partes con enlaces, soldadura, firmware, calibración, experimentos B1 a B3.
-- [ ] **T7.3** Prueba de usuario: un estudiante ajeno al equipo sigue la guía. Anotar fallos y corregir.
-
-## F8. Entrega final (24 de mayo de 2027)
-
-- [ ] **T8.1** Reporte de 5 páginas en formato IEEE TAP (dos columnas) con capacidades, teoría simple, partes y costos, fotos, simulación y medición, biografías (≤ 100 palabras).
-- [ ] **T8.2** Video de ≤ 10 min: concepto, construcción, demostración en vivo de los dos modos y resultados.
-- [ ] **T8.3** Guía en PDF y verificación de tamaño.
-- [ ] **T8.4** Entrega según las instrucciones que publique el concurso.
-
-**Puerta G5.** Revisión cruzada contra `requirements.md` (R1 a R14, P1 a P6).
-
-## F9. Viaje y demostración
-
-- [ ] **T9.1** Visa y cartas de confirmación (requisitos del estipendio). Una de las dos personas debe ser de pregrado.
-- [ ] **T9.2** Envío del equipo y repuestos. Sin baterías de litio sueltas. Consultar aduana por la antena y el rotor.
-- [ ] **T9.3** Fuentes de señal certificadas para Japón (routers adquiridos allá o celulares en hotspot).
-- [ ] **T9.4** Plan B de la demostración: video de respaldo y datos grabados.
-
-## Acciones humanas (no se pueden automatizar)
-
-- Conseguir mentor IEEE AP-S y su carta.
-- Completar la lista del equipo y verificar elegibilidad.
-- Comprar piezas de F0 y de F3.
-- Presentar la propuesta en el portal del concurso.
-- Preguntas al comité (diseño, sección 9).
-- Visa y logística del viaje.
+- Carta firmada del mentor con número AP-S (**hoy o mañana**).
+- Datos de portada: nombre de equipo, universidad y correos.
+- Subir la propuesta en Wizehive (un estudiante).
+- Compras de F0.
+- Preguntas al comité (design §10) por correo con el asunto "2027 IEEE AP-S Design Contest DR-ANT".

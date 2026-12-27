@@ -1,41 +1,28 @@
-# Lista de materiales (borrador)
+# Lista de materiales
 
-**Los precios son estimaciones sin verificar.** Se cotizan con enlaces en T1.5. Moneda: USD. El tope del reto es US$1,500 de costo total de producción. Cada fila indica la etapa donde se necesita.
+Coincide con la Tabla II de la propuesta. Tope del reto: US$1,500 de costo total de producción, incluido el software comercial (usamos solo software gratuito). Columna "fuente": de dónde sale el precio el 2026-12-27; "estimado" = sin cotización todavía.
 
-| Ítem | Cant. | Unit. | Total | Etapa | Nota |
-|---|---|---|---|---|---|
-| ESP32-S3 con módulo con conector u.FL | 3 | 12 | 36 | F0 | Receptor, repuesto, pruebas |
-| Pigtails u.FL a SMA, conectores SMA | 6 | 4 | 24 | F0, F3 | |
-| Antena de referencia 2.4 GHz (monopolo o dipolo) | 2 | 8 | 16 | F0, F4 | Caso base y fuente de referencia |
-| PCB de la antena (FR4, plano de tierra y control), pedido de 5 unidades con envío | 2 pedidos | 55 | 110 | F3 | Segunda iteración prevista |
-| Varillas de latón para los 7 monopolos | 1 lote | 10 | 10 | F3 | |
-| Conmutadores RF SP4T (familias a evaluar en T2.3) | 18 | 3 | 54 | F3 | 6 por antena, 3 antenas o repuestos |
-| Componentes reactivos de alto Q 0402 y 0603 (lotes) | 1 | 25 | 25 | F3 | |
-| Expansor GPIO, reguladores, conectores | 1 lote | 20 | 20 | F3 | |
-| NanoVNA (versión comercial común) con cables y kit de calibración | 1 | 90 | 90 | F3 | Solo caracterización. No viaja |
-| Atenuadores, adaptadores, cables coaxiales | 1 lote | 40 | 40 | F4 | |
-| Giratoria motorizada (motor paso a paso, controlador, estructura impresa) | 1 | 60 | 60 | F4 | |
-| Routers Wi-Fi comerciales | 3 | 30 | 90 | F0, F6 | En Japón se usan fuentes certificadas |
-| Balizas BLE comerciales | 3 | 12 | 36 | F6 | |
-| Motor sin escobillas, controlador, hélice, protector | 1 | 45 | 45 | F0, F6 | Blanco del rotor |
-| Fuente de laboratorio ajustable | 1 | 60 | 60 | F6 | |
-| Ventilador de escritorio como blanco secundario | 1 | 15 | 15 | F6 | |
-| Mástil, soportes y cajas (impresión 3D, material) | 1 lote | 40 | 40 | F3 | |
-| Maletas rígidas y protecciones para el envío | 2 | 40 | 80 | F9 | |
-| Material del kit educativo y pruebas de usuario | 1 lote | 30 | 30 | F7 | |
-| **Subtotal** | | | **881** | | |
-| Contingencia 20% | | | 176 | | Reemplazos, envíos, tarifas |
-| **Total estimado** | | | **~1,057** | | Margen de ~US$440 bajo el tope |
+| Ítem | Cant. | Total USD | Fuente del precio | Etapa |
+|---|---|---|---|---|
+| ESP32-S3-DevKitC-1U (u.FL) | 3 | 51 | US$15 a 16.74 por unidad (trustedparts, xonelec). Mouser la marca "fin de vida programado": comprar pronto o usar otra placa S3 con u.FL | F0, F3 |
+| SP4T BGSA143GL10, L y C 0402 (Murata LQW/GJM o similar), 2 expansores de E/S | 24 conm. | 60 | estimado | F3 |
+| PCB de la antena con ensamblaje (servicio PCBA), 2 iteraciones, envío | 2 | 300 | estimado. JLCPCB publica unos US$140 por placa en prototipos de 2 unidades de un diseño más complejo | F3 |
+| Varillas de latón Ø2 mm, tira para el faldón, SMA, pigtails u.FL | lote | 50 | estimado | F3 |
+| VNA hasta 6.3 GHz (clase LiteVNA-64), kit de calibración, cables, atenuadores | 1 | 280 | LiteVNA-64 entre US$150 (Alibaba) y 360 (Amazon). **El NanoVNA-H4 no sirve: llega a 1.5 GHz** | F4 |
+| Giratoria: motor paso a paso, controlador, piezas impresas | 1 | 40 | estimado | F4 |
+| Fuentes COTS: 2 routers aquí, 2 comprados en Japón, 3 balizas BLE | | 165 | estimado | F0, F6, F9 |
+| Banco del rotor: motor sin escobillas, ESC, probador de servo, hélices de carbono y de plástico de 10", protector, fuente de 12 V | 1 | 110 | estimado | F0, F6 |
+| Mástil, trípodes, ventilador; maletas | | 120 | estimado | F6, F9 |
+| Repuestos del kit educativo y guías impresas | | 40 | estimado | F7 |
+| Contingencia (~12%) | | 150 | | |
+| **Total** | | **1,366** | | |
 
-## Fuera del BOM, declarado como reutilizado
+## Qué ahorra o encarece
 
-| Ítem | Valor de mercado declarado | Nota |
-|---|---|---|
-| Portátil de análisis | por declarar | Se pregunta al comité si cuenta |
-| Placa u-blox C099-F9P | por declarar | No se usa: el ZED-F9P no recibe a 2.4 GHz y su módulo Wi-Fi trae firmware cerrado (comandos AT) |
-| Impresora 3D | por declarar | |
+- Si la universidad presta un VNA que cubra 2.4 GHz, se ahorran unos US$230. El VNA solo se usa para verificar: la medición de patrón se hace con RSSI y una baliza como fuente.
+- El hardware ya poseído (portátil, impresora 3D) se declara aparte con su valor de mercado y se pregunta al comité si cuenta.
+- La placa u-blox C099-F9P no se usa: el ZED-F9P no recibe 2.4 GHz y su módulo Wi-Fi viene con firmware AT.
 
-## Qué no se compra todavía
+## Compras de F0 (antes del 22 de enero, con dinero propio, ~US$70)
 
-- SDR, convertidores o analizadores de espectro: solo si G0 lo exige.
-- Segunda PCB: se decide tras F4.
+1 ESP32-S3-DevKitC-1U, 1 motor sin escobillas con ESC y probador de servo, 1 juego de hélices de carbono de 10" y 1 de plástico. El router y el portátil ya los tienen.

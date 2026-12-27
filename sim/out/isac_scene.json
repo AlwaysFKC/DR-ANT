@@ -1,0 +1,898 @@
+{
+ "configs_matched": 963,
+ "omni": {
+  "sir_db": -0.9390825185321952,
+  "sense_db": -13.45946482272499
+ },
+ "comm_best": {
+  "cfg": [
+   3,
+   0,
+   3,
+   2,
+   2,
+   1
+  ],
+  "sir_db": 17.199860619148204,
+  "sense_db": -12.490506469391494
+ },
+ "sense_best": {
+  "cfg": [
+   1,
+   0,
+   3,
+   0,
+   3,
+   0
+  ],
+  "sir_db": -18.25664748566894,
+  "sense_db": 8.147955154288999
+ },
+ "front_size": 16,
+ "rotor": [
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 6.0,
+   "f0_hz": 110.5,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 6.6,
+   "f0_hz": 46.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 6.7,
+   "f0_hz": 179.5,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 5.8,
+   "f0_hz": 63.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 5.9,
+   "f0_hz": 49.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 6.2,
+   "f0_hz": 160.5,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 6.7,
+   "f0_hz": 95.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 6.2,
+   "f0_hz": 188.5,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 6.8,
+   "f0_hz": 193.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 6.3,
+   "f0_hz": 197.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 5.6,
+   "f0_hz": 115.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "none",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 6.6,
+   "f0_hz": 186.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 12.0,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 15.5,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 10.8,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 14.7,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 19.7,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 15.2,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 19.8,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 22.6,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 18.0,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 22.4,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 25.4,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 21.3,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 7.1,
+   "f0_hz": 53.5,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 14.1,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 6.5,
+   "f0_hz": 44.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 8.0,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 17.9,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 7.8,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 12.9,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 21.7,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 9.7,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 14.2,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 24.9,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "carbon/10",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 11.4,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 7.2,
+   "f0_hz": 160.5,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 12.1,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 6.7,
+   "f0_hz": 146.5,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 5.8,
+   "f0_hz": 127.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 15.2,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 6.6,
+   "f0_hz": 30.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 6.4,
+   "f0_hz": 127.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 17.9,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 7.1,
+   "f0_hz": 198.0,
+   "hit": false
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 7.9,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 22.0,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "lock",
+   "blade": "plastic",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 7.8,
+   "f0_hz": 31.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 5.9,
+   "f0_hz": 20.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 5.9,
+   "f0_hz": 75.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 6.8,
+   "f0_hz": 138.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 7.1,
+   "f0_hz": 196.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 6.5,
+   "f0_hz": 198.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 6.1,
+   "f0_hz": 175.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 6.4,
+   "f0_hz": 185.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 7.4,
+   "f0_hz": 36.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 6.3,
+   "f0_hz": 54.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 5.9,
+   "f0_hz": 52.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 6.9,
+   "f0_hz": 44.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "none",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 7.0,
+   "f0_hz": 132.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 5.7,
+   "f0_hz": 37.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 16.4,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 7.3,
+   "f0_hz": 63.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 6.4,
+   "f0_hz": 61.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 19.4,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 6.1,
+   "f0_hz": 165.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 6.8,
+   "f0_hz": 66.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 23.2,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 7.0,
+   "f0_hz": 197.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 7.1,
+   "f0_hz": 174.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 25.6,
+   "f0_hz": 80.0,
+   "hit": true
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 6.8,
+   "f0_hz": 82.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 6.4,
+   "f0_hz": 74.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 6.6,
+   "f0_hz": 168.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 5.9,
+   "f0_hz": 154.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 5.7,
+   "f0_hz": 70.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 6.5,
+   "f0_hz": 193.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 5.5,
+   "f0_hz": 139.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 6.2,
+   "f0_hz": 128.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 5.9,
+   "f0_hz": 196.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 7.0,
+   "f0_hz": 199.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 6.6,
+   "f0_hz": 156.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 6.3,
+   "f0_hz": 48.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "carbon/10",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 6.5,
+   "f0_hz": 169.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 100,
+   "state": "omni",
+   "comb_snr_db": 5.9,
+   "f0_hz": 86.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 100,
+   "state": "sense",
+   "comb_snr_db": 6.7,
+   "f0_hz": 165.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 100,
+   "state": "comm",
+   "comb_snr_db": 6.1,
+   "f0_hz": 71.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 250,
+   "state": "omni",
+   "comb_snr_db": 5.9,
+   "f0_hz": 57.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 250,
+   "state": "sense",
+   "comb_snr_db": 6.9,
+   "f0_hz": 68.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 250,
+   "state": "comm",
+   "comb_snr_db": 6.4,
+   "f0_hz": 25.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 500,
+   "state": "omni",
+   "comb_snr_db": 6.8,
+   "f0_hz": 95.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 500,
+   "state": "sense",
+   "comb_snr_db": 6.4,
+   "f0_hz": 93.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 500,
+   "state": "comm",
+   "comb_snr_db": 6.1,
+   "f0_hz": 164.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 1000,
+   "state": "omni",
+   "comb_snr_db": 6.3,
+   "f0_hz": 138.0,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 1000,
+   "state": "sense",
+   "comb_snr_db": 6.1,
+   "f0_hz": 46.5,
+   "hit": false
+  },
+  {
+   "agc": "norm",
+   "blade": "plastic",
+   "rate": 1000,
+   "state": "comm",
+   "comb_snr_db": 6.0,
+   "f0_hz": 197.5,
+   "hit": false
+  }
+ ]
+}

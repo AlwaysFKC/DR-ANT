@@ -1,150 +1,154 @@
-# Diseño: DR-ANT
+# Diseño: DR-ANT (Dual-Role ANTenna)
 
-Estado: borrador v0.1. Todo número de desempeño es un **objetivo** salvo los marcados como "modelo", que vienen de `sim/espar_model.py` (primer orden, optimista).
+Estado: v0.2 (2026-12-27). Sustituye la v0.1. Cifras marcadas **NEC** = modelo de momentos `sim/espar_design.py`; **escena** = `sim/isac_scene.py`. Ambas son simulaciones con supuestos declarados; nada está medido todavía. Fundamentos y fuentes: `docs/fundamentos.md`.
 
 ## 1. Qué se propone
 
-Un receptor de 2.4 GHz con una antena reconfigurable de un solo puerto. Escucha el tráfico de routers Wi-Fi y balizas BLE comerciales sin modificar y trabaja en dos modos:
+Un receptor de 2.4 GHz de un solo puerto con una antena ESPAR reconfigurable, que escucha tráfico de routers Wi-Fi y balizas BLE comerciales sin modificar. Tiene dos papeles que la física pone en conflicto:
 
-- **Comunicación (C):** recibe de un TX elegido (por MAC) con el haz hacia él y un nulo hacia el interferente.
-- **Sensing (S):** usa los routers como iluminadores de oportunidad. Pone un nulo sobre el iluminador para que el eco no quede enterrado bajo la señal directa, detecta movimiento y busca la firma periódica de un rotor.
+- **Comunicación (C):** haz hacia el TX deseado y nulo hacia el interferente. Se mide la SIR, la pérdida de tramas por número de secuencia y la carga útil decodificada.
+- **Sensing (S):** el router es el iluminador de oportunidad. La antena pone el nulo sobre él y el haz sobre el sector vigilado. Así recupera el rango dinámico del CSI de 8 bits y cambia el vector estático (multitrayecto físico) para salir de los puntos ciegos. Detecta movimiento humano (mapa angular) y la firma armónica de un rotor (blanco: dron sin enlace RF).
+- **Supervisor ISAC:** recorre el frente de Pareto entre los dos objetivos, o intercala estados paquete a paquete para operar ambos modos a la vez.
 
-Un supervisor decide el modo y la configuración con un lazo cerrado.
+## 2. Antena
 
-Aplicación: un dron guiado por fibra óptica no emite radio, así que un detector de RF no lo ve. Sus rotores sí dispersan señales Wi-Fi ambientales con una modulación periódica. La demostración usa un rotor de banco como blanco controlado y movimiento humano como segundo blanco.
+### 2.1 Geometría (NEC, `sim/out/espar_design.json`)
 
-## 2. Qué cambia respecto a la propuesta inicial
-
-| Propuesta inicial | Diseño actual | Motivo |
+| Parámetro | Valor | Origen |
 |---|---|---|
-| Dron cebo con fibra óptica | El dron es el **blanco**. No se vuela nada | La fibra y el vuelo no puntúan. Llevar baterías y volar en Japón es un riesgo |
-| "Perturbaciones tipo peine por el aire del dron" | Firma micro-Doppler: líneas armónicas separadas por la frecuencia de paso de pala | Es el mecanismo físico documentado (ver referencias) |
-| La antena no estaba definida | ESPAR de 7 monopolos con terminaciones conmutables | Un criterio entero del concurso es la reconfigurabilidad |
-| "Autoadaptable" sin definir | Lazo cerrado con costo medible y algoritmo concreto | Se puede medir y demostrar |
-| Sensing y comunicación como ideas separadas | El mismo nulo sirve en ambos modos | Es el argumento de creatividad |
+| Frecuencia | 2.412 a 2.472 GHz (canales 1 a 13), centro 2.442 GHz | ISM 2.4 GHz |
+| Elementos | 1 monopolo activo central y 6 parásitos a 60° | ATR (Sun 2004) |
+| Radio del anillo | 0.25 λ = 30.7 mm | Harrington, ATR |
+| Altura de monopolo | 0.235 λ = 28.8 mm, varilla de latón de Ø2 mm | ajuste NEC |
+| Plano de tierra | disco de radio 0.5 λ = 61.4 mm (Ø123 mm) | compacto |
+| Faldón | cilindro de 0.25 λ = 30.7 mm bajo el borde | haz al horizonte (Schlub 2003) |
+| Conmutador por parásito | SP4T de sintonía de apertura (BGSA143GL10: R_ON 1.15 Ω, C_OFF 140 fF, 3 GPIO) | hoja de datos |
+| Estados por parásito | vía a tierra (corto), 4.7 nH, 1.0 pF, todo apagado (≈ −j105 Ω) | búsqueda E6 en NEC |
+| Configuraciones | 4⁶ = 4096; **789 con RL > 6 dB en los canales 1, 7 y 13** | NEC |
 
-## 3. Arquitectura
+La placa es FR4 de 1.6 mm, cobre superior como tierra, conmutadores y control en la cara inferior. El faldón es una tira de latón o un tubo de cobre soldado al borde. El modelo NEC no incluye el FR4 ni el conector: los verifica openEMS en F2.
 
-```
- COTS TX (router, hotspot, baliza BLE)  ──aire──►  ESPAR 7 monopolos (1 puerto)
-                                                     │ cable coaxial / u.FL
-                                                     ▼
-                                        ESP32-S3 (u.FL), 1 cadena RF
-                                        modo promiscuo + CSI + RSSI por MAC
-                                          │ I2C                  │ USB serie
-                                          ▼                      ▼
-                           expansor GPIO ─► 6 × SP4T         PC (Python)
-                           (estado de cada parásito)          dashboard + supervisor
-```
+### 2.2 Desempeño simulado (NEC)
 
-Una sola cadena RF significa que solo se ve un patrón a la vez. Eso condiciona todo el diseño (sección 6).
+| Magnitud | Valor |
+|---|---|
+| Ganancia realizada del haz en el horizonte | 5.3 a 5.7 dBi en las 12 direcciones de 30° |
+| Estado "todo apagado" (casi omni) | 0.7 dBi en el horizonte, pico a 85° desde el cenit |
+| Haz a 0°: HPBW, frente/espalda, RL (canales 1/7/13) | 85°, 14.4 dB, 7.0 / 6.6 / 6.2 dB |
+| Contraste haz − nulo (peor caso en la banda), mediana por separación | 60°: 13.9 dB · 90°: 18.2 · 120°: 17.7 · 150°: 17.6 · 180°: 16.9 |
+| Sin faldón (disco 0.75 λ) | pico a 35° desde el cenit, −1.1 dBi en el horizonte |
+| Con 2 estados (SPDT) en vez de 4 | contraste a 120° de 12.7 dB en lugar de 22.3 dB |
 
-## 4. Antena
+Lectura honesta: el RL de ~6 dB es el mínimo aceptable (la especificación de ATR para su ESPAR de TV es RL > 6 dB). En F2 se agrega una red de adaptación fija en el puerto central, centrada en la impedancia típica del libro de códigos. Se esperan nulos medidos de 10 a 15 dB (ATR midió unos 19 dB con varactores en cámara anecoica).
 
-### 4.1 Geometría
+### 2.3 Libro de códigos
 
-| Parámetro | Valor | Nota |
+`sim/out/codebook.json`: para cada par (haz, nulo) en una rejilla de 30° (12 haces y 108 pares con separación ≥ 60°), la configuración que maximiza el contraste en el peor canal manteniendo el haz a ≤ 3 dB del máximo. Se recalibra con medición (F4) y el lazo cerrado lo refina en línea.
+
+## 3. Receptor (solo recepción)
+
+- **ESP32-S3** (DevKitC-1U, conector u.FL) en `WIFI_MODE_NULL` y modo promiscuo, con CSI activado (LLTF y HT-LTF). BLE en escaneo **pasivo**. Nunca se llama a funciones de transmisión: no hay ping, ESP-NOW, sondas ni escaneo activo.
+- Cada paquete lleva: MAC origen, número de secuencia, RSSI, `agc_gain` y `fft_gain`, marca de tiempo, CSI y **estado de antena vigente**. El estado se cambia entre paquetes, y los paquetes cuya recepción cruza un cambio se descartan.
+- Control de la antena: 18 líneas (6 × 3 GPIO) mediante dos expansores de E/S o registros de desplazamiento, alimentados a 3.3 V. Cambio de estado en microsegundos.
+- Ganancia: se prueba con AGC libre y con ganancia fija por estado (`esp_csi_gain_ctrl`). En el modelo de escena la ganancia fija es lo que permite detectar blancos de −30 dBsm (sección 5.3).
+- PC (Python): captura en un proceso por puerto serie, procesado y panel en tiempo real.
+- Verificación de R1: un segundo receptor (otro ESP32 en modo sniffer o un analizador) confirma que nunca aparece la MAC del receptor. Queda registrado en el video.
+
+## 4. Modo comunicación
+
+1. **Descubrimiento:** se recorren los 12 haces y se registra el RSSI de cada MAC. PPCC (correlación con los patrones calibrados) estima la DoA del TX deseado A y del interferente B (Taromaru y Ohira; Rzymowski 2022).
+2. **Libro de códigos:** se carga el estado (haz A, nulo B).
+3. **Refinamiento en línea:** ascenso por coordenadas sobre los 6 parásitos (4 estados cada uno) con el costo J = RSSI_A − RSSI_B, promediado en una ventana. Se repite si J cae 3 dB o si cambia la DoA.
+4. **Métricas en pantalla:** J (SIR), tasa de pérdida de tramas de A por huecos en el número de secuencia (sin descifrar), y para BLE la tasa de recepción de anuncios y la carga útil decodificada.
+
+Para que la interferencia esté limitada por SINR y no por CSMA, B se pone en un canal parcialmente solapado (A en el 6, B en el 8 o el 9) y cerca del receptor. Hay un caso BLE: baliza en el canal 37, solapado por un Wi-Fi con tráfico en el canal 1.
+
+## 5. Modo sensing
+
+### 5.1 Física (detalle en fundamentos §3)
+
+- El AGC y los 8 bits del CSI se reparten según la potencia total, dominada por el trayecto directo. El ruido de ganancia por paquete es multiplicativo, así que la cifra que importa es eco/directo = |H_d|/|H_s|.
+- Cada estado de antena cambia H_s antes de la fase aleatoria del receptor. Es el "multitrayecto virtual" de Niu 2018 hecho en hardware, válido con una antena y solo amplitud.
+
+### 5.2 Algoritmos
+
+- **Estado de sensing:** maximiza eco/directo hacia el sector vigilado. Si no se conoce el sector, se maximiza en línea el **SNR de movimiento** = potencia en la banda de movimiento / potencia en una banda de control, durante una calibración de 10 s.
+- **Mapa angular de actividad:** se recorren 6 haces con 200 ms por haz. Para cada uno se calcula la energía de la primera componente principal de las subportadoras en 0.5 a 3 Hz (movimiento de extremidades) frente a la banda de 10 a 20 Hz. Resultado: diagrama polar de dónde hay movimiento, actualizado cada 1.2 s.
+- **Detector de rotor:** amplitud de subportadoras (excluyendo DC y bordes), primera componente principal, periodograma de **Lomb-Scargle** (muestreo no uniforme), suma armónica en f₀ … 4f₀ y búsqueda de f₀ entre 20 y 200 Hz. Umbral fijado con datos sin blanco para una Pfa dada.
+
+### 5.3 Resultados de la escena (supuestos en `sim/isac_scene.py`)
+
+Escena: sala de 6 × 5 m. TX A a 0° y 3 m (20 dBm EIRP), TX B a 120° y 1.5 m, rotor a 60° y 1.2 m. Hélice de 10" a 2400 rpm (línea esperada a 80 Hz). Paquetes de A con llegada de Poisson. Ventana de 2 s.
+
+Frente de Pareto (963 estados adaptados):
+
+| Estado | SIR A/B | Eco/directo (dB re 1 m²) |
 |---|---|---|
-| Frecuencia central | 2.45 GHz (λ = 122.4 mm) | Banda ISM, canales Wi-Fi 1 a 13 y BLE |
-| Elementos | 1 activo en el centro y 6 parásitos en un hexágono | Configuración ESPAR clásica |
-| Radio del hexágono | λ/4 ≈ 30.6 mm | Punto de partida del modelo. Se optimiza en F2 |
-| Altura de monopolo | ≈ 0.24 λ ≈ 29 mm | Se ajusta por simulación (efecto del grosor) |
-| Plano de tierra | disco o cuadrado de ≥ 150 mm sobre PCB FR4 | Los monopolos son varilla de latón soldada a la PCB |
-| Polarización | vertical lineal | |
+| Todo apagado (referencia) | −0.9 dB | −13.5 dB |
+| Mejor comunicación | **+17.2 dB** | −12.5 dB |
+| Mejor sensing | −18.3 dB | **+8.1 dB** |
 
-### 4.2 Reconfiguración
+Detección del rotor con ganancia fija por estado, 500 paquetes/s (estadística de peine en dB; sin blanco da entre 5.6 y 7.4 dB; "sí" = f₀ estimada dentro de ±2 Hz de 80 Hz):
 
-Cada parásito se conecta con un conmutador SP4T (u otro equivalente) a una de 4 terminaciones a tierra: corto, abierto, reactancia inductiva o reactancia capacitiva. Son 4⁶ = 4096 configuraciones, todas digitales (sin tensiones altas, sin curva de varactor por calibrar, conmutación en microsegundos).
-
-Antecedentes: la ESPAR clásica (un activo y parásitos con reactancias variables) forma haz y nulos con un solo puerto y sin red de alimentación. Hay trabajo con conmutadores RF analógicos en lugar de varactores y trabajo con algoritmos adaptativos que solo usan potencia recibida (ver `docs/referencias.md`). Lo que se propone es usar una terminación discreta de 4 estados y un código preoptimizado más ajuste en línea.
-
-### 4.3 Resultado del modelo (sim/out_model.txt)
-
-Modelo de impedancias mutuas de monopolos sobre plano infinito, 2 Ω de pérdida por elemento cargado, nulo con piso de −25 dBi, condición de pérdida de retorno > 6 dB. La comprobación de cordura (todos abiertos) da 5.34 dBi frente a 5.16 dBi de la teoría.
-
-| Juego de 4 estados (reactancia, Ω) | Configs con RL > 6 dB | Ganancia pico (modelo) | G(haz) − G(nulo) mediana, separación 60° / 120° / 180° |
+| RCS de pala (pico) | Todo apagado | Comunicación | Sensing |
 |---|---|---|---|
-| A: corto, abierto, +j50, −j50 | 192 de 4096 | 9.2 dBi | 12 / 16 / 17 dB |
-| **B: corto, abierto, +j25, −j100** | 1040 de 4096 | 9.6 dBi | **21 / 25 / 25 dB** |
-| C: +j100, +j30, −j30, −j100 | 394 de 4096 | 9.1 dBi | 18 / 21 / 22 dB |
-| Reactancia continua (cota, varactores) | | | 31 a 34 dB (con piso de −25 dBi) |
+| −20 dBsm (carbono) | 19.8 sí | 18.0 sí | 22.6 sí |
+| −30 dBsm | 12.9 sí | 9.7 sí | 21.7 sí |
+| −40 dBsm (plástico, supuesto) | 6.4 no | 7.1 no | **17.9 sí** |
 
-Lectura: con 4 estados discretos por elemento se obtiene la mayor parte de lo que daría un varactor continuo. El juego B es el candidato. Los 9 dBi de ganancia son optimistas: una ESPAR de λ/4 trabaja cerca de la superdirectividad, con alto Q y mucha sensibilidad a tolerancias. Se espera menos (5 a 7 dBi) y nulos de 10 a 15 dB tras la fabricación. El lazo cerrado (sección 6) existe para compensar esa diferencia.
+Con el AGC normalizando cada paquete (caso pesimista), solo el estado de sensing detecta el blanco de −20 dBsm (23.2 dB) y ninguno detecta los de −30 o −40 dBsm. Hay dos lecciones: la ganancia fija se mide en F0, y el estado de antena decide la detección de blancos débiles.
 
-Forma de los haces (juego B, modelo): pico 9.6 dBi, ancho a −3 dB de unos 111°, relación frente/atrás 12 dB, mínimo −7.6 dBi. Los haces son anchos: el sistema distingue 6 sectores, no apunta con precisión. El nulo de la figura (`sim/out/espar_model_patterns.png`) es una muesca angosta, de pocos grados, así que un error de ángulo o de fabricación lo desplaza y lo hace menos profundo. Por eso el ajuste en línea es parte del diseño.
+Lo que la escena no modela: la variación del AGC real del ESP32, el ruido de fase del oscilador, el movimiento de personas y la vibración del banco. Las RCS de pala son supuestos.
 
-Lo que el modelo **no** incluye: PCB finita, acoplamiento a las pistas de control, pérdidas reales de los conmutadores, tolerancia de los componentes. Se cubre en F2 con simulación de onda completa.
+## 6. Supervisor ISAC
 
-## 5. Modos y algoritmos
+- Modo C, modo S y modo **ISAC**:
+  - (a) un estado del frente de Pareto elegido con un control "más comunicación ↔ más sensing";
+  - (b) intercalado de los estados C y S paquete a paquete con una proporción configurable, por ejemplo 30/70. Cada flujo queda a una fracción de la tasa, y Lomb-Scargle tolera el muestreo irregular.
+- Disparadores automáticos: J por debajo del umbral pasa a C. Una detección en el mapa de actividad pasa a S, enfocando el sector.
+- El panel muestra el modo, el patrón polar del estado vigente (calibrado), J, la pérdida de tramas, el mapa de actividad, el espectrograma con el peine marcado y la posición actual en el frente de Pareto.
 
-### 5.1 Observables
+## 7. Montaje de demostración y magnitudes medidas
 
-El ESP32-S3 en modo promiscuo entrega, por cada trama recibida: MAC transmisor, RSSI, canal, número de secuencia y CSI (amplitud y fase por subportadora, unas 52 a 64 en 20 MHz). BLE en escaneo pasivo entrega MAC, RSSI y carga útil de la baliza.
+Mesa de 2 × 1.5 m. ESPAR en un mástil de 30 cm. Router A, hotspot o router B, banco del rotor fuera de la línea A-receptor (dependencia biestática), una persona que camina y un portátil con el panel. Todo cabe en dos maletas.
 
-### 5.2 Modo comunicación
-
-- **Costo:** J = RSSI(MAC objetivo) − RSSI(MAC interferente más fuerte), medido con tramas de ambos en la misma ventana de configuración.
-- **Búsqueda:** (1) barrido de las 6 direcciones del libro de códigos; (2) ascenso coordenada a coordenada sobre los 6 parásitos (4 estados cada uno), partiendo del mejor haz; (3) repetición cuando J cae más de 3 dB.
-- **Métricas visibles:** J antes y después, tasa de tramas recibidas del objetivo (por número de secuencia) y para BLE la carga útil decodificada de la baliza.
-- **Comparación:** antena de referencia (monopolo con parásitos abiertos) en el mismo lugar y en la misma ventana de tiempo.
-
-### 5.3 Modo sensing
-
-1. **Nulo sobre el iluminador.** Se busca la configuración que minimiza la potencia directa del router manteniendo cobertura del área. La hipótesis es que la profundidad de modulación (varianza de la amplitud de CSI sobre su media) del eco aumenta frente a la antena omni. **Se mide con un experimento A/B (E5).**
-2. **Mapa angular de actividad.** Se recorren los 6 haces. Para cada uno se calcula la varianza temporal de la amplitud de CSI en una ventana corta. El resultado es un diagrama polar de "dónde se mueve algo". Hay antecedentes de detección de movimiento con antenas de patrón reconfigurable y Wi-Fi sin modificar.
-3. **Firma de rotor.** Con el haz en el sector más activo se recoge CSI a la máxima tasa posible, se reduce a una serie (primera componente principal de las subportadoras), se calcula la STFT y se busca un peine armónico: una frecuencia fundamental f₀ con picos en 2f₀, 3f₀, con f₀ en la banda de paso de pala del rotor. El movimiento humano ocupa por debajo de unos 20 Hz, así que la banda separa ambos.
-
-### 5.4 Presupuesto de muestreo (verificar en la puerta G0)
-
-Frecuencia de paso de pala = rpm / 60 × número de palas. Un rotor de banco de 2 palas entre 3000 y 6000 rpm da 100 a 200 Hz. Se necesita una tasa de CSI de al menos 2.5 veces ese valor, es decir ~500 a 1000 tramas/s. Un router en reposo solo emite beacons a ~10 Hz, así que hace falta tráfico: un portátil que haga streaming o `iperf` a otro cliente de la misma red genera tramas que el ESP32 solo escucha. La tasa real de CSI en modo promiscuo del ESP32-S3 **no está verificada**. Esa es la primera medición del proyecto.
-
-El micro-Doppler de dron a escala pequeña es débil: reportes comerciales dan ecos de pala 20 a 40 dB por debajo del cuerpo en radar dedicado. Con Wi-Fi y un ESP32 el alcance esperado es de 1 a 3 m. Se declarará así.
-
-### 5.5 Supervisor
-
-Máquina de estados: `ESCUCHA → SENSING → (TX objetivo con SIR bajo) → COMUNICACIÓN → ESCUCHA`. Dos disparadores: caída de J por debajo de un umbral o una detección de actividad. Con una cadena RF, la "simultaneidad" es por división de tiempo (p. ej. 70% sensing, 30% comunicación). Hay que medir la pérdida que esto causa en cada modo.
-
-## 6. Montaje de demostración y experimentos
-
-Mesa de 1.5 × 1 m: ESPAR sobre un mástil de 30 cm, router A (objetivo), router o hotspot B (interferente), rotor de banco (motor sin escobillas con hélice, controlador y fuente de laboratorio, con protector), una persona caminando. Portátil con el panel: modo actual, patrón polar en vivo, J y SIR, tasa de tramas, mapa angular de actividad y espectrograma con el peine marcado.
-
-| ID | Experimento | Magnitud | Objetivo (a confirmar) |
+| ID | Experimento | Magnitud | Objetivo |
 |---|---|---|---|
-| E1 | S11 de la antena en cada estado (NanoVNA) | |S11| en 2.4 a 2.5 GHz | RL > 6 dB en los estados del libro de códigos |
-| E2 | Patrón en 6 haces y 1 nulo (giratoria y fuente de referencia) | Ganancia relativa, F/B, profundidad del nulo | haz hacia delante 4 a 6 dB sobre el monopolo, nulo ≥ 10 dB |
-| E3 | Simulación frente a medición | Diferencia de ángulo de haz y de nulo | ≤ 15° |
-| E4 | Comunicación con interferente | ΔSIR, tasa de tramas, 10 posiciones | ΔSIR mediana ≥ 10 dB |
-| E5 | A/B del nulo sobre el iluminador | Profundidad de modulación de CSI | mejora ≥ 3 dB |
-| E6 | Detección del rotor | ROC frente a persona y ventilador, a 1, 2, 3 m | Pd ≥ 0.9 con Pfa ≤ 0.1 a 1 a 2 m |
-| E7 | Convergencia del lazo | Tiempo hasta J estable | < 5 s |
-| E8 | Reproducibilidad | Un estudiante ajeno repite B1 con la guía | lo logra en una sesión |
+| E1 | S11 por estado (VNA de 6 GHz) | \|S11\| en canales 1 a 13 | RL > 6 dB en el libro de códigos |
+| E2 | Patrón con giratoria y baliza o router como fuente, RSSI | ganancia relativa, F/B, profundidad de nulo, inclinación | 12 haces, nulo ≥ 10 dB |
+| E3 | NEC/openEMS frente a medición | error de ángulo de haz y de nulo | ≤ 15° |
+| E4 | Comunicación con interferente, 10 posiciones | ΔSIR, pérdida de tramas, carga BLE | ΔSIR mediana ≥ 10 dB frente a la referencia |
+| E5 | A/B de eco/directo y SNR de movimiento | estado S frente a todo apagado | mejora ≥ 5 dB |
+| E6 | Rotor: carbono y plástico, 1/2/3 m | ROC de la estadística de peine, frente a persona, ventilador y vacío | Pd ≥ 0.9 con Pfa ≤ 0.1 a 1 a 2 m (carbono) |
+| E7 | Convergencia del lazo | tiempo hasta J estable | < 5 s |
+| E8 | Frente de Pareto medido | SIR y SNR de movimiento por estado | existe el compromiso y se recorre en vivo |
+| E9 | Reproducibilidad | un estudiante ajeno repite B1 | lo logra en una sesión |
 
-La medición de patrón usa el NanoVNA como fuente en un laboratorio propio (potencia del orden de −10 dBm) y **no forma parte del equipo que viaja a Japón**.
+## 8. Material educativo
 
-## 7. Valor educativo
+Tres prácticas de 15 minutos con una página de teoría cada una:
 
-Tres experimentos de aula, cada uno con una página de teoría para no ingenieros:
+- **B1 "Encuentra el router":** girar el haz y ver el RSSI. Se explica el acoplamiento y la idea de Yagi.
+- **B2 "Escóndete del router":** poner un nulo y ver caer la señal. Se explica la interferencia.
+- **B3 "Ve sin cámara":** el mapa de actividad y la hélice. Se explican el eco, los vectores estático y dinámico y por qué el nulo ayuda.
 
-- **B1 "Encuentra el router":** girar el haz y ver el RSSI subir y bajar.
-- **B2 "Escóndete del router":** colocar un nulo y ver la señal caer.
-- **B3 "Ve moverse a alguien":** mapa angular de actividad al caminar.
+Se publican el proyecto KiCad, los archivos para el ensamblaje por un servicio PCBA, el firmware, el panel, el libro de códigos y los scripts NEC.
 
-Se publican los archivos de la PCB, el firmware, el panel y un libro de códigos precalculado.
+## 9. Riesgos
 
-## 8. Riesgos
+| Riesgo | Prob. | Mitigación |
+|---|---|---|
+| Tasa de CSI pasiva < 250 paquetes/s o caídas del controlador | media | F0 lo mide. Rotor a menor rpm (líneas a 40 Hz). Plan B: persona y ventilador |
+| Ganancia fija no disponible o inestable | media | Normalización por estado con el RSSI. El estado S sigue siendo necesario (escena) |
+| Nulos medidos poco profundos | alta | Libro de códigos calibrado con medición y lazo cerrado. Segunda PCB prevista |
+| RL bajo en algunos estados | media | Red de adaptación fija en el puerto central. Se filtra el libro de códigos |
+| Encapsulado TSLP-10 difícil | alta | Ensamblaje por servicio PCBA. Alternativa: SPDT, con 2 estados y menos contraste |
+| CSMA oculta el efecto del nulo | media | Canal solapado o caso BLE (sección 4) |
+| Reglas de Japón (TX certificados, rotor, baterías) | media | Routers comprados en Japón o celulares en hotspot. Rotor con fuente de red y protector, sin baterías |
+| Equipo de 2 personas | cierta | Plan con reparto de roles y pocas dependencias (tasks.md) |
 
-| Riesgo | Prob. | Efecto | Mitigación |
-|---|---|---|---|
-| El CSI del ESP32-S3 no alcanza la tasa para el rotor | media | P4 no se cumple | Puerta G0. Plan B: blanco ventilador y persona. Plan C: receptor SDR de solo recepción (ver software.md) |
-| El nulo no mejora el sensing | media | P3 no se cumple | Se reporta el resultado negativo y se usa el nulo solo en C. El experimento sigue siendo válido para el criterio de calidad |
-| La ESPAR fabricada no sigue al modelo | alta | Nulos poco profundos | Calibración por estado. El lazo cerrado corrige. Segunda PCB prevista |
-| Conmutadores con demasiada pérdida a 2.4 GHz | media | Menos ganancia | Elegir con datasheet y probar en F2. Alternativa: 2 diodos PIN por elemento |
-| Reglas de Japón sobre rotores y baterías en el recinto | media | Demo limitada | Banco con fuente de laboratorio, sin baterías. Consultar al comité |
-| Un solo RF chain impide ver dos patrones a la vez | cierta | Simultaneidad limitada | División de tiempo y cuantificar la pérdida |
-| Cronograma corto hasta el 31 de dic. | alta | Propuesta débil | Solo F0 y F1 antes de esa fecha. Resto depende de ser semifinalista |
+## 10. Preguntas al comité
 
-## 9. Preguntas abiertas para el comité
-
-- ¿El hardware que el equipo ya posee cuenta en el costo? Se propone declararlo con valor de mercado.
-- ¿Se permite un rotor de banco alimentado desde red como blanco?
-- ¿Se puede medir el patrón de la antena en un laboratorio propio antes del viaje y presentar solo los resultados?
+- ¿Se declara el valor del equipo propio (portátil, impresora 3D) en el costo?
+- ¿Se permite un rotor de banco con protector y fuente de red en el recinto?
+- ¿Se aceptan mediciones de patrón hechas en el laboratorio propio antes del viaje?

@@ -1,41 +1,37 @@
-# Software necesario
+# Software
 
-Regla del reto: se permite software con licencia de la universidad o gratuito. Cualquier otro software comercial entra al presupuesto. Todo lo de esta lista es gratuito.
+Regla del reto: software con licencia de la universidad o gratuito. Todo lo de esta lista es gratuito, así que no entra al presupuesto.
 
-## Ya instalado y en uso
+## ¿Basta con Visual Studio Code para ESP-IDF?
 
-| Herramienta | Uso | Estado |
-|---|---|---|
-| Python 3.12, uv, NumPy, SciPy, Matplotlib | Modelo ESPAR, procesamiento, panel | Instalado en `.venv` de esta carpeta |
+Casi. VS Code es solo el editor. ESP-IDF es el kit de desarrollo de Espressif: compilador, bibliotecas Wi-Fi y CSI, y herramientas de grabación. La forma cómoda de tenerlo es:
 
-## Lo que necesito que instales y uses tú
+1. Instalar **VS Code** (no está instalado en este PC; Visual Studio "a secas" no sirve).
+2. Instalar la extensión **"ESP-IDF" de Espressif** desde el marketplace de extensiones.
+3. Ejecutar el asistente de la extensión (*Configure ESP-IDF Extension*), opción *Express*, versión **5.5.x**. Descarga ESP-IDF, el compilador y Python por su cuenta (unos 2 a 3 GB).
+4. Probar con el ejemplo `wifi/getting_started` o con `esp-csi/examples/get-started/csi_recv` adaptado a modo pasivo.
 
-| Software | Para qué | Cuándo | Qué me devuelves |
-|---|---|---|---|
-| **openEMS** (con Octave o su interfaz Python) | Simulación de onda completa de la ESPAR sobre PCB finita (T2.1, T2.2) | F2 (ene 2027). Para la propuesta basta el modelo actual | Archivos de resultados (S11 por estado y patrones 3D) |
-| **KiCad 8 o superior** | Esquemático y PCB del plano de tierra y control (T2.5) | F2 | Proyecto en `hardware/` |
-| **ESP-IDF 5.x** (o PlatformIO con ESP-IDF) | Firmware de captura de CSI y control (T0.1, T5.1) | **Ahora**, para F0 | Registros de datos y el proyecto compilable |
-| **NanoVNA-Saver** o la aplicación del NanoVNA | Medir S11 por estado (F4) | F3 y F4 | Archivos `.s1p` |
-| **Overleaf o LaTeX** con la plantilla IEEE TAP | Reporte final de 2 columnas (T8.1) | Mayo 2027 | PDF |
+Así que con VS Code y esa extensión basta. No hay que instalar ESP-IDF a mano.
 
-## Opcionales
+El IDE de Arduino también trae el núcleo de ESP32, pero ahí no se controla la configuración de CSI ni de la ganancia. Para F0 conviene ESP-IDF.
 
-| Software | Para qué |
+## Ya instalado y usado en esta carpeta (`.venv`)
+
+| Herramienta | Uso |
 |---|---|
-| CST, HFSS o FEKO (licencia de la universidad) | Contrastar openEMS, si ya existe acceso |
-| 4nec2 o PyNEC | Verificación rápida de monopolos, sin necesidad de onda completa |
-| Qucs-S o ngspice | Circuito de terminaciones y modelo S2P de conmutadores |
-| Jupyter | Análisis de las mediciones de F0 |
+| Python 3.12, uv, NumPy, SciPy, Matplotlib | modelos, escena, figuras |
+| **PyNEC 2.4 (NEC-2, método de momentos)** | `sim/espar_nec.py`, `sim/espar_design.py`: antena completa con tierra en malla de hilos y faldón |
+| pypdf, BeautifulSoup, PyMuPDF | extracción de texto de las referencias y revisión del PDF |
+| python-docx y MS Word (por COM) | `proposal/build_proposal.py` genera el DOCX y el PDF, y cuenta páginas |
 
-## Si falla el ESP32 (plan C)
+## Lo que necesitas instalar tú, y cuándo
 
-Un receptor SDR de solo recepción con convertidor a 2.4 GHz daría muestreo continuo y fase coherente. Cuesta más y es más complejo; se evalúa solo si G0 lo exige. No se compra sin decidirlo antes.
+| Software | Para qué | Cuándo |
+|---|---|---|
+| VS Code + extensión ESP-IDF | firmware de F0 | **ahora**, para F0 (enero) |
+| openEMS (con Python o Octave) | onda completa con FR4, conector y faldón (T2.1). NEC no modela el dieléctrico | F2, después del 22 de enero |
+| KiCad 8 o superior | PCB (T2.4) | F2 |
+| NanoVNA-Saver (sirve también con LiteVNA) | S11 por estado | F3 y F4 |
+| Overleaf con plantilla IEEE TAP | reporte final | mayo |
 
-## Lo que puedo hacer yo sin que instales nada
-
-- Mejorar el modelo ESPAR y generar los libros de códigos preliminares.
-- Escribir el análisis de señal (STFT, detector de peine) y probarlo con datos sintéticos.
-- Escribir el simulador de tramas para probar el lazo cerrado.
-- Redactar la propuesta, la teoría para no ingenieros y la guía.
-
-Lo que no puedo: simular con openEMS ni medir (no tengo acceso a tu hardware), ni comprar piezas, ni contactar al mentor o al comité.
+CST o HFSS no hacen falta. NEC-2 y openEMS cubren el diseño y la verificación.

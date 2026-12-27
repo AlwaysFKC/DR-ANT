@@ -1,52 +1,48 @@
 # competicion-antena (DR-ANT)
 
-Propuesta para el **2027 IEEE AP-S Student Design Contest**: *Reconfigurable Receiving Antennas for ISAC*.
-
-Nombre de trabajo: **DR-ANT**. Repo remoto: https://github.com/AlwaysFKC/DR-ANT (vacío al 2026-12; aún no se ha subido nada).
+Propuesta para el **2027 IEEE AP-S Student Design Contest**: *Reconfigurable Receiving Antennas for ISAC*. Repo: https://github.com/AlwaysFKC/DR-ANT
 
 ## Idea en una frase
 
-Una antena receptora de un solo puerto (7 monopolos, 1 activo y 6 parásitos con terminaciones reactivas conmutables, tipo ESPAR) que, sobre señales Wi-Fi/BLE comerciales sin modificar:
+DR-ANT (Dual-Role ANTenna) es una ESPAR de 7 monopolos y un solo puerto, con conmutadores SP4T en los parásitos y faldón de tierra, conectada a un ESP32-S3 que solo escucha tráfico Wi-Fi y BLE comercial:
+- En **comunicación** apunta al router deseado y pone un nulo al interferente.
+- En **sensing** pone el nulo al router (el iluminador) y apunta al sector vigilado, para detectar personas y la firma armónica de un rotor. La aplicación son los drones sin enlace de radio.
+- Un supervisor recorre el **compromiso** entre los dos modos en vivo.
 
-- en **modo comunicación** apunta el haz al transmisor deseado y pone un nulo sobre el interferente;
-- en **modo sensing** pone el nulo sobre el iluminador (el router) para realzar los ecos y detecta movimiento humano y la firma micro-Doppler de un rotor;
-- elige sola el modo y la configuración con un lazo cerrado que usa el RSSI por MAC como función de costo.
+## Estado (2026-12-27)
 
-Aplicación: detección pasiva de drones sin enlace de radio (p. ej. los guiados por fibra óptica), que los detectores RF no ven.
-
-## Estado
-
-| Hito | Fecha límite | Estado |
+| Hito | Fecha | Estado |
 |---|---|---|
-| Propuesta (4 págs, PDF) + carta del mentor | 2026-12-31 (GMT-10) | no iniciado |
-| Semifinalistas anunciados (reciben US$1,500) | 2027-01-22 | |
-| Entrega final (video, instrucciones, reporte) | 2027-05-24 | |
+| Propuesta de 4 págs y carta del mentor | **2026-12-31, 23:59 GMT-10** (2027-01-01, 04:59 en Colombia) | borrador listo en `proposal/` (4 págs, TNR 12). Falta: datos de portada, revisión, carta firmada |
+| Semifinalistas | 2027-01-22 | |
+| Entrega final | 2027-05-24 | |
 | Simposio, Kioto | 2027-06-20 a 25 | |
 
-## Mapa de la carpeta
+## Mapa
 
 | Ruta | Contenido |
 |---|---|
-| `.kiro/steering/context.md` | contexto del proyecto para cada sesión nueva |
-| `.kiro/specs/dr-ant/requirements.md` | requisitos del reto y criterios de aceptación |
-| `.kiro/specs/dr-ant/design.md` | diseño técnico: antena, modos, algoritmos, montaje, experimentos |
-| `.kiro/specs/dr-ant/tasks.md` | **plan de trabajo** por etapas, con puertas de decisión |
-| `docs/evaluacion.md` | evaluación de la propuesta original contra los 4 criterios |
-| `docs/software.md` | software necesario y quién lo ejecuta |
-| `docs/bom.md` | lista de materiales y presupuesto |
-| `docs/referencias.md` | bibliografía y qué respalda cada fuente |
-| `sim/` | modelo ESPAR de primer orden (Python) y sus resultados |
+| `proposal/DR-ANT_proposal.pdf` | **Borrador de la propuesta** (se regenera con `proposal/build_proposal.py`) |
+| `docs/fundamentos.md` | Lo que hay que saber: ESPAR, tierra finita, conmutadores, CSI, micro-Doppler, ESP32 |
+| `docs/evaluacion.md` | Evaluación de la idea original contra los criterios |
+| `docs/carta-mentor-plantilla.md` | Plantilla de la carta del mentor |
+| `docs/bom.md`, `docs/software.md`, `docs/referencias.md` | Materiales, software, fuentes con estado de lectura |
+| `.kiro/specs/dr-ant/` | Requisitos, diseño v0.2, plan de trabajo |
+| `sim/` | Modelos: analítico, NEC-2, escena ISAC, figuras |
+| `refs/tools/` | Descarga y extracción de las referencias (`refs/raw/` queda fuera de git) |
 
-## Convenciones
-
-- Documentos internos en español. Todo lo que se entrega al comité (propuesta, reporte, instrucciones, video) en inglés.
-- Spec primero: se actualiza `.kiro/specs/dr-ant/` antes de construir.
-- Ninguna cifra de desempeño se declara sin una medición o una simulación que la respalde. Las de `design.md` son objetivos.
-
-## Reproducir el modelo
+## Reproducir
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv\Scripts\python.exe numpy scipy matplotlib
-.venv\Scripts\python.exe sim\espar_model.py
+uv pip install --python .venv\Scripts\python.exe numpy scipy matplotlib PyNEC python-docx pypdf beautifulsoup4 pymupdf
+.venv\Scripts\python.exe sim\espar_design.py     # NEC-2: diseño y libro de códigos (~2 min)
+.venv\Scripts\python.exe sim\isac_scene.py       # escena: Pareto y rotor
+.venv\Scripts\python.exe sim\proposal_figs.py    # figuras
+.venv\Scripts\python.exe proposal\build_proposal.py   # DOCX + PDF (requiere MS Word)
 ```
+
+## Convenciones
+
+- Internos en español. Lo que se entrega al comité va en inglés.
+- Ninguna cifra se presenta como medida sin medición. Las de `sim/` están marcadas como modelo.
