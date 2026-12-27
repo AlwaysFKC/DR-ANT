@@ -60,10 +60,10 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 
 ## F2. Diseño y simulación (M)
 
-- [ ] **T2.1** openEMS: ESPAR sobre FR4 con conector y faldón. Comparar con NEC (ganancia, inclinación, RL).
+- [ ] **T2.1** openEMS (instalado: v0.37.0 en `C:\openEMS`, entorno `.venv-ems`): ESPAR sobre FR4 con conector y faldón. Se hacen 7 corridas, una por puerto excitado con los demás en carga, para obtener la matriz S de 7 puertos y los patrones embebidos. Con esos datos el mismo álgebra de red de `sim/espar_design.py` evalúa los 4096 estados sin 4096 corridas. Comparar con NEC (ganancia, inclinación, RL). Primero hay que hacer una prueba de convergencia de la malla con un monopolo solo.
 - [ ] **T2.2** Red de adaptación fija en el puerto central. Reoptimizar L y C de los estados con el modelo S2P del conmutador.
 - [ ] **T2.3** Sensibilidad: ±5% en componentes y ±0.5 mm en la altura. Estimar la profundidad de nulo esperada.
-- [ ] **T2.4** KiCad: tierra, 6 SP4T con vías cortas, expansores, conector al ESP32, LEDs de estado. Archivos para PCBA.
+- [ ] **T2.4** KiCad (instalado: 10.0.9): tierra, 6 SP4T con vías cortas, expansores, conector al ESP32, LEDs de estado. Archivos para PCBA, exportados con `kicad-cli` para que sean reproducibles.
 - [ ] **T2.5** Libro de códigos final y patrones exportados para el PPCC.
 
 **Puerta G2:** RL > 6 dB en ≥ 300 estados y contraste ≥ 15 dB a 120° en openEMS.

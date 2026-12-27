@@ -42,6 +42,8 @@ uv pip install --python .venv\Scripts\python.exe numpy scipy matplotlib PyNEC py
 .venv\Scripts\python.exe proposal\build.py       # DOCX + PDF + verificación de reglas (requiere MS Word)
 ```
 
+Para openEMS (onda completa) hay un segundo entorno con Python 3.13, `.venv-ems`. KiCad 10 está en `D:\KiCad\10.0`. Instrucciones en `docs/software.md`.
+
 ## Convenciones
 
 - Internos en español. Lo que se entrega al comité va en inglés.

@@ -24,13 +24,39 @@ El IDE de Arduino también trae el núcleo de ESP32, pero ahí no se controla la
 | pypdf, BeautifulSoup, PyMuPDF | extracción de texto de las referencias y revisión del PDF |
 | python-docx y MS Word (por COM) | `proposal/build.py` genera el DOCX y el PDF y verifica páginas, fuente, tamaño y presupuesto |
 
-## Lo que necesitas instalar tú, y cuándo
+## Instalado por Martin (verificado el 2026-12-27)
+
+| Herramienta | Dónde | Estado |
+|---|---|---|
+| **openEMS v0.37.0** (CSXCAD v0.7.0), paquete `openEMS_x64_v0.37.0_msvc` | `C:\openEMS` | `openEMS.exe` arranca. Python en un entorno aparte (abajo) |
+| **KiCad 10.0.9** | `D:\KiCad\10.0` (`bin\kicad.exe`, `bin\kicad-cli.exe`) | `kicad-cli version` responde. Sirve para T2.4 (se pedía 8 o superior) |
+
+### openEMS desde Python: entorno `.venv-ems`
+
+Las ruedas de openEMS 0.37 existen solo para Python 3.13 y 3.14. El `.venv` del proyecto es 3.12, así que openEMS vive en otro entorno:
+
+```powershell
+uv venv --python 3.13 .venv-ems
+uv pip install --python .venv-ems\Scripts\python.exe numpy h5py matplotlib scipy
+uv pip install --python .venv-ems\Scripts\python.exe --no-index --find-links C:\openEMS\python openEMS
+```
+
+openEMS necesita saber dónde están sus DLL (`CSXCAD_INSTALL_PATH = C:\openEMS`). No se configuró como variable global de Windows. Cada script de `sim/ems/` la fija al inicio, antes de importar openEMS:
+
+```python
+import os
+os.environ.setdefault('CSXCAD_INSTALL_PATH', r'C:\openEMS')
+```
+
+Si prefieres dejarla fija para todo el sistema, ejecútalo tú: `setx CSXCAD_INSTALL_PATH C:\openEMS` (solo afecta a terminales nuevas).
+
+Reparto de entornos: `.venv` (3.12) para NEC, escena, figuras y propuesta; `.venv-ems` (3.13) para openEMS. Los resultados se pasan entre los dos con archivos (`.npz`, `.json`, `.s1p`).
+
+## Lo que falta instalar, y cuándo
 
 | Software | Para qué | Cuándo |
 |---|---|---|
 | VS Code + extensión ESP-IDF | firmware de F0 | **ahora**, para F0 (enero) |
-| openEMS (con Python o Octave) | onda completa con FR4, conector y faldón (T2.1). NEC no modela el dieléctrico | F2, después del 22 de enero |
-| KiCad 8 o superior | PCB (T2.4) | F2 |
 | NanoVNA-Saver (sirve también con LiteVNA) | S11 por estado | F3 y F4 |
 | Overleaf con plantilla IEEE TAP | reporte final | mayo |
 
