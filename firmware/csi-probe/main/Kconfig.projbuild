@@ -1,0 +1,62 @@
+menu "DR-ANT passive CSI probe"
+
+    config DRANT_UART_BAUD
+        int "UART0 baud rate"
+        default 2000000
+        help
+            Binary frames are about 90 bytes (amplitude mode) or 155 bytes (I/Q mode) each.
+            1000 frames/s in I/Q mode needs about 1.6 Mbaud. If the USB-UART bridge cannot do
+            2 Mbaud, lower this value and use "mode amp".
+
+    config DRANT_DEFAULT_CHANNEL
+        int "Default Wi-Fi channel (1-13)"
+        default 6
+        range 1 13
+
+    config DRANT_QUEUE_LEN
+        int "CSI queue length (frames)"
+        default 96
+        range 16 512
+
+    choice DRANT_WIFI_MODE
+        prompt "Wi-Fi mode used for sniffing"
+        default DRANT_WIFI_MODE_NULL
+
+        config DRANT_WIFI_MODE_NULL
+            bool "WIFI_MODE_NULL (preferred: no station, nothing can be sent)"
+
+        config DRANT_WIFI_MODE_STA
+            bool "WIFI_MODE_STA, never connected (fallback if CSI does not arrive in NULL mode)"
+    endchoice
+
+    config DRANT_CSI_LLTF_ONLY
+        bool "Acquire only the legacy long training field (64 subcarriers per frame)"
+        default y
+        help
+            Gives the same data layout for every frame type, so amplitudes are comparable.
+
+    config DRANT_ANT_ENABLE
+        bool "Drive the DR-ANT antenna (3 x 74HC595 over SPI)"
+        default n
+
+    config DRANT_ANT_MOSI_GPIO
+        int "SPI MOSI GPIO (to 74HC595 SER)"
+        default 11
+        depends on DRANT_ANT_ENABLE
+
+    config DRANT_ANT_SCLK_GPIO
+        int "SPI SCLK GPIO (to 74HC595 SRCLK)"
+        default 12
+        depends on DRANT_ANT_ENABLE
+
+    config DRANT_ANT_LATCH_GPIO
+        int "Latch GPIO (to 74HC595 RCLK, common to the three chips)"
+        default 10
+        depends on DRANT_ANT_ENABLE
+
+    config DRANT_ANT_SPI_HZ
+        int "SPI clock (Hz)"
+        default 4000000
+        depends on DRANT_ANT_ENABLE
+
+endmenu

@@ -4,3 +4,7 @@ __pycache__/
 refs/raw/
 proposal/out/preview/
 .venv-ems/
+*.exe
+data/cache/
+.pytest_cache/
+.hypothesis/
