@@ -52,6 +52,24 @@ Si prefieres dejarla fija para todo el sistema, ejecútalo tú: `setx CSXCAD_INS
 
 Reparto de entornos: `.venv` (3.12) para NEC, escena, figuras y propuesta; `.venv-ems` (3.13) para openEMS. Los resultados se pasan entre los dos con archivos (`.npz`, `.json`, `.s1p`).
 
+### Prueba de extremo a extremo (2026-12-27)
+
+Se corrió el tutorial `C:\openEMS\python\Tutorials\Simple_Patch_Antenna.py` en una copia temporal sin ventanas: simulación FDTD, puerto y campo lejano (NF2FF), todo correcto.
+
+| Dato | Valor |
+|---|---|
+| Malla | 103,635 celdas |
+| Pasos hasta −40 dB de energía | 10,906 |
+| Tiempo | 136 s |
+| Velocidad media | 8.3 MCeldas/s (picos de 14; baja cuando el PC está ocupado) |
+| Equipo | i5-10300H, 4 núcleos, 11.8 GB RAM. openEMS eligió 3 hilos |
+
+Estimación para la ESPAR (T2.1), a confirmar:
+- **Tamaño de malla:** unos 1 a 2 millones de celdas. El dominio es de ~260 × 260 × 200 mm. Hace falta malla de ~0.5 mm en las varillas y 4 celdas en el espesor del FR4.
+- **Tiempo:** una a dos horas por corrida en este portátil.
+- **Número de corridas:** con la geometría ideal (simetría de 60°) bastan **2**, una con el puerto central excitado y otra con un parásito. Las demás columnas de la matriz S y los patrones salen por rotación. Si las pistas de control rompen la simetría, se necesitan las 7.
+- Correr de noche y sin otras aplicaciones pesadas abiertas.
+
 ## Lo que falta instalar, y cuándo
 
 | Software | Para qué | Cuándo |
