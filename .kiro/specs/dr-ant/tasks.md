@@ -7,7 +7,7 @@ Roles propuestos, a confirmar:
 - **P (compañero):** receptor y aplicación. Firmware ESP32, procesado, panel, banco del rotor.
 - **Ambos:** propuesta, material educativo, video, viaje.
 
-Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio escrito.
+Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio escrito. Esta es la lista de control. El detalle de cada tarea (pasos, entregables, criterios) está en `docs/plan-de-trabajo.md`, con los mismos identificadores.
 
 ## Plazos duros
 

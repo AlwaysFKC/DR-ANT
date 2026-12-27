@@ -1,5 +1,7 @@
 # Contexto del proyecto DR-ANT (leer primero en cada sesión)
 
+Documentos de continuidad: `docs/contexto.md` (contexto completo y estado), `docs/plan-de-trabajo.md` (cómo se hace cada tarea) y `docs/prompts.md` (prompts para retomar; P00 primero).
+
 - Concurso: 2027 IEEE AP-S Student Design Contest, "Reconfigurable Receiving Antennas for ISAC". Independiente de SYNAPSE Studio.
 - Usuario: Martin Acevedo (git: martinacevedo0811@outlook.es). Responder en español. Documentos internos en español; entregables al comité en inglés.
 - Equipo: 2 estudiantes de pregrado (Martin y su compañero) y un docente mentor asignado. Hay que confirmar que el mentor es miembro de AP-S y tiene número. No hay licencias de CST ni HFSS.

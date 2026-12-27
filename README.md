@@ -22,6 +22,9 @@ DR-ANT (Dual-Role ANTenna) es una ESPAR de 7 monopolos y un solo puerto, con con
 
 | Ruta | Contenido |
 |---|---|
+| `docs/contexto.md` | **Empezar aquí.** Contexto completo: concurso, decisiones, qué está hecho, cifras, herramientas, trampas, pendientes |
+| `docs/plan-de-trabajo.md` | Plan detallado por tarea: pasos, entregables, criterios, fechas, compras, riesgos |
+| `docs/prompts.md` | Prompts listos para retomar el trabajo con un asistente de IA (P00 siempre primero) |
 | `proposal/` | **Propuesta**: texto en `content.md`, portada en `team.json`, PDF en `out/`. Guía y lista de envío en `proposal/README.md` |
 | `docs/fundamentos.md` | Lo que hay que saber: ESPAR, tierra finita, conmutadores, CSI, micro-Doppler, ESP32 |
 | `docs/evaluacion.md` | Evaluación de la idea original contra los criterios |

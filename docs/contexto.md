@@ -1,0 +1,233 @@
+# Contexto completo del proyecto DR-ANT
+
+Fecha de corte: **2026-12-27**. Este documento basta para retomar el trabajo sin la conversación original. Explica qué es el proyecto, por qué se tomaron las decisiones, qué existe ya (archivos, cifras, herramientas), qué falta y qué trampas hay. El plan detallado está en `docs/plan-de-trabajo.md`. Los prompts para seguir trabajando con un asistente de IA están en `docs/prompts.md`.
+
+---
+
+## 1. El concurso
+
+**2027 IEEE AP-S Student Design Contest: "Reconfigurable Receiving Antennas for Integrated Sensing and Communications (ISAC)".** Bases: https://ieeeaps.org/education/2027-ieee-ap-s-student-design-contest
+
+Hay que diseñar una antena **receptora** reconfigurable con dos modos que cambian dinámicamente. Usa como fuentes transmisores comerciales **sin modificar** (routers Wi-Fi, balizas BLE, celular en hotspot):
+
+- **Sensing:** las señales ambientales son "iluminadores de oportunidad". La antena optimiza sus características para detectar o seguir cambios del entorno, como movimiento humano o posición de objetos.
+- **Comunicación:** enlace robusto con un TX comercial dado. Haz principal hacia ese TX y nulos (o desadaptación de polarización) hacia los interferentes.
+- Puede mostrarse la operación simultánea.
+
+**Reglas duras:**
+- El hardware del equipo **solo recibe**. En Japón, todo TX debe estar certificado allí.
+- Métricas en tiempo real, con visualización fácil.
+- Montaje comprensible para no especialistas y reproducible en un aula.
+- Teoría explicada para no ingenieros e instrucciones paso a paso.
+- Costo total de producción **< US$1,500**. El software comercial que no sea de la universidad cuenta en el costo.
+- Equipo de 2 a 5 estudiantes, ≥ 50% de pregrado a fin de mayo de 2027. Un mentor **miembro de IEEE AP-S**. Nadie puede estar en dos equipos.
+
+**Criterios, con el mismo peso:**
+1. Creatividad y justificación del diseño y su aplicación.
+2. Capacidad de mostrar la reconfigurabilidad y los dos modos.
+3. Calidad del montaje experimental y de los resultados.
+4. Valor educativo y claridad de las instrucciones.
+
+**Fechas:**
+
+| Fecha | Qué |
+|---|---|
+| **2026-12-31 23:59 GMT-10** (= 2027-01-01 04:59 en Colombia) | Propuesta PDF de ≤ 4 págs en Times New Roman 12: montaje y magnitudes, antena, BOM. Va con la **carta del mentor** (número AP-S, acepta supervisar, adelanta costos, verifica que son estudiantes). La sube un estudiante en https://ieeeaps.wizehive.app/program/ieee-aps-sdc/info |
+| 2027-01-22 | Se eligen 6 semifinalistas, que reciben US$1,500 para construir |
+| 2027-05-24 | Video ≤ 10 min, instrucciones ≤ 5 págs (PDF ≤ 5 MB), reporte ≤ 5 págs en formato IEEE TAP de dos columnas (capacidades ISAC, teoría simple, partes y costos con proveedores, fotos, simulación y medición, biografías ≤ 100 palabras con foto) |
+| 2027-06-20 a 25 | Simposio en Kioto. Estipendio de hasta US$10,000 para dos representantes (al menos uno de pregrado) |
+
+Consultas: correo al comité con el asunto `2027 IEEE AP-S Design Contest DR-ANT`.
+
+**Lo que ya ganó antes** (fuente: https://ieeeaps.org/awards/ap-s-student-awards/ap-s-student-design-contest-winners):
+- 2026: niños olvidados en autos (1.º).
+- 2025: dos sistemas de seguimiento de haz (1.º UC3M, 2.º ECHO de la Universidad Nacional de Colombia).
+- 2020: detección de drones con radar activo (2.º, Michigan State).
+- 2019: sistemas DIY de medición de antenas.
+
+Conclusión: apuntar un haz ya no diferencia. La diferencia está en la parte ISAC y en la aplicación.
+
+## 2. Equipo y personas
+
+- **Martin Acevedo**, estudiante de pregrado. Dueño de esta carpeta. Git: `martinacevedo0811@outlook.es`. Habla español.
+- **Compañero**, estudiante de pregrado. Su nombre todavía no está en `proposal/team.json`. Fue quien propuso la idea del dron.
+- **Mentor:** un docente ya asignado. **Falta confirmar** que sea miembro de AP-S y obtener su número.
+- Universidad: sin dato todavía. No tiene licencias de CST ni HFSS.
+
+Reparto propuesto (sin confirmar): **M** = antena y RF (NEC, openEMS, KiCad, mediciones); **P** = receptor y aplicación (firmware ESP32, procesado, panel, banco del rotor).
+
+## 3. De la idea original al diseño actual
+
+**Idea original del compañero:**
+- Un dron pequeño controlado por fibra óptica como "carnada".
+- Detectar drones "salvajes" que no emiten RF (en Ucrania y en Colombia se usan drones guiados por fibra).
+- Usar las "perturbaciones tipo peine" en las señales Wi-Fi que capta la antena, y que el sistema sea autoadaptable.
+- También se había considerado la placa u-blox C099-F9P.
+
+Qué se cambió y por qué (detalle en `docs/evaluacion.md`):
+
+| Original | Actual | Motivo |
+|---|---|---|
+| Dron cebo con fibra, que vuela | El dron es el **blanco**. En la demo es un **banco de rotor** (motor y hélice con protector, a red). No vuela | Volar no puntúa, y la fibra, las baterías y la logística en Japón son un riesgo |
+| "Peine por el aire que mueve el dron" | **Micro-Doppler**: las palas modulan el eco con líneas a N·f_rot | Es el mecanismo físico documentado (Costa 2024) |
+| Antena sin definir | **ESPAR** de 7 monopolos con conmutadores SP4T y faldón | Dos de los cuatro criterios exigen una antena reconfigurable medida |
+| "Autoadaptable" | Lazos cerrados con costos medibles y un **supervisor ISAC** sobre un frente de Pareto | Se puede demostrar y medir |
+| u-blox C099-F9P | Descartada. El ZED-F9P no recibe 2.4 GHz y su Wi-Fi trae firmware AT. Se usa ESP32-S3 | |
+
+## 4. El diseño actual (v0.2)
+
+Especificación completa en `.kiro/specs/dr-ant/design.md`. Fundamentos con fuentes en `docs/fundamentos.md`.
+
+### 4.1 Concepto
+
+DR-ANT significa *Dual-Role ANTenna*. Es una antena de un solo puerto conectada a un ESP32-S3 que **solo escucha**.
+
+- **Modo comunicación:** haz al router A y nulo al interferente B. La métrica es la SIR (RSSI_A − RSSI_B), más la pérdida de tramas de A calculada por huecos en los números de secuencia 802.11 (van en claro incluso con WPA2) y la carga útil de una baliza BLE.
+- **Modo sensing:** nulo al router (el iluminador) y haz al sector vigilado. Tiene dos efectos:
+  1. Libera el rango dinámico del CSI de 8 bits y del AGC.
+  2. Cambia el vector estático del canal **físicamente**. Es el "multitrayecto virtual" de Niu 2018, que en software no funciona con una antena y fase aleatoria.
+
+  Detecta personas (mapa angular de actividad) y la firma armónica de un rotor (detector de peine con Lomb-Scargle).
+- **Supervisor ISAC:** los óptimos de los dos modos se oponen. Recorre el frente de Pareto con un control "más comunicación ↔ más sensing", o intercala estados paquete a paquete.
+
+### 4.2 Antena (simulada con NEC-2)
+
+| Parámetro | Valor |
+|---|---|
+| Elementos | 1 monopolo alimentado en el centro y 6 parásitos a 60° |
+| Radio del anillo | 30.7 mm (0.25 λ a 2.442 GHz) |
+| Monopolos | 28.8 mm (0.235 λ), varilla de latón de Ø2 mm |
+| Tierra | disco de Ø122.8 mm (0.5 λ de radio) en FR4 de 1.6 mm, con **faldón** de 30.7 mm bajo el borde |
+| Conmutador por parásito | Infineon **BGSA143GL10**, SP4T, 3 GPIO, R_ON 1.15 Ω, C_OFF 140 fF, TSLP-10 de 1.1 × 1.5 mm |
+| Estados por parásito | vía a tierra, 4.7 nH, 1.0 pF, todo apagado. El "todo apagado" es ≈ −j105 Ω, no un abierto |
+| Estados totales | 4⁶ = 4096 |
+
+### 4.3 Receptor
+
+- ESP32-S3-DevKitC-1U (u.FL) en `WIFI_MODE_NULL` y modo promiscuo, con CSI.
+- BLE en escaneo pasivo.
+- **Nunca transmite.** Los ejemplos oficiales de esp-csi hacen ping o ESP-NOW: prohibidos aquí. El tráfico lo genera un portátil o celular a través del router.
+- Cada trama se etiqueta con el estado de antena vigente. El estado se cambia entre tramas.
+
+## 5. Lo que ya está hecho
+
+| Qué | Dónde | Estado |
+|---|---|---|
+| Evaluación de la idea original | `docs/evaluacion.md` | hecho |
+| Lectura profunda de la literatura | `docs/fundamentos.md` (síntesis), `docs/referencias.md` (estado por fuente: C/P/R/D) | hecho. Textos en `refs/raw/`, fuera de git |
+| Requisitos | `.kiro/specs/dr-ant/requirements.md` (R1 a R14 del reto, P1 a P6 propios) | hecho |
+| Diseño v0.2 | `.kiro/specs/dr-ant/design.md` | hecho |
+| Plan con casillas | `.kiro/specs/dr-ant/tasks.md` | vigente |
+| Modelo analítico de primer orden | `sim/espar_model.py` (tierra infinita; solo orientativo) | hecho |
+| Estudio NEC-2 | `sim/espar_nec.py`: compara tierra infinita, disco con y sin faldón, 2 frente a 4 estados, búsqueda de L y C | hecho. `sim/out/espar_nec_report.json` |
+| Punto de diseño NEC-2 | `sim/espar_design.py`: Y de 7 puertos y patrones en 3 frecuencias, libro de códigos | hecho. `sim/out/espar_design.{npz,json}`, `codebook.json` |
+| Modelo de escena ISAC | `sim/isac_scene.py`: sala, routers, rotor, defectos del ESP32, frente de Pareto, detector de peine | hecho. `sim/out/isac_scene.json` |
+| Figuras de la propuesta | `sim/proposal_figs.py` → `proposal/figs/fig1.png`, `fig2.png` | hecho |
+| **Propuesta** | `proposal/content.md` (texto), `team.json` (portada), `build.py` (DOCX y PDF con verificación) → `proposal/out/DR-ANT_proposal.pdf` | **borrador de 4 págs que pasa las verificaciones. Falta la portada** |
+| Plantilla de la carta del mentor | `docs/carta-mentor-plantilla.md` | lista para llenar y firmar |
+| BOM | `docs/bom.md` (US$1,366 estimados) | precios parcialmente verificados |
+| Software | `docs/software.md` | NEC, openEMS y KiCad listos. ESP-IDF pendiente |
+
+### 5.1 Cifras de simulación vigentes
+
+Todas son de modelo, no de medición.
+
+**NEC-2** (`sim/out/espar_design.json`):
+- 789 de 4096 estados con RL > 6 dB en los canales 1, 7 y 13.
+- Ganancia del haz: 5.3 a 5.7 dBi, en 12 direcciones cada 30°.
+- Estado "todo apagado": 0.7 dBi en el horizonte, pico a 85° desde el cenit.
+- Haz a 0°: HPBW 85°, frente/espalda 14.4 dB, RL 7.0 / 6.6 / 6.2 dB en los canales 1 / 7 / 13. **El RL es justo; hace falta una red de adaptación.**
+- Contraste haz/nulo, peor canal, mediana: 13.9 dB (60° de separación), 18.2 (90°), 17.7 (120°), 17.6 (150°), 16.9 (180°).
+
+**Estudio NEC** (`sim/out/espar_nec_report.json`):
+- Disco de 0.75 λ sin faldón: pico a 35° desde el cenit y −1.1 dBi en el horizonte.
+- Con 2 estados (SPDT) el contraste a 120° es 12.7 dB; con el SP4T real, 22.3 dB.
+
+**Escena** (`sim/out/isac_scene.json`):
+- 963 estados adaptados a 2.442 GHz.
+- SIR: todo apagado −0.9 dB; mejor estado de comunicación **+17.2 dB**.
+- Eco/directo: todo apagado −13.5 dB re 1 m²; mejor estado de sensing **+8.1 dB**, es decir +21.6 dB.
+- Rotor de 10" a 2400 rpm (línea a 80 Hz), 500 paquetes/s, ganancia fija. Estadística de peine en dB; sin blanco da entre 5.6 y 7.4:
+
+| RCS de pala | Todo apagado | Comunicación | Sensing |
+|---|---|---|---|
+| −20 dBsm | 19.8 | 18.0 | 22.6 |
+| −30 dBsm | 12.9 | 9.7 | 21.7 |
+| −40 dBsm | 6.4 (no detecta) | 7.1 (no detecta) | 17.9 |
+
+- Con el AGC normalizando cada paquete, solo el estado de sensing detecta −20 dBsm y nadie detecta −30 ni −40. **Fijar la ganancia es crítico, y se mide en F0.**
+- Supuestos de la escena: EIRP 20 dBm, piso de −95 dBm, AGC con 0.3 dB rms (normalizado) o 0.1 dB (fijo), int8, llegadas de Poisson, paredes con |Γ| = 0.5, RCS de pala supuestas.
+
+### 5.2 Hallazgos de la literatura que fijan el diseño
+
+Detalle y fuentes en `docs/fundamentos.md`.
+
+1. La ESPAR (Harrington, ATR/Ohira) tiene un puerto y los parásitos cargados. El anillo de λ/4 es el compromiso. ATR midió nulos de ~19 dB y SINR de 13 a 15 dB con desviación de ±5.4 dB.
+2. Una tierra finita inclina el haz (Gdańsk mide 46° a 56° desde el cenit). El faldón lo corrige.
+3. Un parásito abierto a λ/4 casi no influye. Los 4 estados ganan unos 10 dB de nulo frente a 2.
+4. Sin señal de referencia se usa RSSI: maximización de potencia, PPCC y ascenso por coordenadas.
+5. Niu 2018: modelo de vector estático y dinámico, puntos ciegos, y multitrayecto virtual imposible con CFO aleatorio.
+6. Radar pasivo: la señal directa se atenúa primero con la antena.
+7. Costa 2024: líneas a N·f_rot, extensión 2v·cos(β/2)/λ, que se reduce con el ángulo biestático. El rotor no va en la línea router–receptor.
+8. ESP32: CSI en int8; el modo AUTO de antenas múltiples no se recomienda; `esp_csi_gain_ctrl` puede fijar la ganancia; lecciones prácticas de 14sea (USB 3.0 añade ~4 dB de ruido, un proceso por puerto serie, uint32 que da la vuelta).
+
+## 6. Entorno y herramientas
+
+| Elemento | Detalle |
+|---|---|
+| Carpeta local | `C:\Users\marti\OneDrive\Documentos\competicion-antena` (dentro de OneDrive) |
+| Repo | https://github.com/AlwaysFKC/DR-ANT, rama `main`, público. Identidad git local: Martin Acevedo |
+| PC | i5-10300H (4 núcleos y 8 hilos), 11.8 GB de RAM, Windows, MS Word instalado |
+| `.venv` (Python 3.12) | numpy 2.5, scipy 1.18, matplotlib 3.11, PyNEC 2.4.1, necpp, python-docx 1.2, pypdf, beautifulsoup4, pymupdf |
+| `.venv-ems` (Python 3.13) | openEMS 0.37.0, CSXCAD 0.7.0, numpy, h5py, scipy, matplotlib |
+| openEMS | `C:\openEMS`. Cada script fija `CSXCAD_INSTALL_PATH=C:\openEMS` antes de importar. Prueba con el tutorial del parche: 103,635 celdas, 136 s, 8.3 MCeldas/s |
+| KiCad | 10.0.9 en `D:\KiCad\10.0` (`bin\kicad-cli.exe`) |
+| ESP-IDF | **no instalado**. Plan: VS Code con la extensión "ESP-IDF" de Espressif, versión 5.5.x (`docs/software.md`) |
+
+Comandos clave (desde la raíz):
+
+```powershell
+.venv\Scripts\python.exe sim\espar_design.py        # NEC: diseño y libro de códigos (~2 min)
+.venv\Scripts\python.exe sim\isac_scene.py          # escena, Pareto y rotor
+.venv\Scripts\python.exe sim\proposal_figs.py       # figuras de la propuesta
+.venv\Scripts\python.exe proposal\build.py          # propuesta (borrador)
+.venv\Scripts\python.exe proposal\build.py --final  # antes de subir: debe decir READY FOR SUBMISSION
+```
+
+## 7. Trampas conocidas
+
+- **OneDrive:** los archivos son *reparse points*. A veces la herramienta de edición falla al guardar ("Failed to save"). Reintentar o reescribir el archivo completo.
+- **Saltos de línea:** algunos archivos quedaron con CRLF y otros con LF. Los reemplazos de PowerShell con `` `n `` o `` `r`n `` fallan en silencio si no coinciden. Usar la herramienta de edición o `[IO.File]::ReadAllText`.
+- **Terminal:** a veces devuelve salida mezclada o vacía. Los trabajos largos van en segundo plano escribiendo a un log, y el log se lee después.
+- **Python 3.12 frente a 3.13:** openEMS solo en `.venv-ems`. Entre entornos se pasan archivos.
+- **Word por COM:** `proposal/build.py` necesita Word instalado y sin diálogos abiertos.
+- **NanoVNA-H4:** llega solo a 1.5 GHz. No sirve. Hace falta un VNA hasta 6 GHz (clase LiteVNA-64).
+- **Repo público:** la propuesta es visible antes del cierre. Se puede poner privado hasta el 1 de enero.
+- **Regla de honestidad:** toda cifra de `sim/` se presenta como modelo. Si un modelo cambia, se actualizan `proposal/content.md`, `design.md` y este documento.
+
+## 8. Lo que falta, por urgencia
+
+**Antes del cierre de la propuesta** (meta: 30 de diciembre):
+1. Carta del mentor firmada, con número AP-S.
+2. `proposal/team.json` completo (compañero, universidad, país, mentor, número).
+3. Revisión del texto por el equipo y el mentor.
+4. `build.py --final` y envío en Wizehive.
+
+**Enero (F0, viabilidad, antes del 22):** comprar el ESP32-S3, el motor y las hélices; instalar ESP-IDF; firmware pasivo; medir la tasa de CSI, la ganancia fija y el rotor. Es la puerta G0.
+
+**Si salen semifinalistas** (después del 22 de enero): openEMS, red de adaptación, PCB, construcción, mediciones, firmware completo, panel, experimentos E1 a E9, material educativo, entrega del 24 de mayo y viaje.
+
+## 9. Preguntas abiertas
+
+| Pregunta | Para quién |
+|---|---|
+| ¿El mentor es miembro de AP-S? ¿Cuál es su número? | Mentor |
+| ¿Cuenta el equipo propio (portátil, impresora 3D) en el costo? | Comité |
+| ¿Se permite un rotor de banco con protector y fuente de red en el recinto? | Comité |
+| ¿Se aceptan mediciones de patrón hechas en el laboratorio propio? | Comité |
+| ¿Entrega el ESP32-S3 CSI en `WIFI_MODE_NULL`, o hace falta STA sin conectar? ¿Cuál es la tasa máxima pasiva? | F0 |
+| ¿Es estable la ganancia fija (`esp_csi_gain_ctrl`) y cuánto ruido queda? | F0 |
+| ¿Cuál es la RCS real de las palas de carbono y de plástico a 2.4 GHz? | F0 / E6 |
+| ¿Tiene la universidad un VNA de 3 GHz o más? (Ahorra ~US$230) | Equipo |
+| ¿Hay disponibilidad del BGSA143GL10 en un servicio PCBA, o hace falta otro SP4T? | F2 |
+| Requisitos de visa para Japón con pasaporte colombiano | Equipo (F9) |
