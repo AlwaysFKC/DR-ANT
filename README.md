@@ -22,15 +22,13 @@ DR-ANT (Dual-Role ANTenna) es una ESPAR de 7 monopolos y un solo puerto, con con
 
 | Ruta | Contenido |
 |---|---|
-| `docs/contexto.md` | **Empezar aquí.** Contexto completo: concurso, decisiones, qué está hecho, cifras, herramientas, trampas, pendientes |
-| `docs/plan-de-trabajo.md` | Plan detallado por tarea: pasos, entregables, criterios, fechas, compras, riesgos |
-| `docs/prompts.md` | Prompts listos para retomar el trabajo con un asistente de IA (P00 siempre primero) |
+| `continuidad/` | **Para retomar el trabajo (empezar aquí).** `guia-rapida.md` (reglas y datos clave), `contexto.md` (contexto completo y estado), `plan-de-trabajo.md` (plan detallado por tarea), `prompts.md` (prompts para un asistente de IA; P00 siempre primero) |
 | `proposal/` | **Propuesta**: texto en `content.md`, portada en `team.json`, PDF en `out/`. Guía y lista de envío en `proposal/README.md` |
 | `docs/fundamentos.md` | Lo que hay que saber: ESPAR, tierra finita, conmutadores, CSI, micro-Doppler, ESP32 |
 | `docs/evaluacion.md` | Evaluación de la idea original contra los criterios |
 | `docs/carta-mentor-plantilla.md` | Plantilla de la carta del mentor |
 | `docs/bom.md`, `docs/software.md`, `docs/referencias.md` | Materiales, software, fuentes con estado de lectura |
-| `.kiro/specs/dr-ant/` | Requisitos, diseño v0.2, plan de trabajo |
+| `spec/` | Especificación: requisitos, diseño v0.2 y lista de control de tareas (`tasks.md`) |
 | `sim/` | Modelos: analítico, NEC-2, escena ISAC, figuras |
 | `refs/tools/` | Descarga y extracción de las referencias (`refs/raw/` queda fuera de git) |
 

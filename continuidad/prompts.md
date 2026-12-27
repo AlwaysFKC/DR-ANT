@@ -3,10 +3,10 @@
 Para retomar el trabajo si se cierra la conversación. Cada prompt va en un bloque para copiar y pegar. Los textos entre `<…>` se reemplazan antes de enviar.
 
 **Cómo usarlos:**
-1. En Kiro, abre como espacio de trabajo la carpeta `C:\Users\marti\OneDrive\Documentos\competicion-antena`. Así se carga sola la guía `.kiro/steering/context.md`.
+1. En Kiro, abre como espacio de trabajo la carpeta `C:\Users\marti\OneDrive\Documentos\competicion-antena`. El repo ya no tiene carpeta `.kiro`, así que **nada se carga solo**: el prompt P00 hace que el asistente lea la guía y los documentos.
 2. En cada sesión nueva, envía primero **P00**. Después, el prompt de la tarea.
 3. Al terminar una tarea, envía **P90** para dejar todo registrado y subido.
-4. El orden recomendado sigue `docs/plan-de-trabajo.md`. Los identificadores (T1.3, T0.2…) son los de `.kiro/specs/dr-ant/tasks.md`.
+4. El orden recomendado sigue `continuidad/plan-de-trabajo.md`. Los identificadores (T1.3, T0.2…) son los de `spec/tasks.md`.
 
 ---
 
@@ -16,17 +16,18 @@ Para retomar el trabajo si se cierra la conversación. Cada prompt va en un bloq
 
 ```text
 Vamos a continuar el proyecto DR-ANT para el 2027 IEEE AP-S Student Design Contest. Antes de hacer nada, lee en este orden:
-1. docs/contexto.md (contexto completo y estado)
-2. docs/plan-de-trabajo.md (cómo se hace cada tarea)
-3. .kiro/specs/dr-ant/tasks.md (casillas de estado)
-4. .kiro/specs/dr-ant/design.md y requirements.md
+0. continuidad/guia-rapida.md (reglas y datos clave en una página)
+1. continuidad/contexto.md (contexto completo y estado)
+2. continuidad/plan-de-trabajo.md (cómo se hace cada tarea)
+3. spec/tasks.md (casillas de estado)
+4. spec/design.md y requirements.md
 5. docs/fundamentos.md (solo las secciones relevantes para la tarea de hoy)
 
 Reglas permanentes:
 - Respóndeme en español. Lo que se entregue al comité va en inglés.
 - El ESP32 nunca transmite (nada de ping, ESP-NOW, sondas ni escaneo activo).
 - Toda cifra de simulación se presenta como modelo; nada se declara medido sin datos.
-- Spec primero: si cambia el diseño, actualiza .kiro/specs/dr-ant/design.md antes de implementar.
+- Spec primero: si cambia el diseño, actualiza spec/design.md antes de implementar.
 - Python del proyecto: .venv (3.12). openEMS solo en .venv-ems (3.13) y cada script fija CSXCAD_INSTALL_PATH=C:\openEMS antes de importar.
 - La carpeta está en OneDrive: si una edición falla al guardar, reintenta o reescribe el archivo completo. Los trabajos largos van en segundo plano escribiendo a un log, y el log se lee después.
 - Al terminar: casilla en tasks.md, documentos afectados actualizados, commit con Conventional Commits y push a main.
@@ -37,7 +38,7 @@ Luego dime: la fecha de hoy, cuántos días faltan para el siguiente plazo duro,
 ### P01 Estado rápido
 
 ```text
-Sigue las reglas de P00. Revisa git log, git status, tasks.md y docs/contexto.md, y dame en una tabla: qué está hecho, qué está en curso, qué está bloqueado y por qué, y qué acciones humanas están pendientes con su fecha límite.
+Sigue las reglas de P00. Revisa git log, git status, tasks.md y continuidad/contexto.md, y dame en una tabla: qué está hecho, qué está en curso, qué está bloqueado y por qué, y qué acciones humanas están pendientes con su fecha límite.
 ```
 
 ---
@@ -59,7 +60,7 @@ Actualízalos en proposal/team.json, ejecuta .venv\Scripts\python.exe proposal\b
 ### P03 Revisión crítica como jurado
 
 ```text
-Sigue las reglas de P00. Actúa como revisor del comité del AP-S Student Design Contest. Lee proposal/content.md y las bases (docs/contexto.md §1). Califica de 1 a 10 cada uno de los 4 criterios (creatividad y justificación; reconfigurabilidad y dos modos; montaje experimental y resultados; valor educativo) y también la "probabilidad de lograr el objetivo". Para cada criterio, dame las 3 debilidades más serias y una corrección concreta que quepa en 4 páginas. Verifica que cada cifra coincida con proposal/README.md ("De dónde salen las cifras") y con sim/out/*.json. No edites nada todavía: dame la lista priorizada.
+Sigue las reglas de P00. Actúa como revisor del comité del AP-S Student Design Contest. Lee proposal/content.md y las bases (continuidad/contexto.md §1). Califica de 1 a 10 cada uno de los 4 criterios (creatividad y justificación; reconfigurabilidad y dos modos; montaje experimental y resultados; valor educativo) y también la "probabilidad de lograr el objetivo". Para cada criterio, dame las 3 debilidades más serias y una corrección concreta que quepa en 4 páginas. Verifica que cada cifra coincida con proposal/README.md ("De dónde salen las cifras") y con sim/out/*.json. No edites nada todavía: dame la lista priorizada.
 ```
 
 ### P04 Aplicar los cambios de revisión
@@ -93,7 +94,7 @@ Sigue las reglas de P00. Necesito instalar ESP-IDF 5.5.x con VS Code y la extens
 ### P11 Firmware de captura pasiva (T0.2)
 
 ```text
-Sigue las reglas de P00. Tarea T0.2: crea el proyecto ESP-IDF firmware/csi-probe/ según docs/plan-de-trabajo.md (F0, T0.2):
+Sigue las reglas de P00. Tarea T0.2: crea el proyecto ESP-IDF firmware/csi-probe/ según continuidad/plan-de-trabajo.md (F0, T0.2):
 - WIFI_MODE_NULL y promiscuo (si en NULL no llega CSI, STA sin conectar ni escanear);
 - CSI LLTF + HT-LTF; callbacks que solo encolan;
 - número de secuencia y TA desde el encabezado MAC;
@@ -130,9 +131,9 @@ Sigue las reglas de P00. Tarea T0.5. Tengo la captura del sniffer de control en 
 ### P16 Puerta G0 y recalibración
 
 ```text
-Sigue las reglas de P00. Con docs/medidas/f0-*.md, aplica la tabla de la puerta G0 de docs/plan-de-trabajo.md y dime qué decisión corresponde. Luego:
+Sigue las reglas de P00. Con docs/medidas/f0-*.md, aplica la tabla de la puerta G0 de continuidad/plan-de-trabajo.md y dime qué decisión corresponde. Luego:
 1. actualiza sim/isac_scene.py con el ruido y la tasa medidos y regenera sim/out/isac_scene.json y las figuras;
-2. actualiza design.md, docs/contexto.md §5.1 y cualquier cifra afectada;
+2. actualiza design.md, continuidad/contexto.md §5.1 y cualquier cifra afectada;
 3. si cambia la aplicación central, propón el texto nuevo para el reporte.
 Marca T0.x y G0 en tasks.md y haz commit.
 ```
@@ -174,7 +175,7 @@ Sigue las reglas de P00. Tarea T2.3. Monte Carlo (≥ 500 muestras) con ±5% en 
 ### P25 PCB en KiCad (T2.4)
 
 ```text
-Sigue las reglas de P00. Tarea T2.4, KiCad 10 en D:\KiCad\10.0. Guíame para crear hardware/dr-ant-espar/ según docs/plan-de-trabajo.md (T2.4): cara superior de tierra con 7 pads; 6 BGSA143GL10 junto a cada parásito; L, C y vía de corto por conmutador; 3 × 74HC595 con latch común; RC en cada línea de control; SMA y red de adaptación al puerto central; cabecera al ESP32. Primero dame el esquema por bloques y la lista de huellas. Verifica si el BGSA143GL10 está en la biblioteca de un servicio PCBA y, si no, propón un SP4T alternativo controlado por GPIO. Crea hardware/export.ps1 con kicad-cli para Gerber, taladros, BOM y CPL. Cuando yo tenga el diseño, revisa el DRC y la lista de verificación antes de pedir.
+Sigue las reglas de P00. Tarea T2.4, KiCad 10 en D:\KiCad\10.0. Guíame para crear hardware/dr-ant-espar/ según continuidad/plan-de-trabajo.md (T2.4): cara superior de tierra con 7 pads; 6 BGSA143GL10 junto a cada parásito; L, C y vía de corto por conmutador; 3 × 74HC595 con latch común; RC en cada línea de control; SMA y red de adaptación al puerto central; cabecera al ESP32. Primero dame el esquema por bloques y la lista de huellas. Verifica si el BGSA143GL10 está en la biblioteca de un servicio PCBA y, si no, propón un SP4T alternativo controlado por GPIO. Crea hardware/export.ps1 con kicad-cli para Gerber, taladros, BOM y CPL. Cuando yo tenga el diseño, revisa el DRC y la lista de verificación antes de pedir.
 ```
 
 ### P26 Libro de códigos final y patrones para PPCC (T2.5)
@@ -256,7 +257,7 @@ Sigue las reglas de P00. Datos de E2 en data/e2/. Calcula los patrones medidos p
 ### P50 Panel en tiempo real (T6.1)
 
 ```text
-Sigue las reglas de P00. Tarea T6.1. Crea dashboard/ en Python con PyQtGraph: los paneles de docs/plan-de-trabajo.md (T6.1), botones C / S / ISAC / autoadaptable, el control "comunicación ↔ sensing", grabación de sesiones y un modo de reproducción de datos grabados (plan B para la demo). Que funcione primero con datos simulados de sim/isac_scene.py y después con el receptor real.
+Sigue las reglas de P00. Tarea T6.1. Crea dashboard/ en Python con PyQtGraph: los paneles de continuidad/plan-de-trabajo.md (T6.1), botones C / S / ISAC / autoadaptable, el control "comunicación ↔ sensing", grabación de sesiones y un modo de reproducción de datos grabados (plan B para la demo). Que funcione primero con datos simulados de sim/isac_scene.py y después con el receptor real.
 ```
 
 ### P51 Experimentos E4 a E8 (T6.2)
@@ -296,7 +297,7 @@ Sigue las reglas de P00. Tarea T8.2. Escribe en inglés el guion del video de �
 ### P72 Revisión final contra requisitos (G5)
 
 ```text
-Sigue las reglas de P00. Puerta G5. Revisa reporte, instrucciones y video contra .kiro/specs/dr-ant/requirements.md (R1 a R14, P1 a P6) y contra las bases (docs/contexto.md §1). Dame una tabla con requisito, evidencia (archivo o sección) y estado. Señala cualquier cifra sin fuente y cualquier afirmación que exagere lo medido.
+Sigue las reglas de P00. Puerta G5. Revisa reporte, instrucciones y video contra spec/requirements.md (R1 a R14, P1 a P6) y contra las bases (continuidad/contexto.md §1). Dame una tabla con requisito, evidencia (archivo o sección) y estado. Señala cualquier cifra sin fuente y cualquier afirmación que exagere lo medido.
 ```
 
 ---
@@ -316,13 +317,13 @@ Sigue las reglas de P00. Fase F9. Ayúdame a planear el viaje a Kioto (20 a 25 d
 ### P90 Cerrar una tarea
 
 ```text
-Sigue las reglas de P00. Terminé la tarea <ID>. Verifica que se cumple su criterio de aceptación en docs/plan-de-trabajo.md y dime cómo lo comprobaste. Luego: marca la casilla en .kiro/specs/dr-ant/tasks.md; actualiza docs/contexto.md (§5, §8 y §9 si aplica), design.md si cambió el diseño, y las cifras afectadas en proposal/content.md o en el reporte; haz commit con Conventional Commits y push a main; y dime cuál es la siguiente tarea.
+Sigue las reglas de P00. Terminé la tarea <ID>. Verifica que se cumple su criterio de aceptación en continuidad/plan-de-trabajo.md y dime cómo lo comprobaste. Luego: marca la casilla en spec/tasks.md; actualiza continuidad/contexto.md (§5, §8 y §9 si aplica), design.md si cambió el diseño, y las cifras afectadas en proposal/content.md o en el reporte; haz commit con Conventional Commits y push a main; y dime cuál es la siguiente tarea.
 ```
 
 ### P91 Un modelo cambió: propagar cifras
 
 ```text
-Sigue las reglas de P00. Cambié <modelo o parámetro>. Vuelve a ejecutar los scripts afectados de sim/ (espar_design.py, isac_scene.py, proposal_figs.py), compara las cifras nuevas con las de docs/contexto.md §5.1 y proposal/README.md ("De dónde salen las cifras"), y actualiza todos los documentos donde aparezcan. Dame una tabla de antes y después.
+Sigue las reglas de P00. Cambié <modelo o parámetro>. Vuelve a ejecutar los scripts afectados de sim/ (espar_design.py, isac_scene.py, proposal_figs.py), compara las cifras nuevas con las de continuidad/contexto.md §5.1 y proposal/README.md ("De dónde salen las cifras"), y actualiza todos los documentos donde aparezcan. Dame una tabla de antes y después.
 ```
 
 ### P92 Auditoría de honestidad

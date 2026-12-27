@@ -55,7 +55,7 @@ No verifica el contenido técnico ni la ortografía: eso se revisa a mano.
 - [ ] `build.py --final` dice `READY FOR SUBMISSION`.
 - [ ] Carta del mentor firmada, en PDF, con todos los puntos de `docs/carta-mentor-plantilla.md`. El mentor debe ser miembro de **AP-S** y dar su número.
 - [ ] La sube **un estudiante** del equipo en https://ieeeaps.wizehive.app/program/ieee-aps-sdc/info: propuesta y carta, ambas en PDF.
-- [ ] Guardar el acuse de recibo en `docs/` y marcar T1.7 en `.kiro/specs/dr-ant/tasks.md`.
+- [ ] Guardar el acuse de recibo en `docs/` y marcar T1.7 en `spec/tasks.md`.
 - [ ] Las preguntas al comité van por correo con el asunto `2027 IEEE AP-S Design Contest DR-ANT`.
 
 ## De dónde salen las cifras

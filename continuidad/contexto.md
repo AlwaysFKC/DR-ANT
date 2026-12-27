@@ -1,6 +1,6 @@
 # Contexto completo del proyecto DR-ANT
 
-Fecha de corte: **2026-12-27**. Este documento basta para retomar el trabajo sin la conversación original. Explica qué es el proyecto, por qué se tomaron las decisiones, qué existe ya (archivos, cifras, herramientas), qué falta y qué trampas hay. El plan detallado está en `docs/plan-de-trabajo.md`. Los prompts para seguir trabajando con un asistente de IA están en `docs/prompts.md`.
+Fecha de corte: **2026-12-27**. Este documento basta para retomar el trabajo sin la conversación original. Explica qué es el proyecto, por qué se tomaron las decisiones, qué existe ya (archivos, cifras, herramientas), qué falta y qué trampas hay. El plan detallado está en `continuidad/plan-de-trabajo.md`. Los prompts para seguir trabajando con un asistente de IA están en `continuidad/prompts.md`.
 
 ---
 
@@ -76,7 +76,7 @@ Qué se cambió y por qué (detalle en `docs/evaluacion.md`):
 
 ## 4. El diseño actual (v0.2)
 
-Especificación completa en `.kiro/specs/dr-ant/design.md`. Fundamentos con fuentes en `docs/fundamentos.md`.
+Especificación completa en `spec/design.md`. Fundamentos con fuentes en `docs/fundamentos.md`.
 
 ### 4.1 Concepto
 
@@ -115,9 +115,9 @@ DR-ANT significa *Dual-Role ANTenna*. Es una antena de un solo puerto conectada 
 |---|---|---|
 | Evaluación de la idea original | `docs/evaluacion.md` | hecho |
 | Lectura profunda de la literatura | `docs/fundamentos.md` (síntesis), `docs/referencias.md` (estado por fuente: C/P/R/D) | hecho. Textos en `refs/raw/`, fuera de git |
-| Requisitos | `.kiro/specs/dr-ant/requirements.md` (R1 a R14 del reto, P1 a P6 propios) | hecho |
-| Diseño v0.2 | `.kiro/specs/dr-ant/design.md` | hecho |
-| Plan con casillas | `.kiro/specs/dr-ant/tasks.md` | vigente |
+| Requisitos | `spec/requirements.md` (R1 a R14 del reto, P1 a P6 propios) | hecho |
+| Diseño v0.2 | `spec/design.md` | hecho |
+| Plan con casillas | `spec/tasks.md` | vigente |
 | Modelo analítico de primer orden | `sim/espar_model.py` (tierra infinita; solo orientativo) | hecho |
 | Estudio NEC-2 | `sim/espar_nec.py`: compara tierra infinita, disco con y sin faldón, 2 frente a 4 estados, búsqueda de L y C | hecho. `sim/out/espar_nec_report.json` |
 | Punto de diseño NEC-2 | `sim/espar_design.py`: Y de 7 puertos y patrones en 3 frecuencias, libro de códigos | hecho. `sim/out/espar_design.{npz,json}`, `codebook.json` |

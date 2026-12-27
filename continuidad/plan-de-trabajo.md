@@ -1,6 +1,6 @@
 # Plan de trabajo detallado: DR-ANT
 
-Fecha de corte: **2026-12-27**. Las casillas de estado están en `.kiro/specs/dr-ant/tasks.md`: es la lista de control y usa los mismos identificadores. Este documento explica **cómo** se hace cada tarea. El contexto completo está en `docs/contexto.md` y los prompts para un asistente de IA en `docs/prompts.md`.
+Fecha de corte: **2026-12-27**. Las casillas de estado están en `spec/tasks.md`: es la lista de control y usa los mismos identificadores. Este documento explica **cómo** se hace cada tarea. El contexto completo está en `continuidad/contexto.md` y los prompts para un asistente de IA en `continuidad/prompts.md`.
 
 Dueños: **M** = Martin (antena y RF), **P** = compañero (receptor y aplicación), **M+P** = los dos, **IA** = lo puede hacer el asistente con revisión humana. El reparto está pendiente de confirmar.
 
@@ -12,14 +12,14 @@ Cada tarea tiene: objetivo, entradas, pasos, entregables (archivos), criterio de
 
 1. su criterio de aceptación se cumple y está verificado (no supuesto);
 2. sus entregables están en el repo;
-3. la casilla de `tasks.md` está marcada y, si cambió algo del diseño o una cifra, se actualizaron `design.md`, `docs/contexto.md` y `proposal/content.md` o el reporte;
+3. la casilla de `tasks.md` está marcada y, si cambió algo del diseño o una cifra, se actualizaron `design.md`, `continuidad/contexto.md` y `proposal/content.md` o el reporte;
 4. hay un commit (Conventional Commits, por ejemplo `feat(fw): passive CSI capture`) con `git push` a `main`.
 
 Reglas permanentes:
 - El ESP32 **nunca transmite**.
 - Toda cifra de simulación se marca como modelo.
 - Los entregables al comité van en inglés.
-- Se trabaja con la especificación primero (`.kiro/specs/dr-ant/`).
+- Se trabaja con la especificación primero (`spec/`).
 
 ## 1. Calendario
 
