@@ -11,3 +11,9 @@ data/cache/
 sim/out/ems/work/
 sim/out/ems_*.log
 sim/out/ems/*.npz.tmp
+
+# ESP-IDF
+firmware/csi-probe/build/
+firmware/csi-probe/managed_components/
+firmware/csi-probe/sdkconfig
+firmware/csi-probe/sdkconfig.old
