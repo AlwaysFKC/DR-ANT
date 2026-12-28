@@ -30,6 +30,7 @@ Hecho sin hardware: modelos NEC-2 y openEMS, escena ISAC, firmware `csi-probe` (
 | `docs/evaluacion.md` | Evaluación de la idea original contra los criterios |
 | `docs/carta-mentor-plantilla.md` | Plantilla de la carta del mentor |
 | `docs/bom.md`, `docs/software.md`, `docs/referencias.md` | Materiales, software, fuentes con estado de lectura |
+| `docs/revision-criterios.md` | Revisión de la propuesta frente a los criterios y reglas del concurso, con puntos débiles |
 | `docs/software-firmware.md` | Software para compilar el firmware (ESP-IDF), cómo compilar y problemas ya resueltos |
 | `firmware/csi-probe/` | Firmware ESP32-S3 de captura pasiva (compila; `tools/idf_build.ps1`) |
 | `spec/` | Especificación: requisitos, diseño v0.2 y lista de control de tareas (`tasks.md`) |
