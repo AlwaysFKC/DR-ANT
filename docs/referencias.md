@@ -72,3 +72,12 @@ Los textos descargados están en `refs/raw/`, que es local y está fuera de git 
 - `sim/espar_model.py`: modelo analítico de primer orden (tierra infinita), solo para orientarse.
 - `sim/espar_nec.py`, `sim/espar_design.py`: NEC-2 con tierra finita, faldón y conmutador real. Diseño, libro de códigos, `sim/out/espar_design.json`.
 - `sim/isac_scene.py`: escena, frente de Pareto y detección del rotor. `sim/out/isac_scene.json`.
+
+
+## Remote ID (caso de dron con RF, 2026-12-28)
+
+Estado: solo páginas de resumen consultadas (no leídas a fondo); no se citan en la propuesta.
+
+- MLIT Japón, portal de UAS: registro y Remote ID para drones de 100 g o más. https://www.mlit.go.jp/koku/info/en/
+- MLIT, DIPS: el receptor debe soportar Bluetooth 5 LE Long Range, Wi-Fi NAN o Wi-Fi Beacon. https://www.dips-reg.mlit.go.jp/app/page/manual_5_1_en.html
+- Receptor Remote ID para ESP32-S3 (código abierto, no revisado): https://github.com/andylee77/RID_Scanner

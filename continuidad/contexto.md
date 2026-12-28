@@ -177,7 +177,10 @@ Detalle y fuentes en `docs/fundamentos.md`.
 |---|---|---|
 | Protocolo serie con CRC y COBS | `firmware/PROTOCOL.md`, `dr_ant/frames.py`, `firmware/csi-probe/main/protocol.c` | El código C del firmware **reproduce byte a byte** las tramas del decodificador Python (compilado con `zig cc`; `tests/test_firmware_host.py`) |
 | Control de antena (3 × 74HC595) y comandos de texto | `firmware/csi-probe/main/ant_ctrl.c`, `cmd.c` | Compilan sin avisos y pasan sus pruebas en el PC con cabeceras simuladas de FreeRTOS |
-| Captura Wi-Fi y CSI pasiva | `firmware/csi-probe/main/capture.c`, `serial_out.c` | **Escrita, sin compilar ni probar**: necesita ESP-IDF y la placa. Lista de comprobaciones en `firmware/csi-probe/README.md` |
+| Captura Wi-Fi y CSI pasiva | `firmware/csi-probe/main/capture.c`, `serial_out.c` | **Compila** con ESP-IDF 5.5.7 para ESP32-S3 (sin errores ni avisos, binario 0xBC9B0 bytes, 26% libre). **Sin probar en placa**: no hay hardware. Lista de comprobaciones en `firmware/csi-probe/README.md` |
+| Compilación del firmware | `tools/idf_build.ps1`, `docs/software-firmware.md` | Build en `C:\esp-build\csi-probe` (fuera de OneDrive). Software necesario y problemas resueltos en `docs/software-firmware.md` |
+| DoA de un dron con Remote ID | `sim/rid_doa.py`, `sim/out/rid_doa_{nec,ems_15}.{json,png}` | Estudio de modelo (sección 5.6). **No está en la propuesta todavía** |
+| Diagrama 3D de steering | `sim/beam_steering_3d.py`, `sim/out/beam_steering_3d.{png,json}` | Hecho con NEC-2 (sección 5.6). **No está en la propuesta todavía** |
 | Herramientas del PC | `tools/capture.py`, `tools/traffic_gen.py`, `dr_ant/serialrx.py`, `dr_ant/fakeserial.py` | Probadas contra un ESP32 simulado |
 | Pérdida de tramas por secuencia | `dr_ant/seq.py` | Con pruebas de propiedades |
 | Modo comunicación | `dr_ant/comm.py` | **En simulación (modelo): ganancia mediana de SIR 18.5 dB sobre el modo omni, 90% de 10 colocaciones aleatorias por encima de 10 dB, 3.2 s por ejecución.** Falla de forma visible cuando el PPCC se equivoca (un caso de 10, error de 89°) |
@@ -187,7 +190,7 @@ Detalle y fuentes en `docs/fundamentos.md`.
 | openEMS completo | `sim/ems/` (`espar_ems.py`, `waves.py`, `assemble.py`, `post_ems.py`, `convergence.py`, `run_all.ps1`, `run_fine.ps1`) | **Hecho y ejecutado**: ESPAR con FR4 y faldón a 2 mm y a 1.5 mm, y convergencia con un monopolo. La formulación de ondas reproduce NEC a 0.15 dB. Resultados en la sección 5.5 y en `docs/medidas/` |
 | Material educativo | `docs/edu/theory.md`, `docs/edu/build-guide.md` | Borradores en inglés. Faltan pruebas con lectores y los pasos marcados [verify] |
 
-**Pruebas:** `.venv\Scripts\python.exe -m pytest` (60 pruebas). Las que usan el simulador necesitan `sim/out/espar_design.npz`; las de C necesitan `pip install ziglang`.
+**Pruebas:** `.venv\Scripts\python.exe -m pytest` (68 pruebas, todas pasan). Las que usan el simulador necesitan `sim/out/espar_design.npz`; las de C necesitan `pip install ziglang`.
 
 ### 5.5 Resultados de onda completa (openEMS, modelo, no medición)
 
@@ -217,6 +220,43 @@ Generados por `sim/ems/post_ems.py`; tablas en `docs/medidas/ems-vs-nec.md` (2 m
 5. **No era una inestabilidad.** Una primera prueba mostró energía creciente; era el pulso de excitación cortado por un límite de pasos demasiado bajo.
 6. **Bits del conmutador.** El estado "todo apagado" (CTL = 100) es el que aísla el puerto común: coincide con el modelo del "abierto capacitivo" de NEC. El cableado de los 74HC595 está en `firmware/PROTOCOL.md` y debe respetarse en la PCB.
 
+### 5.6 Caso de un dron que sí emite RF, y diagrama de steering (modelo; fuera de la propuesta por ahora)
+
+**Decisión (2026-12-28):** nada de esta sección se incluye todavía en `proposal/content.md`. Queda estudiado y guardado para decidirlo después.
+
+**Qué ve DR-ANT según el dron.** El micro-Doppler del rotor vale para todos. Lo que cambia es la capa cooperativa:
+
+| Dron | Qué emite | Qué ve el ESP32-S3 |
+|---|---|---|
+| Con Remote ID (Wi-Fi beacon/NAN o BLE) | Tramas de identificación y posición | Decodifica ASTM F3411 y mide RSSI por haz: DoA con PPCC |
+| Enlace Wi-Fi (juguete) | Tráfico Wi-Fi normal | MAC y RSSI: DoA y seguimiento |
+| Enlace propietario o FHSS sin Remote ID | Energía no demodulable por el ESP32 | Nada directo: solo micro-Doppler |
+| Fibra óptica | Nada | Solo micro-Doppler |
+
+- Japón exige Remote ID a drones registrados de 100 g o más desde 2022-06-20. El portal del MLIT indica receptor con Bluetooth 5 LE Long Range, Wi-Fi NAN o Wi-Fi Beacon. Hay receptores ESP32-S3 de código abierto (por ejemplo `andylee77/RID_Scanner`); su código no se ha revisado ni probado aquí.
+- Idea de fusión (por validar): el rumbo medido con el ESPAR más el peine armónico del rotor permiten comprobar la posición declarada en Remote ID y detectar uno falso.
+- Límites: un dron hostil puede no emitir Remote ID. El ESP32 en modo promiscuo no ve energía FHSS. Un solo radio reparte tiempo entre el canal del router, el de Remote ID y el escaneo BLE, y eso le quita tiempo al CSI. No se transmitirá un emulador de Remote ID en Japón (exige equipo certificado).
+
+**Resultados de `sim/rid_doa.py`** (200 posiciones aleatorias a 1.0–1.8 m, 12 haces del libro de códigos, jitter de RSSI 1.5 dB, sala con |Γ| = 0.5; NEC y openEMS 1.5 mm coinciden):
+
+| Tasa de Remote ID | Dwell por haz | Barrido | Error mediano (NEC / openEMS) | Percentil 90 |
+|---|---|---|---|---|
+| 1 trama/s | 1 s | 12 s | 7.0° / 5.9° | 18° / 21° |
+| 2 tramas/s | 1 s | 12 s | 5.0° / 5.5° | 12° / 14° |
+| 5 tramas/s | 1 s | 12 s | 4.4° / 4.4° | 12° / 11° |
+| 10 tramas/s | 0.25 s | 3 s | 4.9° / 5.4° | 12° / 15° |
+
+- El error se estabiliza en 4–5° (mediana) y 10–12° (p90) a partir de unas 5 tramas/s. Ese piso lo marca el multipath y la forma de los patrones, no el ruido.
+- PPCC supera a "el haz más fuerte" a tasas bajas (7° frente a 17° a 1 trama/s) y se parece a tasas altas.
+- Con 1 trama/s y 0.25 s por haz, el 74% de los barridos no recibe suficientes haces (la mediana solo cuenta los que funcionan).
+- **No modelado:** elevación del dron (los patrones guardados son cortes al horizonte), tasa real de Remote ID (supuesto 1–10 tramas/s, a medir), reparto de canal, varias fuentes a la vez, dron en movimiento.
+
+**Diagrama 3D de steering** (`sim/beam_steering_3d.py`, NEC-2 a 2.442 GHz):
+
+- DR-ANT dirige en **azimut**. La elevación del pico queda fija por el disco de tierra y el faldón: **θ = 85°** (0° = cenit) en los 12 haces. No hay steering en θ.
+- Ganancia pico 5.5–5.7 dBi; ancho a −3 dB de 89–94° en azimut y 73–75° en elevación.
+- **Los haces "impares" no apuntan a su etiqueta:** el nominal 30° pica en 20–25°, el 90° en 80°, y así (5 a 10° de desvío). Los de 0°, 60°, 120°… coinciden. La ganancia en el ángulo nominal queda a 0.2 dB del pico. El DoA debe usar el ángulo de pico real, no la etiqueta. Si se cita "haces cada 30°" en la propuesta, es cobertura, no rejilla exacta.
+
 ## 6. Entorno y herramientas
 
 | Elemento | Detalle |
@@ -228,7 +268,7 @@ Generados por `sim/ems/post_ems.py`; tablas en `docs/medidas/ems-vs-nec.md` (2 m
 | `.venv-ems` (Python 3.13) | openEMS 0.37.0, CSXCAD 0.7.0, numpy, h5py, scipy, matplotlib |
 | openEMS | `C:\openEMS`. Cada script fija `CSXCAD_INSTALL_PATH=C:\openEMS` antes de importar. Prueba con el tutorial del parche: 103,635 celdas, 136 s, 8.3 MCeldas/s |
 | KiCad | 10.0.9 en `D:\KiCad\10.0` (`bin\kicad-cli.exe`) |
-| ESP-IDF | **no instalado**. Plan: VS Code con la extensión "ESP-IDF" de Espressif, versión 5.5.x (`docs/software.md`) |
+| ESP-IDF | **5.5.7 instalado** en `D:\Espressif` (Python 3.11 propio). Compilar con `tools\idf_build.ps1`. Detalles y problemas en `docs/software-firmware.md` |
 
 Comandos clave (desde la raíz):
 
@@ -259,7 +299,7 @@ Comandos clave (desde la raíz):
 3. Revisión del texto por el equipo y el mentor.
 4. `build.py --final` y envío en Wizehive.
 
-**Enero (F0, viabilidad, antes del 22):** comprar el ESP32-S3, el motor y las hélices; instalar ESP-IDF; firmware pasivo; medir la tasa de CSI, la ganancia fija y el rotor. Es la puerta G0.
+**Enero (F0, viabilidad, antes del 22):** comprar el ESP32-S3, el motor y las hélices; flashear el firmware pasivo (ya compila); medir la tasa de CSI, la ganancia fija y el rotor. Es la puerta G0.
 
 **Si salen semifinalistas** (después del 22 de enero): openEMS, red de adaptación, PCB, construcción, mediciones, firmware completo, panel, experimentos E1 a E9, material educativo, entrega del 24 de mayo y viaje.
 
@@ -274,6 +314,8 @@ Comandos clave (desde la raíz):
 | ¿Entrega el ESP32-S3 CSI en `WIFI_MODE_NULL`, o hace falta STA sin conectar? ¿Cuál es la tasa máxima pasiva? | F0 |
 | ¿Es estable la ganancia fija (`esp_csi_gain_ctrl`) y cuánto ruido queda? | F0 |
 | ¿Cuál es la RCS real de las palas de carbono y de plástico a 2.4 GHz? | F0 / E6 |
+| ¿Cuál es la tasa real de tramas de Remote ID y en qué canal Wi-Fi? ¿Se puede conseguir un dron con Remote ID para el banco? | Equipo / F0 |
+| ¿Se incluye el caso de dron con RF (Remote ID) en la propuesta o se deja para la fase final? (hoy: fuera) | Equipo |
 | ¿Tiene la universidad un VNA de 3 GHz o más? (Ahorra ~US$230) | Equipo |
 | ¿Hay disponibilidad del BGSA143GL10 en un servicio PCBA, o hace falta otro SP4T? | F2 |
 | Requisitos de visa para Japón con pasaporte colombiano | Equipo (F9) |

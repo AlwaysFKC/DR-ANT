@@ -9,7 +9,9 @@ DR-ANT (Dual-Role ANTenna) es una ESPAR de 7 monopolos y un solo puerto, con con
 - En **sensing** pone el nulo al router (el iluminador) y apunta al sector vigilado, para detectar personas y la firma armónica de un rotor. La aplicación son los drones sin enlace de radio.
 - Un supervisor recorre el **compromiso** entre los dos modos en vivo.
 
-## Estado (2026-12-27)
+## Estado (2026-12-28)
+
+Hecho sin hardware: modelos NEC-2 y openEMS, escena ISAC, firmware `csi-probe` (**compila** con ESP-IDF 5.5.7, sin probar en placa), paquete `dr_ant`, panel de simulación y 68 pruebas en verde. Estudios aparte, fuera de la propuesta por ahora: DoA de un dron con Remote ID y diagrama 3D de steering (`continuidad/contexto.md`, sección 5.6).
 
 | Hito | Fecha | Estado |
 |---|---|---|
@@ -28,8 +30,10 @@ DR-ANT (Dual-Role ANTenna) es una ESPAR de 7 monopolos y un solo puerto, con con
 | `docs/evaluacion.md` | Evaluación de la idea original contra los criterios |
 | `docs/carta-mentor-plantilla.md` | Plantilla de la carta del mentor |
 | `docs/bom.md`, `docs/software.md`, `docs/referencias.md` | Materiales, software, fuentes con estado de lectura |
+| `docs/software-firmware.md` | Software para compilar el firmware (ESP-IDF), cómo compilar y problemas ya resueltos |
+| `firmware/csi-probe/` | Firmware ESP32-S3 de captura pasiva (compila; `tools/idf_build.ps1`) |
 | `spec/` | Especificación: requisitos, diseño v0.2 y lista de control de tareas (`tasks.md`) |
-| `sim/` | Modelos: analítico, NEC-2, escena ISAC, figuras |
+| `sim/` | Modelos: analítico, NEC-2, openEMS (`sim/ems/`), escena ISAC, figuras, `rid_doa.py` (DoA con Remote ID) y `beam_steering_3d.py` (diagrama 3D de haces) |
 | `refs/tools/` | Descarga y extracción de las referencias (`refs/raw/` queda fuera de git) |
 
 ## Reproducir

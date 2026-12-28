@@ -83,7 +83,7 @@ Estimación para la ESPAR (T2.1), a confirmar:
 
 | Software | Para qué | Cuándo |
 |---|---|---|
-| VS Code + extensión ESP-IDF | firmware de F0 | **ahora**, para F0 (enero) |
+| ESP-IDF 5.5.x (VS Code opcional) | firmware de F0 | **instalado** (5.5.7). Pasos, rutas y problemas en `docs/software-firmware.md` |
 | NanoVNA-Saver (sirve también con LiteVNA) | S11 por estado | F3 y F4 |
 | Overleaf con plantilla IEEE TAP | reporte final | mayo |
 

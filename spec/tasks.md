@@ -51,7 +51,7 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 ## F0. Viabilidad (antes del 22 de enero, con presupuesto propio de ~US$70)
 
 - [ ] **T0.1** Comprar un ESP32-S3-DevKitC-1U, un motor sin escobillas con ESC y probador de servo, y una hélice de carbono de 10".
-- [ ] **T0.2** Firmware de captura pasiva: `WIFI_MODE_NULL`, promiscuo, CSI y marca de tiempo. Tráfico generado por un portátil que hace streaming por el router. Medir paquetes por segundo, jitter y pérdidas durante 10 min. Registrar `agc_gain` y `fft_gain`. **Avance 2026-12-28:** firmware `firmware/csi-probe/` escrito. Protocolo, control de antena y comandos verificados en el PC; la captura Wi-Fi/CSI falta compilarla y probarla con la placa. Herramientas del PC en `tools/capture.py` y `tools/traffic_gen.py`.
+- [ ] **T0.2** Firmware de captura pasiva: `WIFI_MODE_NULL`, promiscuo, CSI y marca de tiempo. Tráfico generado por un portátil que hace streaming por el router. Medir paquetes por segundo, jitter y pérdidas durante 10 min. Registrar `agc_gain` y `fft_gain`. **Avance 2026-12-28:** firmware `firmware/csi-probe/` escrito. Protocolo, control de antena y comandos verificados en el PC. **Compila** con ESP-IDF 5.5.7 para ESP32-S3 (`tools/idf_build.ps1`, `docs/software-firmware.md`); falta flashearlo y probar la captura Wi-Fi/CSI con la placa. Herramientas del PC en `tools/capture.py` y `tools/traffic_gen.py`.
 - [ ] **T0.3** Repetir con la ganancia fija (`esp_csi_gain_ctrl`) y comparar la estabilidad de amplitud sin blanco.
 - [ ] **T0.4** Rotor a 1 y 2 m, a 1200, 2400 y 3600 rpm, con hélice de carbono y de plástico. Aplicar el detector de `sim/isac_scene.py` a los datos reales.
 - [ ] **T0.5** Verificar que no se transmite nada, con un segundo ESP32 en modo sniffer filtrando la MAC del receptor.
@@ -74,8 +74,10 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 - [ ] **T5.2** Modo C: barrido, PPCC, libro de códigos, ascenso por coordenadas, pérdida de tramas por secuencia, BLE pasivo. **Avance 2026-12-28:** `dr_ant/comm.py` hecho y probado en simulación: ganancia mediana de SIR de 18.5 dB sobre el modo omni, 90% de las colocaciones por encima de 10 dB, 3.2 s por ejecución (modelo, no medido). Falta BLE y la prueba con hardware.
 - [ ] **T5.3** Modo S: estado de sensing, mapa angular, detector de peine con Lomb-Scargle. **Avance 2026-12-28:** `dr_ant/sense.py` hecho (mapa por beam, detector de peine con Lomb-Scargle, calibración de Pfa); probado con señales sintéticas. Falta calibrar con datos reales de F0.
 - [ ] **T5.4** Supervisor ISAC: frente de Pareto, intercalado y disparadores. **Avance 2026-12-28:** `dr_ant/supervisor.py` hecho (frente de Pareto, intercalado, transiciones con histéresis) con pruebas.
-- [ ] **T5.5** Pruebas con señales sintéticas (`sim/isac_scene.py` como generador) y de propiedades del detector (Pfa sin blanco). **Avance 2026-12-28:** 60 pruebas en `tests/` (incluye propiedades con hypothesis y los tests en C del firmware).
+- [ ] **T5.5** Pruebas con señales sintéticas (`sim/isac_scene.py` como generador) y de propiedades del detector (Pfa sin blanco). **Avance 2026-12-28:** 68 pruebas en `tests/` (incluye propiedades con hypothesis y los tests en C del firmware).
 
+- [ ] **T5.6** (opcional, fuera de la propuesta por ahora) Capa cooperativa para drones con RF: receptor de Remote ID (Wi-Fi beacon/NAN y BLE, ASTM F3411) y DoA por haz. **Avance 2026-12-28:** estudio de modelo en `sim/rid_doa.py` (error mediano 4–5° con 5 tramas/s y 1 s por haz; p90 10–12°; ver `continuidad/contexto.md` 5.6). Falta: medir la tasa real de Remote ID, módulo `dr_ant/rid.py`, decodificador, elevación y reparto de canal con el CSI.
+- [ ] **T5.7** Usar el ángulo de pico real de cada haz y no su etiqueta en el DoA (los haces de 30°, 90°… pican 5–10° desplazados). **Avance 2026-12-28:** diagrama y tabla en `sim/beam_steering_3d.py` y `sim/out/beam_steering_3d.json`. Falta aplicarlo en `dr_ant/antenna.py`.
 ## F3. Construcción (M)
 
 - [ ] **T3.1** Pedido de PCBA (2 unidades más 1 de repuesto), latón, faldón y conectores.
