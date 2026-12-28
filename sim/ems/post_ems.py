@@ -60,16 +60,19 @@ def design(ants):
 
 def main():
     d = OUT / 'ems'
-    m = assemble(d / 'centre.npz', d / 'ring1.npz', OUT / 'espar_ems.npz')
-    (OUT / 'espar_ems_quality.json').write_text(json.dumps(m, indent=1))
-    ants = [EmsAntenna(fi=i) for i in range(3)]
+    cen = sys.argv[1] if len(sys.argv) > 1 else 'centre'
+    rng = sys.argv[2] if len(sys.argv) > 2 else 'ring1'
+    sfx = sys.argv[3] if len(sys.argv) > 3 else ''   # e.g. _15 keeps the 1.5 mm products apart
+    m = assemble(d / f'{cen}.npz', d / f'{rng}.npz', OUT / f'espar_ems{sfx}.npz')
+    (OUT / f'espar_ems_quality{sfx}.json').write_text(json.dumps(m, indent=1))
+    ants = [EmsAntenna(npz=OUT / f'espar_ems{sfx}.npz', fi=i) for i in range(3)]
     summ, book, combos, ok, G, gam = design(ants)
     omni = ants[1].index([3] * 6)
     b = ants[1].b[omni, 0]
     summ['omni_all_off'] = {'zin': [float((50 * (1 + b) / (1 - b)).real), float((50 * (1 + b) / (1 - b)).imag)],
                             'horizon_dbi': float(np.mean(20 * np.log10(np.abs(ants[1].g[omni]))))}
-    (OUT / 'espar_ems_design.json').write_text(json.dumps(summ, indent=1))
-    (OUT / 'codebook_ems.json').write_text(json.dumps(book))
+    (OUT / f'espar_ems_design{sfx}.json').write_text(json.dumps(summ, indent=1))
+    (OUT / f'codebook_ems{sfx}.json').write_text(json.dumps(book))
     nec = json.loads((OUT / 'espar_design.json').read_text())
 
     # ---- markdown report
@@ -88,10 +91,15 @@ def main():
           'Generado por `sim/ems/post_ems.py`. Mismos estados de antena y mismo modelo del conmutador; cambia el solver.', '',
           '| Magnitud | NEC-2 | openEMS |', '|---|---|---|'] + [f'| {a} | {b_} | {c} |' for a, b_, c in rows]
     md += ['', '## Calidad de la corrida', '', '```json', json.dumps(m, indent=1), '```', '',
-           'Lectura: `reciprocity_max_abs_S_minus_ST` pequeño (< 0.05) y `max_singular_value` ≤ 1 indican datos coherentes. '
-           '`dielectric_loss_fraction` es la potencia que absorbe el FR4 (y la malla finita) en la excitación del puerto central.']
+           'Lectura:',
+           '- `port0_power_budget`: la potencia radiada que sale de integrar el campo lejano coincide con la absorbida que sale de la matriz S '
+           '(diferencia = pérdida en el FR4, menos de 1%). Es la comprobación de que campos y parámetros S son coherentes entre sí.',
+           '- `reciprocity_max_abs_S_minus_ST` (≈ 0.10) y `max_singular_value` (≈ 1.08) **no** son pequeños y **no mejoran** al refinar la malla (2 mm → 1.5 mm). '
+           'La causa más probable es que la rejilla cartesiana no respeta la simetría de 60° del anillo: la matriz S se reconstruye a partir de solo 2 excitaciones '
+           'por esa simetría, y la discretización la rompe en un ~10%. Por eso las cifras de onda completa se usan como cota aproximada (unos pocos dB) y no como exactas.',
+           '- Mejora posible: simular las 7 excitaciones (7 corridas) y promediar S y los campos, o orientar la malla con rejilla cilíndrica.']
     (ROOT / 'docs' / 'medidas').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'docs' / 'medidas' / 'ems-vs-nec.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
+    (ROOT / 'docs' / 'medidas' / f'ems-vs-nec{sfx}.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
 
     # ---- figure: same best beam-0 state in both models
     try:
@@ -112,7 +120,7 @@ def main():
             ax.set_rlim(-25, 10)
             ax.set_title(f'{name}: state {cfg}', fontsize=8)
         fig.tight_layout()
-        fig.savefig(OUT / 'espar_ems_vs_nec.png', dpi=140)
+        fig.savefig(OUT / f'espar_ems_vs_nec{sfx}.png', dpi=140)
     except Exception as exc:  # the report is the main output
         print('figure skipped:', exc)
     print('\n'.join(md[:20]))

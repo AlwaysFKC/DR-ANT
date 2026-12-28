@@ -19,10 +19,10 @@ from dr_ant.comm import CommController  # noqa: E402
 from dr_ant.simsrc import SimScene, MAC_A, MAC_B  # noqa: E402
 
 
-def main(n: int = 10, seed: int = 0) -> None:
+def main(n: int = 10, seed: int = 0, model: str = 'nec') -> None:
     rng = np.random.default_rng(seed)
-    sim = SimScene(seed=seed)
-    cb = Codebook.load()
+    sim = SimScene(seed=seed, model=model)
+    cb = Codebook.load(Path(__file__).resolve().parents[1] / 'sim' / 'out' / (f'codebook_ems{model[3:]}.json' if model.startswith('ems') else 'codebook.json'))
     bank = sim.pattern_bank([state_to_index(s) for s in cb.beams().values()])
     omni = state_to_index(OMNI)
     rows = []
@@ -55,4 +55,5 @@ def main(n: int = 10, seed: int = 0) -> None:
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 10, int(sys.argv[2]) if len(sys.argv) > 2 else 0)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 10, int(sys.argv[2]) if len(sys.argv) > 2 else 0,
+         sys.argv[3] if len(sys.argv) > 3 else 'nec')

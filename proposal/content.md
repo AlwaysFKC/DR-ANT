@@ -38,11 +38,12 @@ Dimensions (Fig. 1a): 28.8 mm monopoles (0.235λ at 2.442 GHz) of 2 mm brass rod
 and a Ø122.8 mm ground disk on 1.6 mm FR4 with a 30.7 mm ground skirt. A finite disk tilts the beam
 upward (measured 46–56° from zenith in [7]; 35° in our model for a 0.75λ disk without a skirt);
 the skirt [8] moves the peak to 85°, so routers on the same table fall inside the beam. We simulated the
-antenna with the method of moments (NEC-2, wire-grid ground) and solved the 7-port network for every state;
-a full-wave openEMS model with FR4 and connector follows after selection. Over Wi-Fi channels 1–13, 789
-states keep return loss above 6 dB, beams can be formed every 30° with 5.3–5.7 dBi realized gain,
-85° half-power beamwidth and 14 dB front-to-back ratio, and the beam-to-null contrast (worst channel) has a
-median of 18 dB for 90–150° separations and 14 dB at 60° (Fig. 1b, c). With two-state (short/open)
+antenna with the method of moments (NEC-2, wire-grid ground) and with a full-wave FDTD model (openEMS, FR4 board
+and skirt included, 1.2 million cells), and solved the 7-port network for every state in both. Over Wi-Fi channels
+1–13, 789 states (504 in the full-wave model) keep return loss above 6 dB, beams can be formed every 30° with
+5.3–5.7 dBi realized gain (4.1–5.2 full-wave), 85° half-power beamwidth and 14 dB front-to-back ratio, and the
+beam-to-null contrast (worst channel) has a median of 18 dB (16 full-wave) for 90–150° separations and 14 dB
+(13) at 60° (Fig. 1b, c). Refining the cells from 2 to 1.5 mm changes the input impedance by 3%. With two-state (short/open)
 switches the contrast falls to 13 dB, which is why we use four states. A codebook stores the best state for
 each (beam, null) pair on a 30° grid and is recalibrated from measurements. Published prototypes reached
 about 19 dB nulls with varactors [5] and about 8 dBi with SPDT switches [7]; our post-fabrication targets are
@@ -62,7 +63,10 @@ power-pattern cross-correlation [6], [7]; (ii) load the codebook state “beam t
 online by coordinate ascent over the six 4-state loads with the cost *J* = RSSI~A~ − RSSI~B~. Because the
 hardware cannot transmit, the data link is one-way: its quality is the frame-loss rate of TX A from gaps in its
 802.11 sequence numbers, which are sent in the clear even with WPA2, plus the decoded payload of a BLE beacon.
-The interferer uses a partially overlapping channel so that losses are SINR-limited and not hidden by CSMA.
+The interferer uses a partially overlapping channel so that losses are SINR-limited and not hidden by CSMA. In
+simulation on the full-wave patterns, this loop (codebook plus coordinate ascent, 32 evaluations of 0.1 s) raises the
+SIR over the all-off state by a median of 16–18 dB within 3.2 s, and 97% of 60 random placements of the two
+transmitters exceed 10 dB.
 
 **Sensing mode.** The CSI amplitude is |*H*~s~ + *H*~d~| (static and dynamic paths) [3]. With 8-bit CSI and an
 AGC that follows the total power, the echo-to-direct ratio |*H*~d~|/|*H*~s~| sets the sensitivity, which is

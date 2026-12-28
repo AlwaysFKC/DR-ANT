@@ -184,10 +184,29 @@ Detalle y fuentes en `docs/fundamentos.md`.
 | Modo sensing y detector de peine | `dr_ant/sense.py` | Probado con señales sintéticas; Pfa calibrable. Falta calibrar con datos reales |
 | Supervisor ISAC | `dr_ant/supervisor.py` | Pareto, intercalado y transiciones con histéresis, con pruebas |
 | Panel en tiempo real | `dashboard/` (PySide6 y pyqtgraph) | Funciona con la escena simulada (`dashboard/out/smoke.png`). Falta conectarlo al receptor real |
-| openEMS: scripts y formulación | `sim/ems/espar_ems.py`, `waves.py`, `assemble.py`, `post_ems.py`, `run_all.ps1` | La formulación de ondas **reproduce NEC** (reflexión, patrón y ganancia a 0.15 dB). La corrida de prueba con malla gruesa terminó bien. Las corridas largas se lanzaron el 2026-12-28 (ver `sim/out/ems_run_all.log`) |
+| openEMS completo | `sim/ems/` (`espar_ems.py`, `waves.py`, `assemble.py`, `post_ems.py`, `convergence.py`, `run_all.ps1`, `run_fine.ps1`) | **Hecho y ejecutado**: ESPAR con FR4 y faldón a 2 mm y a 1.5 mm, y convergencia con un monopolo. La formulación de ondas reproduce NEC a 0.15 dB. Resultados en la sección 5.5 y en `docs/medidas/` |
 | Material educativo | `docs/edu/theory.md`, `docs/edu/build-guide.md` | Borradores en inglés. Faltan pruebas con lectores y los pasos marcados [verify] |
 
 **Pruebas:** `.venv\Scripts\python.exe -m pytest` (60 pruebas). Las que usan el simulador necesitan `sim/out/espar_design.npz`; las de C necesitan `pip install ziglang`.
+
+### 5.5 Resultados de onda completa (openEMS, modelo, no medición)
+
+Generados por `sim/ems/post_ems.py`; tablas en `docs/medidas/ems-vs-nec.md` (2 mm) y `ems-vs-nec_15.md` (1.5 mm); convergencia en `docs/medidas/ems-convergencia.md`.
+
+| Magnitud | NEC-2 | openEMS 2 mm | openEMS 1.5 mm |
+|---|---|---|---|
+| Celdas | n/a | 0.82 M | 1.21 M |
+| Estados con RL > 6 dB en canales 1, 7, 13 | 789 | 523 | **504** |
+| Ganancia del haz (dBi) | 5.3 a 5.7 | 4.2 a 5.7 | **4.1 a 5.2** |
+| Zin de "todo apagado" (Ω) | 24 + 24j | 21 + 30j | 20 + 29j |
+| Contraste haz/nulo mediano, 60° / 90° / 120° / 150° (dB) | 13.9 / 18.2 / 17.7 / 17.6 | 11.2 / 14.2 / 15.2 / 16.0 | **13.4 / 16.1 / 16.6 / 16.1** |
+| Tiempo por corrida (este PC) | segundos | 4 a 7 min | 12 a 14 min |
+
+- **Convergencia de malla (monopolo solo):** Zin cambia 7.1% de 3 a 2 mm y 3.3% de 2 a 1.5 mm; el criterio de 5% se cumple.
+- **Coherencia interna:** la potencia radiada por integración del campo coincide con la absorbida por la matriz S (diferencia 0.2%, pérdida del FR4).
+- **Limitación conocida:** la reciprocidad de S falla en ~0.10 y el valor singular máximo es 1.08, y **no mejoran con la malla**. Causa probable: la rejilla cartesiana rompe la simetría de 60° con la que se reconstruyó S (solo 2 excitaciones). Hay que leer las cifras de onda completa como aproximadas (unos pocos dB). Mejora posible: las 7 excitaciones.
+- **Lazo de comunicación con los patrones de onda completa (1.5 mm), 3 series de 20 colocaciones aleatorias:** ganancia mediana de SIR de 15.9, 18.1 y 17.3 dB sobre el modo omni; 95%, 100% y 95% de las colocaciones sobre 10 dB; 3.2 s (`sim/out/explore_ems15_s*.log`, `tools/explore_comm.py`). Con NEC (20 colocaciones): 17.6 dB y 95%.
+- Estos números ya están en `proposal/content.md` (marcados como simulación).
 
 ### 5.4 Cambios de enfoque que salieron de este trabajo
 

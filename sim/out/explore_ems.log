@@ -1,0 +1,23 @@
+ 0 A=  229 B=   97 dDoA=(   5,   4) SIR omni   -3.0 codebook    9.1 final   15.5 oracle~  14.8 time  3.2s evals 32
+ 1 A=  196 B=  337 dDoA=(  39,   7) SIR omni   -6.3 codebook    2.9 final    9.4 oracle~   3.0 time  3.2s evals 32
+ 2 A=  309 B=   12 dDoA=(   6,  15) SIR omni   -3.5 codebook    5.8 final   10.7 oracle~   4.3 time  3.2s evals 32
+ 3 A=  311 B=  195 dDoA=(   6,   8) SIR omni    3.1 codebook   13.0 final   17.6 oracle~  14.7 time  3.2s evals 32
+ 4 A=  222 B=  138 dDoA=( 142,  45) SIR omni    4.6 codebook    6.8 final    8.0 oracle~   8.0 time  3.2s evals 32
+ 5 A=  248 B=  140 dDoA=(   9,   1) SIR omni    0.7 codebook   13.2 final   17.0 oracle~  11.9 time  3.2s evals 32
+ 6 A=  189 B=  112 dDoA=(   8,  17) SIR omni    5.4 codebook   19.9 final   24.3 oracle~  20.6 time  3.2s evals 32
+ 7 A=  336 B=  129 dDoA=(   8,   4) SIR omni   -7.6 codebook   11.7 final   21.4 oracle~   6.6 time  3.2s evals 32
+ 8 A=  214 B=  122 dDoA=(   6,   3) SIR omni   -4.0 codebook   10.2 final   10.7 oracle~  15.5 time  3.2s evals 32
+ 9 A=   82 B=  224 dDoA=(   0,   2) SIR omni    1.7 codebook   12.7 final   21.4 oracle~  22.2 time  3.2s evals 32
+10 A=  283 B=   86 dDoA=(   7,   3) SIR omni   -5.5 codebook    5.8 final   10.2 oracle~   5.8 time  3.2s evals 32
+11 A=  121 B=   54 dDoA=(  12,   0) SIR omni    1.9 codebook   11.5 final   18.0 oracle~   9.3 time  3.2s evals 32
+12 A=   83 B=   19 dDoA=(  11,   9) SIR omni   -2.0 codebook    7.8 final   15.9 oracle~   5.8 time  3.2s evals 32
+13 A=   33 B=  209 dDoA=(   8,   9) SIR omni    2.4 codebook   14.5 final   20.7 oracle~  15.1 time  3.2s evals 32
+14 A=   72 B=  339 dDoA=(   2,   6) SIR omni   -1.5 codebook    7.0 final   16.7 oracle~   3.0 time  3.2s evals 32
+15 A=  226 B=  334 dDoA=(   6,  10) SIR omni    2.7 codebook   10.1 final   12.9 oracle~  13.3 time  3.2s evals 32
+16 A=  223 B=  358 dDoA=(   9,   1) SIR omni    2.7 codebook   17.0 final   17.0 oracle~  17.5 time  3.2s evals 32
+17 A=  273 B=  179 dDoA=(   7,   1) SIR omni    5.7 codebook   15.2 final   16.9 oracle~  14.1 time  3.2s evals 32
+18 A=  149 B=  264 dDoA=(  11,   2) SIR omni    3.4 codebook   18.9 final   22.6 oracle~  18.7 time  3.2s evals 32
+19 A=   41 B=  262 dDoA=(   2,   4) SIR omni   -2.4 codebook    9.8 final   16.9 oracle~  11.8 time  3.2s evals 32
+median gain over omni: codebook 11.2 dB, final 16.3 dB
+fraction with final gain >= 10 dB: 0.95
+max elapsed 3.2 s; wall 2 s

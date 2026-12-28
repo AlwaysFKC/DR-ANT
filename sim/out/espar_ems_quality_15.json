@@ -1,0 +1,42 @@
+{
+ "freq_ghz": [
+  2.412,
+  2.442,
+  2.472
+ ],
+ "cells": [
+  1210320,
+  1210320
+ ],
+ "run_seconds": [
+  738.2093713283539,
+  850.0147597789764
+ ],
+ "reciprocity_max_abs_S_minus_ST": [
+  0.11176149392116773,
+  0.0989605843812871,
+  0.0958183550245326
+ ],
+ "max_singular_value": [
+  1.0882797040206613,
+  1.0779326076043596,
+  1.0705575781958376
+ ],
+ "port0_power_budget": [
+  {
+   "absorbed_fraction": 0.25862778286861954,
+   "radiated_fraction": 0.24802219259462094,
+   "dielectric_loss_fraction": 0.0106055902739986
+  },
+  {
+   "absorbed_fraction": 0.2629047112033396,
+   "radiated_fraction": 0.25980803719601475,
+   "dielectric_loss_fraction": 0.003096674007324829
+  },
+  {
+   "absorbed_fraction": 0.25621884408060047,
+   "radiated_fraction": 0.25382217758604175,
+   "dielectric_loss_fraction": 0.002396666494558719
+  }
+ ]
+}

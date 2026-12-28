@@ -16,11 +16,17 @@ pytestmark = pytest.mark.skipif(not (ROOT / 'sim' / 'out' / 'espar_design.npz').
                                 reason='run sim/espar_design.py first')
 
 
-@pytest.fixture(scope='module')
-def world():
+@pytest.fixture(scope='module', params=['nec', 'ems_15'])
+def world(request):
+    """The same acceptance runs on the NEC-2 patterns and on the full-wave (openEMS, 1.5 mm) ones."""
     from dr_ant.simsrc import SimScene
-    sim = SimScene(seed=0)
-    cb = Codebook.load()
+    model = request.param
+    sfx = model[3:]
+    if model != 'nec' and not (ROOT / 'sim' / 'out' / f'espar_ems{sfx}.npz').exists():
+        pytest.skip('run sim/ems/post_ems.py first')
+    sim = SimScene(seed=0, model=model)
+    book = 'codebook.json' if model == 'nec' else f'codebook_ems{sfx}.json'
+    cb = Codebook.load(ROOT / 'sim' / 'out' / book)
     bank = sim.pattern_bank([state_to_index(s) for s in cb.beams().values()])
     return sim, cb, bank
 

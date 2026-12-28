@@ -183,12 +183,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--smoke', action='store_true', help='headless run that saves dashboard/out/smoke.png')
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--model', choices=['nec', 'ems', 'ems_15'], default='nec', help='antenna model of the simulated room: nec, ems (openEMS 2 mm) or ems_15 (openEMS 1.5 mm)')
     a = ap.parse_args()
     if a.smoke:
         os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
         os.environ.setdefault('QT_QPA_FONTDIR', os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts'))
     app = QtWidgets.QApplication(sys.argv)
-    be = SimBackend(seed=a.seed)
+    be = SimBackend(seed=a.seed, model=a.model)
     w = Window(be)
     if a.smoke:
         be.person_on = True

@@ -36,9 +36,19 @@ class SimScene:
     """Router A (desired), hotspot B (interferer) and an optional rotor/person target."""
 
     def __init__(self, seed: int = 0, rate_a: float = 400.0, rate_b: float = 200.0,
-                 rssi_sigma_db: float = 1.5):
+                 rssi_sigma_db: float = 1.5, model: str = 'nec'):
+        """`model`: 'nec' (sim/out/espar_design.npz) or 'ems' (openEMS, sim/out/espar_ems.npz,
+        built by sim/ems/post_ems.py)."""
         self.sc = _load_scene_module()
-        self.ant = self.sc.Antenna()
+        self.model = model
+        if model.startswith('ems'):
+            ems = str(ROOT / 'sim' / 'ems')
+            if ems not in sys.path:
+                sys.path.insert(0, ems)
+            from ems_antenna import EmsAntenna
+            self.ant = EmsAntenna(npz=ROOT / 'sim' / 'out' / f'espar_ems{model[3:]}.npz')
+        else:
+            self.ant = self.sc.Antenna()
         self.rng = np.random.default_rng(seed)
         self.rate = {'A': rate_a, 'B': rate_b}
         self.sigma = rssi_sigma_db

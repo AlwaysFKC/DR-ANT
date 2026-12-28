@@ -24,10 +24,11 @@ BEAM_STEP = 60  # the activity map visits six beams
 
 
 class SimBackend:
-    def __init__(self, seed: int = 0):
-        self.sim = SimScene(seed=seed)
+    def __init__(self, seed: int = 0, model: str = 'nec'):
+        self.sim = SimScene(seed=seed, model=model)
         self.sc = self.sim.sc
-        self.cb = Codebook.load()
+        self.model = model
+        self.cb = Codebook.load(ROOT / 'sim' / 'out' / (f'codebook_ems{model[3:]}.json' if model.startswith('ems') else 'codebook.json'))
         beams = self.cb.beams()
         self.beam_deg = [d for d in sorted(beams) if d % BEAM_STEP == 0]
         self.beam_state = {d: state_to_index(beams[d]) for d in self.beam_deg}
@@ -56,7 +57,7 @@ class SimBackend:
     # ---- setup
     def _load_pareto(self) -> ParetoFront:
         CACHE.mkdir(parents=True, exist_ok=True)
-        f = CACHE / 'pareto_default.npz'
+        f = CACHE / f'pareto_{self.model}.npz'
         if f.exists():
             d = np.load(f)
             sir, sens = d['sir'], d['sens']
