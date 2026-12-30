@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import isac_scene as sc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'proposal' / 'figs'
+OUT = ROOT / 'archivo' / 'v0.2_2.4GHz' / 'proposal' / 'figs'   # v0.2 (2.4 GHz); las figuras vigentes: sim/final_5g5/figuras_propuesta.py
 OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({'font.family': 'serif', 'font.serif': ['Times New Roman', 'DejaVu Serif'],
                      'font.size': 8, 'axes.titlesize': 8, 'legend.fontsize': 6.5})

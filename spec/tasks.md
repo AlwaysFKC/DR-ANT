@@ -1,13 +1,28 @@
 # Plan de trabajo: DR-ANT
 
-Actualizado: **2026-12-27**. Equipo: 2 estudiantes de pregrado (elegibles: 2 a 5 integrantes, ≥ 50% de pregrado) y un docente mentor asignado.
+Actualizado: **2026-12-30** (v1.0). Equipo: 2 estudiantes de pregrado (elegibles: 2 a 5 integrantes, ≥ 50% de pregrado) y un docente mentor asignado.
 
 Roles propuestos, a confirmar:
 - **M (Martin):** antena y RF. Simulación NEC/openEMS, KiCad, mediciones de S11 y patrón.
-- **P (compañero):** receptor y aplicación. Firmware ESP32, procesado, panel, banco del rotor.
+- **H (Helmut), "P" en las tablas:** receptor y aplicación. Firmware ESP32, procesado, panel, banco del rotor.
 - **Ambos:** propuesta, material educativo, video, viaje.
 
 Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio escrito. Esta es la lista de control. El detalle de cada tarea (pasos, entregables, criterios) está en `continuidad/plan-de-trabajo.md`, con los mismos identificadores.
+
+## Versión final v1.0: qué cambia en este plan
+
+El diseño vigente es `spec/design.md` (5.5 GHz). Las tareas de abajo conservan sus identificadores; donde digan 2.4 GHz, ESP32-S3 como receptor principal o detector de peine, manda esta tabla. **Fechas de la propuesta:** 7 feb, 7 mar, 11 abr y 10 may.
+
+| Hasta | Tarea nueva | Si falla |
+|---|---|---|
+| 31 dic | [ ] **V1.** Número IEEE en la copia que se envía, carta firmada y envío por un estudiante | |
+| ene | [ ] **V2.** Cotizar todo con envío e impuestos. El total no puede llegar a US$1,500 | ESP32-C5 en vez de tarjeta Wi-Fi |
+| 7 feb | [ ] **V3.** Dos antenas simples y el SDR ven una hélice real a 1–2 m. No se pide ninguna placa antes. Reemplaza la puerta G0 | Hélice de carbono o de 10", menos distancia |
+| antes de fabricar | [ ] **V4.** Simulación de onda completa a 5.5 GHz con placa de 0.8 mm | Ajustar medidas y cargas |
+| antes de fabricar | [ ] **V5.** Placa en KiCad: 6 SP4T, cargas de 2.2 nH y 1.0 pF, lógica y SMA | |
+| 7 mar | [ ] **V6.** Primera placa: adaptación, haces y nulos | Corregir cargas; hay segunda versión |
+| 11 abr | [ ] **V7.** Captura con SDR, tarjeta Wi-Fi y control de la antena; los dos modos en lazo cerrado, con video, personas y ventilador | Vigilancia de dos estados; tramas en vez de video |
+| 10 may | [ ] **V8.** 100 pruebas contadas; un estudiante externo repite la guía | Quitar funciones, nunca agregar |
 
 ## Plazos duros
 
@@ -40,11 +55,11 @@ Convenciones: `[x]` hecho, `[ ]` pendiente. **Puerta** = decisión con criterio 
 - [x] **T1.2** Equipo: 2 estudiantes de pregrado.
 - [ ] **T1.3** Carta del mentor (**hoy**). Confirmar que el mentor es miembro de **AP-S** (no solo de IEEE) y obtener su número. La carta firmada debe incluir: acuerdo de supervisar, el trabajo lo hacen los estudiantes, compromiso de adelantar costos iniciales si hace falta, seguimiento regular, número de membresía y verificación de que los dos son estudiantes. Plantilla en `docs/carta-mentor-plantilla.md`.
 - [x] **T1.4a** Diseño simulado: NEC (antena) y escena (ISAC). `sim/`.
-- [x] **T1.4b** Borrador en inglés de la propuesta: texto en `proposal/content.md`, construcción y verificación en `proposal/build.py`.
+- [x] **T1.4b** Propuesta final en inglés: `proposal/DR-ANT_proposal.tex`.
 - [ ] **T1.4c** Revisión del borrador por el equipo y el mentor (lista en `proposal/README.md`).
 - [ ] **T1.5** Confirmar precios de la lista de materiales con los proveedores reales de Colombia (envío incluido). `docs/bom.md`.
-- [ ] **T1.6** Completar la portada en `proposal/team.json`: compañero, universidad, país, mentor y número AP-S.
-- [ ] **T1.7** Ejecutar `proposal/build.py --final` (debe decir READY FOR SUBMISSION) y subir el PDF y la carta en Wizehive. Guardar el acuse.
+- [x] **T1.6** Portada completa en `proposal/DR-ANT_proposal.tex`, salvo el número IEEE (V1).
+- [ ] **T1.7** Reemplazada por V1. Comprobar con `proposal/check.py` y guardar el acuse.
 
 **Puerta G1:** PDF de ≤ 4 páginas, toda cifra con fuente o marcada como simulada u objetivo, carta firmada con número AP-S.
 

@@ -1,5 +1,7 @@
 # Contexto completo del proyecto DR-ANT
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz. Lo vigente es `spec/design.md` v1.0 (5.5 GHz); si algo no coincide, manda ese archivo. La propuesta y el diseño anteriores están en `archivo/v0.2_2.4GHz/`.
+
 Fecha de corte: **2026-12-27**. Este documento basta para retomar el trabajo sin la conversación original. Explica qué es el proyecto, por qué se tomaron las decisiones, qué existe ya (archivos, cifras, herramientas), qué falta y qué trampas hay. El plan detallado está en `continuidad/plan-de-trabajo.md`. Los prompts para seguir trabajando con un asistente de IA están en `continuidad/prompts.md`.
 
 ---

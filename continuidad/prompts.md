@@ -1,5 +1,7 @@
 # Prompts para continuar DR-ANT con un asistente de IA
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz. Lo vigente es `spec/design.md` v1.0 (5.5 GHz); si algo no coincide, manda ese archivo. La propuesta se edita en `proposal/DR-ANT_proposal.tex` y se comprueba con `proposal/check.py`.
+
 Para retomar el trabajo si se cierra la conversación. Cada prompt va en un bloque para copiar y pegar. Los textos entre `<…>` se reemplazan antes de enviar.
 
 **Cómo usarlos:**

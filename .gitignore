@@ -17,3 +17,7 @@ firmware/csi-probe/build/
 firmware/csi-probe/managed_components/
 firmware/csi-probe/sdkconfig
 firmware/csi-probe/sdkconfig.old
+
+# escenas simuladas a 5.5 GHz (se regeneran)
+sim/final_5g5/escenas/
+proposal/out/*.log

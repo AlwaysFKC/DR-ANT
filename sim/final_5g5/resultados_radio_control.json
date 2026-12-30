@@ -1,0 +1,36 @@
+{
+ "banda tranquila": {
+  "sin control (falsas)": 0,
+  "500 Hz": 100,
+  "250 Hz": 100,
+  "150 Hz": 100,
+  "50 Hz": 95
+ },
+ "sala con Wi-Fi 30%": {
+  "sin control (falsas)": 0,
+  "500 Hz": 100,
+  "250 Hz": 100,
+  "150 Hz": 100,
+  "50 Hz": 82
+ },
+ "Wi-Fi 30% y audio Bluetooth": {
+  "sin control (falsas)": 0,
+  "500 Hz": 100,
+  "250 Hz": 100,
+  "150 Hz": 100,
+  "50 Hz": 78
+ },
+ "Wi-Fi 60% y audio Bluetooth": {
+  "sin control (falsas)": 0,
+  "500 Hz": 100,
+  "250 Hz": 100,
+  "150 Hz": 100,
+  "50 Hz": 70
+ },
+ "senal debil (10 dB), Wi-Fi 30%": {
+  "500 Hz": 100,
+  "250 Hz": 100,
+  "150 Hz": 100,
+  "50 Hz": 38
+ }
+}

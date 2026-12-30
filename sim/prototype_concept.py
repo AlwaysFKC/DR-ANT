@@ -4,6 +4,8 @@ built, (b) block diagram of the whole receive-only system.
 Dimensions are read from sim/out/espar_design.json (NEC-2 design). Placement of the switches, shift
 registers, connector and receiver are design choices (continuidad/contexto.md 5.7), not simulation results.
 
+Dimensions of the earlier 2.4-GHz version. Current 5.5-GHz model: hardware/antenna_3d/.
+
 Run:  .venv\\Scripts\\python.exe sim\\prototype_concept.py
 Output: sim/out/prototype_concept.png (300 dpi)
 """

@@ -1,5 +1,7 @@
 # Plan de trabajo detallado: DR-ANT
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz. Lo vigente es `spec/design.md` v1.0 (5.5 GHz); si algo no coincide, manda ese archivo. Tareas y fechas nuevas: primera tabla de `spec/tasks.md`.
+
 Fecha de corte: **2026-12-27**. Las casillas de estado están en `spec/tasks.md`: es la lista de control y usa los mismos identificadores. Este documento explica **cómo** se hace cada tarea. El contexto completo está en `continuidad/contexto.md` y los prompts para un asistente de IA en `continuidad/prompts.md`.
 
 Dueños: **M** = Martin (antena y RF), **P** = compañero (receptor y aplicación), **M+P** = los dos, **IA** = lo puede hacer el asistente con revisión humana. El reparto está pendiente de confirmar.

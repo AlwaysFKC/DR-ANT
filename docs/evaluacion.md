@@ -1,5 +1,7 @@
 # Evaluación de la propuesta original
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz. Lo vigente es `spec/design.md` v1.0 (5.5 GHz); si algo no coincide, manda ese archivo. 
+
 Criterios del reto, con el mismo peso cada uno: (1) creatividad y justificación del diseño y su aplicación, (2) capacidad de mostrar la reconfigurabilidad y los dos modos, (3) calidad del montaje experimental y de los resultados, (4) valor educativo y claridad de las instrucciones.
 
 ## Propuesta original frente a los criterios

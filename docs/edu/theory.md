@@ -1,5 +1,7 @@
 # How DR-ANT works, for non-engineers
 
+> **Notice (30 Dec 2026):** written for the earlier 2.4-GHz version. The current design is `spec/design.md` v1.0 (5.5 GHz, 12.8 mm rods, SDR receiver). To be updated before the final submission.
+
 *Draft for the final report and the classroom guide. Written before the first prototype, so every statement about what the system "does" is what the physics and our simulations predict. It becomes a result only after the measurements in `docs/medidas/`.*
 
 ## 1. An antenna that can "look" and "plug its ears"

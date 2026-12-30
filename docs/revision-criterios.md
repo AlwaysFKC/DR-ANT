@@ -1,5 +1,7 @@
 # Revisión de la propuesta frente a los criterios del concurso
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz. Lo vigente es `spec/design.md` v1.0 (5.5 GHz); si algo no coincide, manda ese archivo. Revisa la propuesta archivada, no la final.
+
 Fecha: 2026-12-28. Compara `proposal/content.md` con las reglas y los criterios del concurso guardados en `continuidad/contexto.md` (sección 1) y `docs/evaluacion.md`. Es una revisión de lectura, no cambia el texto de la propuesta.
 
 **Conclusión:** la propuesta responde a cada requisito duro y a cada criterio, con tres puntos débiles que conviene tener presentes (al final).

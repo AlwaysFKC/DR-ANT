@@ -1,5 +1,7 @@
 # Build guide (DRAFT, for the ≤ 5-page PDF of the final submission)
 
+> **Notice (30 Dec 2026):** written for the earlier 2.4-GHz version. The current design is `spec/design.md` v1.0 (5.5 GHz, 12.8 mm rods, SDR receiver). To be updated before the final submission.
+
 > **Status: written before the first prototype.** Steps tagged **[verify]** must be checked on the real hardware and corrected. Costs and part numbers are the ones in `docs/bom.md`; confirm them at the time of the order. Do not submit this text as-is.
 
 Goal: a class of students can build DR-ANT and repeat three experiments (`theory.md`, B1 to B3) with the parts below, a laptop, and no RF instruments. A vector network analyzer is only used to *verify* the antenna.

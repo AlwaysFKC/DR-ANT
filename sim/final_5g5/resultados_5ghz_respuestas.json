@@ -1,0 +1,152 @@
+{
+ "sala 45 dB": {
+  "sin dron": {
+   "solo_radio": 3,
+   "solo_micro": 6,
+   "dron": 2,
+   "posible": 10,
+   "nada": 88,
+   "radio_8de9": 5
+  },
+  "5\" constante": {
+   "solo_radio": 100,
+   "solo_micro": 100,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" variable": {
+   "solo_radio": 100,
+   "solo_micro": 0,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" intermitente": {
+   "solo_radio": 100,
+   "solo_micro": 56,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" lenta": {
+   "solo_radio": 14,
+   "solo_micro": 76,
+   "dron": 22,
+   "posible": 48,
+   "nada": 30,
+   "radio_8de9": 16
+  },
+  "10\" lenta": {
+   "solo_radio": 34,
+   "solo_micro": 84,
+   "dron": 36,
+   "posible": 48,
+   "nada": 16,
+   "radio_8de9": 32
+  }
+ },
+ "sala 55 dB": {
+  "sin dron": {
+   "solo_radio": 3,
+   "solo_micro": 6,
+   "dron": 1,
+   "posible": 11,
+   "nada": 88,
+   "radio_8de9": 5
+  },
+  "5\" constante": {
+   "solo_radio": 100,
+   "solo_micro": 100,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" variable": {
+   "solo_radio": 100,
+   "solo_micro": 0,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" intermitente": {
+   "solo_radio": 100,
+   "solo_micro": 96,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" lenta": {
+   "solo_radio": 14,
+   "solo_micro": 46,
+   "dron": 20,
+   "posible": 12,
+   "nada": 68,
+   "radio_8de9": 16
+  },
+  "10\" lenta": {
+   "solo_radio": 34,
+   "solo_micro": 62,
+   "dron": 36,
+   "posible": 28,
+   "nada": 36,
+   "radio_8de9": 32
+  }
+ },
+ "sala 65 dB": {
+  "sin dron": {
+   "solo_radio": 3,
+   "solo_micro": 5,
+   "dron": 0,
+   "posible": 10,
+   "nada": 90,
+   "radio_8de9": 5
+  },
+  "5\" constante": {
+   "solo_radio": 100,
+   "solo_micro": 100,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" variable": {
+   "solo_radio": 100,
+   "solo_micro": 8,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" intermitente": {
+   "solo_radio": 100,
+   "solo_micro": 94,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0,
+   "radio_8de9": 100
+  },
+  "5\" lenta": {
+   "solo_radio": 14,
+   "solo_micro": 12,
+   "dron": 14,
+   "posible": 10,
+   "nada": 76,
+   "radio_8de9": 16
+  },
+  "10\" lenta": {
+   "solo_radio": 34,
+   "solo_micro": 56,
+   "dron": 38,
+   "posible": 0,
+   "nada": 62,
+   "radio_8de9": 32
+  }
+ }
+}

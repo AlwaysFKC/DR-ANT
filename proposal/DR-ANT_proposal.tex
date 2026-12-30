@@ -1,0 +1,143 @@
+% Propuesta DR-ANT, 2027 IEEE AP-S Student Design Contest. Compilar con xelatex o tectonic.
+% Reglas: maximo 4 paginas, Times New Roman 12. Los datos que faltan salen en amarillo: cambiar \falta{...} por el texto.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[top=0.72in,bottom=0.72in,left=0.78in,right=0.78in]{geometry}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage{amsmath,xcolor,graphicx,tikz,tabularx,booktabs,enumitem,titlesec,caption}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{17324D}\definecolor{hot}{HTML}{C8501E}\definecolor{cool}{HTML}{1F78A4}\definecolor{mute}{HTML}{8A97A3}
+\titleformat{\section}{\bfseries\color{ink}}{\thesection.}{0.4em}{}\titlespacing*{\section}{0pt}{5pt plus 1pt}{1pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}\setlist{nosep,leftmargin=1.4em}
+\captionsetup{font=normalsize,labelfont=bf,skip=2pt}\setlength{\textfloatsep}{5pt}\setlength{\intextsep}{4pt}\setlength{\floatsep}{4pt}
+\linespread{0.95}\emergencystretch=1.5em
+\newcommand{\falta}[1]{\colorbox{yellow}{[#1]}}
+\newcommand{\mentor}{Prof. Elvis Eduardo Gaona García}
+\newcommand{\numeroieee}{\falta{IEEE number}}
+\begin{document}
+\begin{center}
+{\bfseries\color{ink}DR-ANT: A Dual-Role Reconfigurable Receiving Antenna for Wi-Fi\\ Communication and Passive Detection of Drones, With or Without a Radio Link}\\[1pt]
+Helmut Chaparro Sandoval and Martín Acevedo Merchán (undergraduates, Electronic Engineering)\\
+Mentor: \mentor, IEEE AP-S member \numeroieee\\
+Faculty of Engineering, Universidad Distrital Francisco José de Caldas, Bogotá, Colombia
+\end{center}
+
+\section{The problem and the idea}
+From January to November 2026, the United Nations Mine Action Service recorded 376 incidents with explosive-carrying drones in Colombia, with 497 people killed or injured [1]. Common detectors listen for the drone's radio link, but a drone guided through an optical fiber may emit none. Fiber-guided drones are still few in that record (five), yet such detectors can miss them. \textbf{With or without a radio, every propeller scatters the Wi-Fi already in the air.} DR-ANT listens for that echo.
+
+DR-ANT (dual-role antenna) is a receive-only, seven-element parasitic array at 5.5 GHz with one output and two modes that physics puts in conflict. In \textbf{Communication} mode it points a beam at a chosen commercial router and a null at an interfering one, to recover the video that lets a person confirm an alarm. In \textbf{Sensing} mode it does the opposite: the router becomes the illuminator, the antenna \emph{nulls} it, and the beam looks for the Doppler signature of blades. One mode finds; the other verifies. Passive Wi-Fi radar has already tracked drones [2]. Our contribution is the antenna: a single surveillance channel, made of one fed rod and low-cost switches, whose pattern moves in real time between both roles. The system only warns; it never transmits, jams or disables anything.
+
+\section{Demonstration setup and quantities to be measured}
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,box/.style={draw=ink,thick,rounded corners=2pt,align=center,inner sep=3pt,fill=white}]
+\node[box](A) at (0,2.35){Router A (COTS)\\video and illuminator};
+\node[box](B) at (0,0){Router B (COTS)\\interferer};
+\draw[line width=2.5pt,mute](-0.9,1.15)--(0.9,1.15);\node[mute,right] at (0.9,1.15){metal screen};
+\node[box,draw=hot](D) at (4.6,2.75){Wired propeller in a guard:\\steady, varying or on–off};
+\node[box,fill=cool!12](E) at (6.75,0.75){DR-ANT\\7 rods,\\6 SP4T switches};
+\node[box](P) at (9.0,0.75){1:2\\splitter};
+\node[box](S) at (11.6,1.75){Two-channel SDR:\\blade detector};
+\node[box](W) at (11.6,0.05){Wi-Fi card: video\\and frame loss};
+\node[box](R) at (8.75,2.75){Reference\\antenna};
+\node[box](M) at (11.6,2.95){Microphone, 2.4-GHz\\listening antennas};
+\node[box](U) at (14.75,1.4){Laptop:\\live display};
+\draw[->,mute,dashed](A.south east)--node[below,sloped,pos=.55]{direct}(E.west);
+\draw[->,hot,thick](A.east)--(D.west);\draw[->,hot,thick](D.south east)--node[right,pos=.35]{echo}(E.north);
+\draw[->,cool,dashed](B.east)--node[below,sloped]{interference}(E.south west);
+\draw[->,ink](E)--(P);\draw[->,ink](P.east)-|([xshift=3mm]P.east)|-(S.west);\draw[->,ink](P.east)-|([xshift=3mm]P.east)|-(W.west);
+\draw[->,ink](R.south)|-([yshift=1.5mm]S.west);\draw[->,ink](M.east)-|(U.north);\draw[->,ink](S.east)--(U);\draw[->,ink](W.east)-|(U.south);
+\draw[->,ink,dashed](U.south east)++(-0.12,0)--++(0,-1.75)-|node[pos=.22,below]{antenna states: closed loop}(E.south);
+\end{tikzpicture}
+\caption{Table-top setup, 2–3 m wide. Only commercial devices certified in Japan transmit.}
+\end{figure}
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}\toprule
+\textbf{Part} & \textbf{Quantity and method} & \textbf{Goal}\\\midrule
+Antenna & Matching of each state (VNA); patterns on a turntable & $\geq$ 4 dBi; nulls $\geq$ 10 dB\\
+Sensing & Detection, 100 propeller starts at 2–3 m, then farther & $\geq$ 85\%\\
+Sensing & False alarms, 100 trials with people and a fan & $\leq$ 5\%\\
+Sensing & Bearing error against marked floor angles & $\leq$ 15°\\
+Sensing & Radio label, 50 trials with the radio on, 50 off & $\geq$ 90\%\\
+Communication & A/B power ratio with B active & Gain $\geq$ 10 dB\\
+Communication & Video frames received correctly with B active & $\geq$ 95\%\\
+Both & Trade-off per state: A/B ratio against echo-to-router ratio & Curve shown live\\
+Both & Time to change mode & $\leq$ 0.1 s\\\bottomrule
+\end{tabularx}
+
+Nothing flies: a guarded, cable-powered propeller stands in for the drone. The visitor (1) starts the propeller and reads ``Drone, 60° right, radio-silent''; (2) turns on a commercial radio beside it and sees ``radio heard''; (3) tries to fool the system by walking or using a desk fan; (4) freezes the antenna and watches the direction disappear; and (5) switches to Communication mode, where the beam goes to router A, the null to router B, and the damaged live video of the propeller becomes clean; swapping A and B swaps beam and null. A second laptop films the propeller and router A multicasts the video on our own open test network, so the receiver never has to acknowledge it. Both routers share one channel at low power, with a screen between them so they can neither hear each other nor take turns; the interference is therefore real. For Sensing, B moves to another channel. Every trial is repeated with the antenna frozen in its all-off state, which behaves like one fixed monopole, so each result shows what the reconfiguration adds.
+
+\section{Antenna system}
+DR-ANT is an electronically steerable parasitic array radiator (ESPAR) [3], [4]: one fed monopole surrounded by six parasitic ones (Fig. 2a, b). The parasitic rods are not wired to the receiver. Mutual coupling induces their currents, and the load at each base sets their phase, so changing the loads changes the pattern itself, before any electronics. Each rod ends in an SP4T antenna-tuning switch (Infineon BGSA143GL10, 0.4–6 GHz, 1.15 Ω on, 140 fF off) that selects a via short, 2.2 nH, 1.0 pF or all-off. This gives 4\textsuperscript{6} = 4096 states without the high bias voltage that varactors need.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig2.pdf}
+\caption{(a, b) Antenna to be built, drawn to scale; part placement is indicative and control wiring is omitted. (c--e) \textbf{Simulated, not measured}, at 5.5 GHz: (c) horizon patterns; (d) detection at 5\% false alarms, 9 s per antenna, 50 scenes per bar with 95\% intervals; (e) wanted-to-interfering power in 300 rooms.}
+\end{figure}
+
+\textbf{Design status.} We solved a 2.442-GHz version in full wave (openEMS, board and ground skirt included; NEC-2 as a cross-check) and scaled the whole geometry by 2.25. Electromagnetic scaling preserves the patterns except for material losses. We then recomputed the switch loads, with their parasitics, at 5.5 GHz. In this model 325 states keep the reflection below −6 dB, 12 beams cover the full circle with 4.3–5.1 dBi, and the median beam-to-null contrast is 16 dB at 60° and 23 dB at 120°. The skirt keeps the beam near the horizon [5]. With 10\% errors in the inductors and capacitors, or −0.3 to +0.8 nH of extra via inductance, the gain stays above 4 dBi and the contrast at 120° above 17 dB, provided the state table is recalibrated. A dedicated 5.5-GHz full-wave run with the final 0.8-mm board comes before fabrication.
+
+\textbf{Closed-loop control.} The receiver measures the response of the matched states to routers A and B, including room reflections. Communication mode chooses the state with the largest A/B ratio. Sensing mode chooses, for each of six sectors, the state with the most gain toward the sector per unit of router power. A faster ``watch'' option alternates two broad, complementary states that null the router. One antenna state cannot be best at both, so we will measure this trade-off over the matched states. On a clear channel the supervisor can move along it or interleave both modes, giving Sensing more time after an alarm. While B shares the channel it stays in Communication, because B would hide small propellers.
+
+\textbf{Receiving only.} The SDR transmit ports are disabled and terminated, and the Wi-Fi card and the ESP32-S3 only listen. The card's second antenna port is terminated so that no signal bypasses the null. The microphone stores no audio.
+
+\section{Signal processing, explained for everyone}
+\emph{The router is a lamp we cannot see, and a spinning blade makes its light flicker.} The faster the blade tip, the larger the frequency shift of the echo: \emph{f} = (2\emph{v}/λ) cos(β/2), where \emph{v} is the tip speed and β the angle between router and antenna seen from the drone. We correlate the antenna output with the reference channel, remove static and slow echoes, and search \textbf{five speed bands} in 0.1-s windows. We do not assume a rotation rate, so steady, varying and on–off propellers are all covered. Two more clues refine the answer:
+\begin{itemize}
+\item \textbf{Radio.} For one second in ten the SDR listens at 2.4 GHz for the regular, hopping bursts of drone controllers that are not Wi-Fi; an ESP32-S3 covers Wi-Fi ones. ``Radio-silent'' means that none was heard, not that a fiber was identified.
+\item \textbf{Sound.} A slow propeller can reflect like a fast fan. A microphone looks for the steady blade tone.
+\end{itemize}
+The display gives one of three answers, \textbf{drone}, \textbf{possible drone} or \textbf{nothing}, with bearing and radio label. A person makes the final decision.
+
+\section{What the simulations say}
+Every scene has two people walking and a fan. We assume a −73 dB residual fluctuation of the direct signal and a 5-inch plastic propeller echo near 4 × 10\textsuperscript{−6} m². Both are the first things we will measure.
+
+\textbf{Sensing.} At 2.5 m, steady, varying and on–off propellers were detected in 98–100\% of the scenes, with a median bearing error of 2°. A fixed monopole also detects them there, but it cannot tell \emph{where} they are. The antenna matters for detection when the echo weakens (Fig. 2d): at 6 m, an on–off propeller goes from 16\% with the fixed monopole to about 50\%.
+
+\textbf{Communication} (Fig. 2e)\textbf{.} In 300 random rooms with two equal routers, the median A/B ratio is 0 dB with a fixed monopole, 7 dB with the beam alone and \textbf{22 dB} with beam and null; the worst tenth still reaches 9 dB.
+
+\textbf{Radio and sound.} The burst classifier recognized control links of 150–500 packets/s in all trials and those of 50 packets/s in 70–95\%, with no false label in 2000 trials that included Wi-Fi and Bluetooth audio. Losing one ninth of the observation time to that listening did not reduce detection at 2.5 m. In a quiet room (45 dB), the share of slow 5-inch propellers reported as ``drone'' or ``possible drone'' reaches 70\%, against 14\% flagged by radio echo alone; 12\% of empty scenes also raise one of the two, almost always ``possible''. In a 65-dB hall the microphone no longer helps.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xccc@{}}\toprule
+\textbf{Other simulated cases (detection at 5\% false alarms)} & \textbf{Fixed} & \textbf{Two states} & \textbf{Sweep}\\\midrule
+5-inch, steady or varying speed, 2.5 m & 100\% & 100\% & 100\%\\
+10-inch, on–off, 10 m & 100\% & 100\% & 100\%\\
+10-inch, slow blades (tip at 35–50 m/s), 2.5 m, radio echo only & 32\% & 40\% & 38\%\\
+5-inch, slow blades, 2.5 m, radio echo only & 12\% & 20\% & 18\%\\
+5-inch, on–off, 10 m & 18\% & 10\% & 22\%\\
+5-inch, steady, router B on the same channel, 2.5 m & 2\% & 12\% & 10\%\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Known limits.} Rates carry up to ±14 points of uncertainty. The model is two-dimensional, and the sound levels are assumed. One small plastic propeller with on–off motion is not reliably detected at 10 m by any antenna we tried, and a strong router on the \emph{same} channel hides small propellers, so Sensing needs a clear channel. Drone video near 5.8 GHz was not simulated; 5.5 GHz was chosen partly to stay away from it.
+
+\section{Plan and risk control}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{By} & \textbf{Test} & \textbf{If it fails}\\\midrule
+Feb 7 & Two simple antennas and the SDR see a real propeller at 1–2 m; no board is ordered before this & Carbon or 10-inch blades, shorter range\\
+Mar 7 & First board: matching, beams and nulls & Correct loads; second board is budgeted\\
+Apr 11 & Both modes in closed loop, live video, people and fan & Two-state watch mode; frame counts instead of video\\
+May 10 & 100 counted trials; an outside student replicates & Remove features, never add\\\bottomrule
+\end{tabularx}
+
+One student leads the antenna and boards, and the other the receiver, processing and display; both share tests and documentation. In a crowded hall we will choose a clear, certified channel on arrival and shorten the range.
+
+\section{Educational value and use}
+Three 15-minute experiments need no radio background: \textbf{find the router} (beams), \textbf{hide from the router} (nulls and interference) and \textbf{see without a camera} (predict the Doppler shift from blade length and speed, then compare it with the live spectrum and with a fan). Board files, code, recorded data and a short guide will be open. A student from outside the team will follow the guide without our help before the final submission.
+
+Beyond the contest, joining both roles is practical. Schools, hospitals and substations already have Wi-Fi, so one small node could protect a link when nothing happens and watch the surroundings without adding a transmitter or a camera. Field use would still need longer range, weather tests and several nodes.
+
+\section{Bill of materials (US\$, estimated)}
+\begin{tabularx}{\linewidth}{@{}Xr@{\hspace{1.4em}}Xr@{}}\toprule
+SDR (AD9361), shipping, taxes & 406 & Two dual-band COTS routers & 150\\
+Antenna boards, two assembled versions & 300 & Propeller bench: motors, drivers, guard & 130\\
+Switches, inductors, capacitors, logic & 60 & Turntable & 40\\
+Rods, ground skirt, connectors & 50 & Mast, fan, transport cases & 80\\
+Wi-Fi card (monitor mode), adapters & 130 & Classroom kit & 20\\
+Splitter, reference antenna, cables & 63 & Reserve for import taxes & 35\\
+ESP32-S3 and microphone & 27 & \textbf{Total} & \textbf{1,491}\\\bottomrule
+\end{tabularx}
+The laptops and the university's VNA are existing equipment. All software is free. The SDR and Wi-Fi card prices were read in stores; the other lines are estimates to be quoted before any order. If the quotes exceed the reserve, a low-cost ESP32-C5 that counts lost frames replaces the card, so the total stays below US\$1,500.
+
+\textbf{References.} [1] UNMAS, ``Flash Update: UAS Attacks Carrying Explosive Ordnance in Colombia, 1 January–30 November 2026.'' [2] T. Martelli et al., ``Detection and 3D localization of ultralight aircrafts and drones with a WiFi-based passive radar,'' \emph{Int. Conf. Radar Systems}, 2017. [3] C. Sun et al., ``Fast beamforming of electronically steerable parasitic array radiator antennas,'' \emph{IEEE Trans. Antennas Propag.}, 52(7), 2004. [4] M. Taromaru, T. Ohira, ``Electronically steerable parasitic array radiator antenna,'' \emph{URSI General Assembly}, 2005. [5] R. Schlub, J. Lu, T. Ohira, ``Seven-element ground skirt monopole ESPAR antenna design,'' \emph{IEEE Trans. Antennas Propag.}, 51(11), 2003.
+\end{document}
