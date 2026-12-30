@@ -17,8 +17,21 @@
 | 10" lenta, 2.5 m | 32% | 40% | 38% |
 | 5", router B en el mismo canal, 2.5 m | 2% | 12% | 10% |
 
-- **Dirección, error mediano:** 2° a 2.5 m, 5° a 6 m constante y 30° a 6 m intermitente.
-- **Comunicación, 300 salas (A/B):** mediana de 0 dB fija, 7 dB solo haz y 22 dB haz y nulo; peor décimo, 9 dB.
+- **Dirección, solo barrido:** los 2° de `resultados_5ghz_antena.json` suponen una tabla de patrones **perfecta**. Con 1 dB de error son 5–6° a 2.5 m y 12–20° a 6 m.
+- **Dirección fina (`rumbo_fino.py`, 60 escenas, dos enfoques, 1 dB de error):**
+
+| Hélice de plástico | Solo barrido, mediana | Fina, mediana | Fina, 90% dentro de |
+|---|---:|---:|---:|
+| 5", 2.5 m, constante | 6.4° | **1.7°** | 4.5° |
+| 5", 2.5 m, variable | 6.1° | **1.6°** | 3.6° |
+| 5", 2.5 m, intermitente | 5.4° | **2.3°** | 11.4° |
+| 5", 6 m, constante | 11.9° | 5.8° | 26° |
+| 5", 6 m, intermitente | 20° | 10.8° | 61° |
+| 5", 10 m, constante | 46° | 36° | 145° (**no sirve**) |
+| 10", 10 m, intermitente | 7.2° | 2.6° | 10° |
+
+  Con 2 dB de error en la tabla, a 2.5 m: 5–8° de mediana. Supone que el cambio entre estados es tan rápido que todos ven la misma actividad de la hélice. Las detecciones de este script no tienen falsas alarmas comprobadas aparte: no citarlas.
+- **Comunicación (`comunicacion_fina.py`, 300 salas, A/B):** mediana de −1 dB fija, 6 dB solo haz, 20 dB con el método anterior (325 estados) y **33 dB** con la búsqueda del nulo en los 4096; peor décimo, 7 y **21 dB**. Con la tabla al 20% de error: 29 y 21 dB. Con una reflexión nueva de −25 dB después de elegir: 28 y 19 dB. A pierde 3.5 dB.
 - **Controles que no son Wi-Fi:** 100% con 150–500 paquetes/s y 70–95% con 50 (38% con señal débil). 0 falsas en 2000 pruebas.
 - **Micrófono (niveles supuestos), sala de 45 dB:** la hélice lenta de 5" sale como «dron» o «posible» en 70%, contra 14% solo con radio. Sin dron: 2% «dron» y 10% «posible». A 65 dB no ayuda.
 
@@ -32,6 +45,8 @@
 | `escenas_5ghz.py` | Genera las escenas (unos minutos por grupo; no se guardan en git) |
 | `analisis_5ghz.py` | Tablas de detección y de tres respuestas → `resultados_5ghz_*.json` |
 | `radio_control.py` | Etiqueta de radio en 2.4 GHz → `resultados_radio_control.json` |
+| `comunicacion_fina.py` | Búsqueda del nulo con 7 señales → `resultados_comunicacion_fina.json` |
+| `rumbo_fino.py` | Dirección fina (unos minutos por grupo) → `resultados_rumbo_fino.json` reúne las cuatro corridas |
 | `figuras_propuesta.py` | Figura 2 de la propuesta |
 | `version_unida.py`, `casos_dificiles.py`, `k_dron_mejorado.py` | Modelo de la escena, la hélice y el detector |
 
@@ -44,5 +59,7 @@ python escenas_5ghz.py mesa 4 escenas        # y también: lejos6, lejos10, mism
 python analisis_5ghz.py antena escenas
 python analisis_5ghz.py respuestas escenas
 python radio_control.py
+python comunicacion_fina.py
+python rumbo_fino.py mesa 5                   # y también: lejos6, lejos10; con $env:CAL='2' para otra tabla
 python figuras_propuesta.py
 ```

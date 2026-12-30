@@ -38,8 +38,8 @@ for j,(m,l,c) in enumerate((('fija','fixed monopole',MUTE),('vigilancia','DR-ANT
     [x.text(s,max(e,w)+3,f'{w}',ha='center',fontsize=8,color=TX) for s,w,e in zip(X,v,hi)]
 x.set_xticks(n,[c[2] for c in C],fontsize=8.5);x.tick_params(axis='x',length=0);x.set_ylim(0,116);x.set_yticks([0,50,100]);x.legend(fontsize=8.5,frameon=False,loc='lower left',bbox_to_anchor=(-.03,.98),ncol=3,handlelength=.9,handletextpad=.4,columnspacing=1.2,borderpad=0)
 # (e)
-M=json.load(open('resultados_antena_5ghz.json',encoding='utf8'))['comunicacion'];tit(.61,.455,'(e) Router A over router B (dB)');x=f.add_axes([.725,.095,.26,.27])
-for y,(m,l,c) in enumerate((('haz y nulo','beam + null',HOT),('solo haz','beam only',COOL),('antena fija','fixed\nmonopole',MUTE))):
-    d,w=M[m]['mediana'],M[m]['peor_decimo'];x.plot([w,d],[y,y],c=c,lw=2.5,solid_capstyle='butt');x.plot(d,y,'o',c=c,ms=8);x.plot([w,w],[y-.16,y+.16],c=c,lw=2.5);x.text(d+1.5,y,f'{abs(d):.0f}',va='center',fontsize=9,color=TX);x.text(w-1.1,y,f'{w:.0f}'.replace('-','−'),va='center',ha='right',fontsize=8,color='#5B6873')
-x.set_yticks([0,1,2],['beam + null','beam only','fixed\nmonopole'],fontsize=8.5);x.tick_params(axis='y',length=0);x.set_ylim(-.5,2.9);x.set_xlim(-12,28);x.set_xticks([-10,0,10,20],['−10','0','10','20'],fontsize=8.5);x.axvline(0,c='#9AA5AE',lw=.7,zorder=0);x.text(28,2.82,'dot: median; tick: worst tenth',ha='right',va='center',fontsize=8,color='#5B6873')
+M=json.load(open('resultados_comunicacion_fina.json',encoding='utf8'));tit(.61,.455,'(e) Router A over router B (dB)');x=f.add_axes([.725,.095,.26,.27])
+for y,(m,l,c) in enumerate((('siete senales, tabla 5%','beam + null',HOT),('solo haz','beam only',COOL),('antena fija','fixed\nmonopole',MUTE))):
+    d,w=M[m]['mediana'],M[m]['peor_decimo'];x.plot([w,d],[y,y],c=c,lw=2.5,solid_capstyle='butt');x.plot(d,y,'o',c=c,ms=8);x.plot([w,w],[y-.16,y+.16],c=c,lw=2.5);x.text(d+2.4,y,f'{d:.0f}'.replace('-','−'),va='center',fontsize=9,color=TX);x.text(w-1.6,y,f'{w:.0f}'.replace('-0','0').replace('-','−'),va='center',ha='right',fontsize=8,color='#5B6873')
+x.set_yticks([0,1,2],['beam + null','beam only','fixed\nmonopole'],fontsize=8.5);x.tick_params(axis='y',length=0);x.set_ylim(-.5,2.9);x.set_xlim(-13,40);x.set_xticks([-10,0,10,20,30],['−10','0','10','20','30'],fontsize=8.5);x.axvline(0,c='#9AA5AE',lw=.7,zorder=0);x.text(40,2.82,'dot: median; tick: worst tenth',ha='right',va='center',fontsize=8,color='#5B6873')
 f.savefig(O/'fig2.pdf',dpi=400);f.savefig(O/'fig2.png',dpi=200)

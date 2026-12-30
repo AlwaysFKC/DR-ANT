@@ -52,7 +52,8 @@ El SDR tiene un solo sintonizador: dedica 1 de cada 10 segundos a escuchar 2.4 G
 1. Correlacionar la antena con la referencia y quitar los ecos quietos y lentos.
 2. Buscar energía en **cinco bandas de velocidad**, en ventanas de 0.1 s. No se supone una frecuencia de giro, para cubrir hélices constantes, variables e intermitentes.
 3. **Barrido:** seis sectores, cada uno con el estado de mayor ganancia hacia él por unidad de potencia del router. **Vigilancia:** dos estados anchos que anulan el router.
-4. **Comunicación:** elegir el estado con mayor relación A/B medida.
+4. **Comunicación, búsqueda del nulo:** la salida es siempre una suma de las mismas 7 señales, con pesos conocidos por estado. Se miden A y B en 64 estados, se despejan sus 7 señales, se predicen los 4096 estados y se comprueban en el aire los 40 mejores. Se aceptan estados mal adaptados si A pierde 5 dB como mucho. Script: `sim/final_5g5/comunicacion_fina.py`.
+   **Dirección fina:** después de la alarma se alternan rápido 12 estados cuyo **borde** de haz mira al blanco y se comparan con la tabla de patrones; se repite una vez (unos 20 s). Script: `sim/final_5g5/rumbo_fino.py`.
 5. **Supervisor:** en canal libre puede intercalar los modos. Con B en el mismo canal se queda en Comunicación, porque B tapa las hélices pequeñas.
 
 ## 5. Demostración (mesa de 2–3 m)
@@ -66,9 +67,9 @@ A y B comparten canal, a baja potencia y con una pantalla metálica entre ellos.
 | Ganancia y nulos | ≥ 4 dBi y ≥ 10 dB |
 | Detección, 100 arranques a 2–3 m | ≥ 85% |
 | Falsas alarmas, 100 pruebas | ≤ 5% |
-| Error de dirección | ≤ 15° |
+| Error de dirección, mediana | ≤ 7.5° |
 | Etiqueta de radio, 50 con radio y 50 sin ella | ≥ 90% |
-| Ganancia de la relación A/B | ≥ 10 dB |
+| Ganancia de la relación A/B | ≥ 15 dB |
 | Cuadros de video correctos con B activo (sin simular) | ≥ 95% |
 | Compromiso entre modos, estado por estado | curva en vivo |
 | Cambio de modo | ≤ 0.1 s |
@@ -79,6 +80,8 @@ Cada prueba se repite con la antena congelada en «todo apagado».
 
 - A 2.5 m, una antena fija también detecta: ahí la nuestra aporta la dirección.
 - A 10 m, una hélice pequeña e intermitente no se detecta bien con ninguna antena.
+- La dirección fina exige una tabla de patrones con error cercano a 1 dB. Con 2 dB, el error típico sube a 5–8°.
+- La búsqueda del nulo necesita recibir tramas de A y de B por separado y una fase estable frente a la antena de referencia.
 - Las hélices lentas se confunden con un ventilador rápido.
 - Un router fuerte en el mismo canal impide detectar hélices pequeñas.
 - No da distancia, altura, modelo ni carga. Necesita un router transmitiendo.
