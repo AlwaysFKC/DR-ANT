@@ -20,7 +20,7 @@ El diseño vigente es `spec/design.md` (5.5 GHz). Las tareas de abajo conservan 
 | 7 feb | [ ] **V3.** Dos antenas simples y el SDR ven una hélice real a 1–2 m. No se pide ninguna placa antes. Reemplaza la puerta G0 | Hélice de carbono o de 10", menos distancia |
 | antes de fabricar | [ ] **V4.** Simulación de onda completa a 5.5 GHz con placa de 0.8 mm | Ajustar medidas y cargas |
 | antes de fabricar | [ ] **V5.** Placa en KiCad: 6 SP4T, cargas de 2.2 nH y 1.0 pF, lógica y SMA | |
-| 7 mar | [ ] **V6.** Primera placa: adaptación, haces y nulos | Corregir cargas; hay segunda versión |
+| 7 mar | [ ] **V6.** Primera placa: adaptación, haces y nulos. Medir una vez los 4096 estados (VNA y plataforma giratoria) y compararlos con `sim/final_5g5/estados_4096.csv` | Corregir cargas; hay segunda versión |
 | 11 abr | [ ] **V7.** Captura con SDR, tarjeta Wi-Fi y control de la antena; los dos modos en lazo cerrado, con video, personas y ventilador | Vigilancia de dos estados; tramas en vez de video |
 | 10 may | [ ] **V8.** 100 pruebas contadas; un estudiante externo repite la guía | Quitar funciones, nunca agregar |
 

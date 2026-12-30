@@ -32,6 +32,25 @@
 
   Con 2 dB de error en la tabla, a 2.5 m: 5–8° de mediana. Supone que el cambio entre estados es tan rápido que todos ven la misma actividad de la hélice. Las detecciones de este script no tienen falsas alarmas comprobadas aparte: no citarlas.
 - **Comunicación (`comunicacion_fina.py`, 300 salas, A/B):** mediana de −1 dB fija, 6 dB solo haz, 20 dB con el método anterior (325 estados) y **33 dB** con la búsqueda del nulo en los 4096; peor décimo, 7 y **21 dB**. Con la tabla al 20% de error: 29 y 21 dB. Con una reflexión nueva de −25 dB después de elegir: 28 y 19 dB. A pierde 3.5 dB.
+- **Los 4096 estados (`estudio_4096.py`):** se calcularon todos; la tabla está en `estados_4096.csv` (cargas, reflexión, haz, nulo y contraste de cada uno).
+
+| Los 4096 estados, modelo openEMS escalado | Cantidad |
+|---|---:|
+| Formas distintas, sin contar giros ni espejos | 430 |
+| Reflexión menor de −6 dB | 325 |
+| Ganancia máxima de 4 dBi o más (con la reflexión incluida) | 466 |
+| Contraste entre máximo y mínimo de 10 dB o más | 3384 |
+| Contraste de 20 dB o más | 1079 |
+
+| 1000 salas, A/B mediana / peor décimo | openEMS | NEC-2 directo |
+|---|---:|---:|
+| Mejor de los 4096, sin error | 32.9 / 22.5 dB | 32.4 / 22.9 dB |
+| Método de 64 + 40 mediciones | 32.3 / 21.5 dB | 32.0 / 22.0 dB |
+| El método elige exactamente el mejor | 81% | 83% |
+| El método queda a menos de 1 dB del mejor | 88% | 90% |
+
+  Ganaron 816 estados distintos y el más repetido ganó 6 veces: no hay lista corta. El 92% de los ganadores tiene reflexión mayor de −6 dB y antes se descartaba.
+  **Comprobación:** `estados_4096_nec.py` hizo 4096 simulaciones directas en NEC-2. Coinciden con el álgebra de 7 puertos: 1 × 10⁻¹⁴ en reflexión y 4 × 10⁻⁸ en campo. Esto prueba el álgebra, no la antena real. Entre openEMS y NEC-2 la ganancia máxima difiere 1.0 dB de mediana y 2.3 dB en el 10% peor: por eso hay que medir los 4096 en la placa real.
 - **Controles que no son Wi-Fi:** 100% con 150–500 paquetes/s y 70–95% con 50 (38% con señal débil). 0 falsas en 2000 pruebas.
 - **Micrófono (niveles supuestos), sala de 45 dB:** la hélice lenta de 5" sale como «dron» o «posible» en 70%, contra 14% solo con radio. Sin dron: 2% «dron» y 10% «posible». A 65 dB no ayuda.
 
@@ -46,6 +65,8 @@
 | `analisis_5ghz.py` | Tablas de detección y de tres respuestas → `resultados_5ghz_*.json` |
 | `radio_control.py` | Etiqueta de radio en 2.4 GHz → `resultados_radio_control.json` |
 | `comunicacion_fina.py` | Búsqueda del nulo con 7 señales → `resultados_comunicacion_fina.json` |
+| `estados_4096_nec.py` | 4096 simulaciones directas en NEC-2 (unos 6 min con 8 procesos) → `estados_4096_nec.npz` |
+| `estudio_4096.py` | Tabla de los 4096 y comparación en 1000 salas → `estados_4096.csv`, `resultados_estudio_4096.json` |
 | `rumbo_fino.py` | Dirección fina (unos minutos por grupo) → `resultados_rumbo_fino.json` reúne las cuatro corridas |
 | `figuras_propuesta.py` | Figura 2 de la propuesta |
 | `version_unida.py`, `casos_dificiles.py`, `k_dron_mejorado.py` | Modelo de la escena, la hélice y el detector |
@@ -60,6 +81,8 @@ python analisis_5ghz.py antena escenas
 python analisis_5ghz.py respuestas escenas
 python radio_control.py
 python comunicacion_fina.py
+python estados_4096_nec.py 8
+python estudio_4096.py
 python rumbo_fino.py mesa 5                   # y también: lejos6, lejos10; con $env:CAL='2' para otra tabla
 python figuras_propuesta.py
 ```
