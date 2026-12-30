@@ -257,6 +257,21 @@ Generados por `sim/ems/post_ems.py`; tablas en `docs/medidas/ems-vs-nec.md` (2 m
 - Ganancia pico 5.5–5.7 dBi; ancho a −3 dB de 89–94° en azimut y 73–75° en elevación.
 - **Los haces "impares" no apuntan a su etiqueta:** el nominal 30° pica en 20–25°, el 90° en 80°, y así (5 a 10° de desvío). Los de 0°, 60°, 120°… coinciden. La ganancia en el ángulo nominal queda a 0.2 dB del pico. El DoA debe usar el ángulo de pico real, no la etiqueta. Si se cita "haces cada 30°" en la propuesta, es cobertura, no rejilla exacta.
 
+### 5.7 Figura del prototipo conceptual (para la propuesta, aún sin incluir)
+
+`sim/prototype_concept.py` genera `sim/out/prototype_concept.png` (7 × 3 in, 300 dpi): (a) vista 3D de la antena tal como se construiría, con 9 piezas numeradas, y (b) diagrama de bloques del sistema solo receptor. Las medidas salen de `sim/out/espar_design.json`. La disposición física es una **decisión de diseño por confirmar**, no un resultado de simulación:
+
+| Detalle | Supuesto |
+|---|---|
+| Conmutadores SP4T y sus cargas | Cara inferior del disco, junto a la base de cada parásito |
+| 3 × 74HC595 | Cara inferior, entre el anillo y el borde |
+| RF | SMA en el centro, bajo el monopolo alimentado; coax hasta el u.FL del ESP32-S3 |
+| Control | Cinta de 5 hilos (3.3 V, GND, DATA, CLK, LATCH) |
+| ESP32-S3 | Caja en la base del mástil de 30 cm, fuera del campo de la antena |
+| Alimentación | USB del portátil; los conmutadores toman 3.3 V del ESP32 |
+
+Pedida por el compañero para la propuesta. Antes de meterla en `proposal/content.md` hay que confirmar los supuestos y comprobar que el PDF sigue en 4 páginas.
+
 ## 6. Entorno y herramientas
 
 | Elemento | Detalle |
