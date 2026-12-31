@@ -1,6 +1,6 @@
 # Placa de la antena, rev. A (KiCad 10)
 
-**Diseño completo, no fabricado.** ERC: 0 avisos. DRC con comparación contra el esquema: 0 avisos y 0 conexiones pendientes (30 dic 2026). Eso revisa conexiones y distancias, no el comportamiento a 5.5 GHz.
+**Diseño preliminar: trazado completo, no fabricado y sin validar a 5.5 GHz.** ERC: 0 avisos. DRC con comparación contra el esquema: 0 avisos y 0 conexiones pendientes (30 dic 2026). Eso revisa conexiones y distancias, no el comportamiento a 5.5 GHz.
 
 | Archivo | Contenido |
 |---|---|
@@ -21,7 +21,7 @@
 
 ## Antes de pedirla
 
-1. Incluir en la simulación de onda completa a 5.5 GHz las pistas entre interruptor y cargas (cerca de 1 mm cada una) y las vías a tierra. El modelo actual no las tiene y pueden correr el valor útil de L y C.
+1. Incluir en la simulación de onda completa a 5.5 GHz las pistas entre interruptor y cargas (cerca de 1 mm cada una) y las vías a tierra. El modelo actual no las tiene. Estimación preliminar, sin onda completa: cerca de 1.2 nH por carga, con lo que el condensador de 1.0 pF deja de ser capacitivo (de −29 a unos +12 Ω). **Las cargas de la rev. A no son definitivas:** hay que acortar esos caminos, poner más vías y recalcular L y C.
 2. Medir un interruptor suelto.
 3. Confirmar en las hojas de datos del registro y del regulador la tolerancia a 3.3 V en las entradas y el orden de pines: esas dos no se revisaron en esta auditoría. La del interruptor sí (rev. 2.2).
 4. Comparar la huella del SMA con el conector que se compre.
