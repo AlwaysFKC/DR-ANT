@@ -6,7 +6,7 @@ from pathlib import Path
 import antena_5ghz as A
 E=Path(__file__).resolve().parents[2];O=E/'proposal/figs';D3=E/'hardware/antenna_3d'
 plt.rcParams.update({'font.family':'Times New Roman','font.size':9.5,'mathtext.fontset':'stix','axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'axes.edgecolor':'#5B6873','axes.linewidth':.7,'xtick.major.width':.7,'ytick.major.width':.7})
-INK,HOT,COOL,MUTE='#17324D','#C8501E','#1F78A4','#8A97A3';TX='#22303C'
+INK,HOT,COOL,MUTE='#000000','#C8501E','#1F78A4','#8A97A3';TX='#22303C'
 W,H=6.9,3.75;f=plt.figure(figsize=(W,H))
 tit=lambda x,y,s:f.text(x,y,s,fontsize=10,fontweight='bold',color=INK,va='top')
 P=json.load(open(D3/'rotulos.json'))
