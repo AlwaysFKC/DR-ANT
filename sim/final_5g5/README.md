@@ -17,6 +17,20 @@
 | 10" lenta, 2.5 m | 32% | 40% | 38% |
 | 5", router B en el mismo canal, 2.5 m | 2% | 12% | 10% |
 
+**Mejora adoptada después de esa tabla (`deteccion_fina.py`, 100 escenas nuevas por caso; falsas alarmas en 200 escenas aparte):** elegir entre los 4096 estados con la búsqueda del nulo sobre el router, y escuchar 27 s.
+
+| Hélice de plástico | Barrido anterior, 9 s | 4096 y nulo, 9 s | Barrido anterior, 27 s | **4096 y nulo, 27 s** |
+|---|---:|---:|---:|---:|
+| 5", 6 m, constante | 93% | 95% | 99% | **98%** |
+| 5", 6 m, intermitente | 56% | 68% | 80% | **82%** |
+| 5", 10 m, constante | 45% | 49% | 63% | **71%** |
+| 5", 10 m, intermitente | 14% | 21% | 24% | **29%** |
+| 5", 15 m, constante | 7% | 7% | 13% | **11%** |
+| 10", 15 m, intermitente | 87% | 91% | 98% | **98%** |
+| Falsas alarmas (6 / 10 / 15 m) | 5 / 5 / 6% | 3 / 6 / 4% | 8 / 6 / 8% | 4 / 6 / 4% |
+
+  La mayor parte de la ganancia viene del tiempo; los 4096 ayudan sobre todo en 9 s. Margen: hasta ±10 puntos. La antena fija no se probó con 27 s: para compararla, usar la tabla de 9 s. Se probaron otras 19 formas de decidir con los mismos datos y ninguna ganó de forma consistente.
+- **Techo de la dirección a 2.5 m:** con 0.5 dB de error en la tabla, 0.7–1.1° de mediana; con tabla perfecta, 0.6–1.1°. A 6 m, ni la tabla perfecta baja de 4–6°.
 - **Dirección, solo barrido:** los 2° de `resultados_5ghz_antena.json` suponen una tabla de patrones **perfecta**. Con 1 dB de error son 5–6° a 2.5 m y 12–20° a 6 m.
 - **Dirección fina (`rumbo_fino.py`, 60 escenas, dos enfoques, 1 dB de error):**
 
@@ -67,6 +81,7 @@
 | `comunicacion_fina.py` | Búsqueda del nulo con 7 señales → `resultados_comunicacion_fina.json` |
 | `estados_4096_nec.py` | 4096 simulaciones directas en NEC-2 (unos 6 min con 8 procesos) → `estados_4096_nec.npz` |
 | `estudio_4096.py` | Tabla de los 4096 y comparación en 1000 salas → `estados_4096.csv`, `resultados_estudio_4096.json` |
+| `deteccion_fina.py` | Detección con los 4096 y 27 s → `resultados_deteccion_fina.json` reúne las tres distancias |
 | `rumbo_fino.py` | Dirección fina (unos minutos por grupo) → `resultados_rumbo_fino.json` reúne las cuatro corridas |
 | `figuras_propuesta.py` | Figura 2 de la propuesta |
 | `version_unida.py`, `casos_dificiles.py`, `k_dron_mejorado.py` | Modelo de la escena, la hélice y el detector |

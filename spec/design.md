@@ -51,7 +51,7 @@ El SDR tiene un solo sintonizador: dedica 1 de cada 10 segundos a escuchar 2.4 G
 
 1. Correlacionar la antena con la referencia y quitar los ecos quietos y lentos.
 2. Buscar energía en **cinco bandas de velocidad**, en ventanas de 0.1 s. No se supone una frecuencia de giro, para cubrir hélices constantes, variables e intermitentes.
-3. **Barrido:** seis sectores, cada uno con el estado de mayor ganancia hacia él por unidad de potencia del router. **Vigilancia:** dos estados anchos que anulan el router.
+3. **Barrido:** seis sectores, cada uno con el estado, entre los 4096, de mayor ganancia hacia él por unidad de potencia del router; el router se anula con la búsqueda del nulo del punto 4. Se decide con una ventana de 27 s: 9 vueltas a los seis sectores y 18 a los dos mejores. Script: `sim/final_5g5/deteccion_fina.py`. **Vigilancia:** dos estados anchos que anulan el router.
 4. **Comunicación, búsqueda del nulo:** la salida es siempre una suma de las mismas 7 señales, con pesos conocidos por estado. Se miden A y B en 64 estados, se despejan sus 7 señales, se predicen los 4096 estados y se comprueban en el aire los 40 mejores. Se aceptan estados mal adaptados si A pierde 5 dB como mucho. Script: `sim/final_5g5/comunicacion_fina.py`. En 1000 salas su mediana es 0.6 dB menor que la de probar los 4096 (`estudio_4096.py`).
    **Dirección fina:** después de la alarma se alternan rápido 12 estados cuyo **borde** de haz mira al blanco y se comparan con la tabla de patrones; se repite una vez (unos 20 s). Script: `sim/final_5g5/rumbo_fino.py`.
 5. **Supervisor:** en canal libre puede intercalar los modos. Con B en el mismo canal se queda en Comunicación, porque B tapa las hélices pequeñas.
