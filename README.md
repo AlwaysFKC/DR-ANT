@@ -10,7 +10,7 @@ DR-ANT es una antena que **solo recibe** a 5.5 GHz: usa el Wi-Fi del ambiente pa
 - **Comunicación:** apunta al router deseado, anula al que interfiere y recupera el video para que una persona confirme.
 - **Antena:** 7 varillas (1 conectada y 6 parásitas) con 6 interruptores SP4T: 4096 estados.
 
-## Estado (2026-12-30): versión final v1.0
+## Estado (2026-12-31): versión final v1.0
 
 Une la antena de DR-ANT con el propósito y la detección de HUSH. Propuesta, diseño, modelo 3D y simulaciones a 5.5 GHz listos. Costo estimado: **US$1,491**. **Nada está medido todavía.**
 
@@ -33,7 +33,9 @@ El firmware, `dr_ant/` y `dashboard/` son de la versión anterior (ESP32-S3 a 2.
 | `spec/design.md` | **Diseño vigente, v1.0** |
 | `sim/final_5g5/` | **Simulaciones de la versión final** y sus resultados |
 | `hardware/antenna_3d/` | Modelo 3D de la antena (STEP, STL) |
-| `hardware/pcb/` | **Placa en KiCad**, rev. A: esquema y trazado. No fabricada |
+| `hardware/pcb_revB1/` | **Placa vigente en KiCad**, rev. B1: preliminar, simulada completa, no fabricada ni medida |
+| `sim/onda_completa_revB/` | Onda completa (openEMS) de esa placa, con pistas y vías. La detección, el rumbo y los nulos de la propuesta aún usan el modelo anterior |
+| `hardware/pcb/` | Placa rev. A, reemplazada por la B1 |
 | `hardware/montaje_3d/` | Modelo 3D del montaje completo |
 | `sim/matlab/` | Script de MATLAB para contrastar la antena |
 | `archivo/` | Versiones anteriores: 2.4 GHz y la de 5.5 GHz previa a la auditoría. No vigentes |

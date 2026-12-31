@@ -1,5 +1,7 @@
 # Placa de la antena, rev. A (KiCad 10)
 
+**Reemplazada por la rev. B1 (`../pcb_revB1`).**
+
 **Diseño preliminar: trazado completo, no fabricado y sin validar a 5.5 GHz.** ERC: 0 avisos. DRC con comparación contra el esquema: 0 avisos y 0 conexiones pendientes (30 dic 2026). Eso revisa conexiones y distancias, no el comportamiento a 5.5 GHz.
 
 | Archivo | Contenido |

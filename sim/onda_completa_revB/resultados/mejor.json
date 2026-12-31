@@ -1,0 +1,39 @@
+{
+ "hueco": 1.5,
+ "varilla": "12.0:12.0",
+ "L_nH": 1.8,
+ "C_pF": 0.7,
+ "nota": 8.87525,
+ "por_frecuencia": [
+  {
+   "estados": 390.0,
+   "menos10": 0.0,
+   "ganancia_min": 2.6,
+   "ganancia_max": 3.0,
+   "contraste_60": 6.1,
+   "contraste_90": 7.2,
+   "contraste_120": 7.9,
+   "contraste_180": 6.4
+  },
+  {
+   "estados": 4082.0,
+   "menos10": 653.0,
+   "ganancia_min": 5.0,
+   "ganancia_max": 5.1,
+   "contraste_60": 10.0,
+   "contraste_90": 14.5,
+   "contraste_120": 15.9,
+   "contraste_180": 11.0
+  },
+  {
+   "estados": 1463.0,
+   "menos10": 0.0,
+   "ganancia_min": 4.0,
+   "ganancia_max": 4.2,
+   "contraste_60": 14.9,
+   "contraste_90": 14.9,
+   "contraste_120": 15.6,
+   "contraste_180": 16.7
+  }
+ ]
+}
