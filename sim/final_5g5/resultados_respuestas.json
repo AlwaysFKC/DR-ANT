@@ -1,0 +1,134 @@
+{
+ "sala 45 dB": {
+  "sin dron": {
+   "solo_radio": 6,
+   "solo_micro": 5,
+   "dron": 2,
+   "posible": 9,
+   "nada": 89
+  },
+  "5\" constante": {
+   "solo_radio": 100,
+   "solo_micro": 100,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" variable": {
+   "solo_radio": 100,
+   "solo_micro": 0,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" intermitente": {
+   "solo_radio": 100,
+   "solo_micro": 70,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" lenta": {
+   "solo_radio": 23,
+   "solo_micro": 77,
+   "dron": 23,
+   "posible": 50,
+   "nada": 27
+  },
+  "10\" lenta": {
+   "solo_radio": 60,
+   "solo_micro": 87,
+   "dron": 62,
+   "posible": 23,
+   "nada": 15
+  }
+ },
+ "sala 55 dB": {
+  "sin dron": {
+   "solo_radio": 6,
+   "solo_micro": 5,
+   "dron": 2,
+   "posible": 9,
+   "nada": 89
+  },
+  "5\" constante": {
+   "solo_radio": 100,
+   "solo_micro": 100,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" variable": {
+   "solo_radio": 100,
+   "solo_micro": 0,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" intermitente": {
+   "solo_radio": 100,
+   "solo_micro": 97,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" lenta": {
+   "solo_radio": 23,
+   "solo_micro": 40,
+   "dron": 20,
+   "posible": 22,
+   "nada": 58
+  },
+  "10\" lenta": {
+   "solo_radio": 60,
+   "solo_micro": 68,
+   "dron": 60,
+   "posible": 10,
+   "nada": 30
+  }
+ },
+ "sala 65 dB": {
+  "sin dron": {
+   "solo_radio": 6,
+   "solo_micro": 4,
+   "dron": 2,
+   "posible": 6,
+   "nada": 92
+  },
+  "5\" constante": {
+   "solo_radio": 100,
+   "solo_micro": 100,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" variable": {
+   "solo_radio": 100,
+   "solo_micro": 7,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" intermitente": {
+   "solo_radio": 100,
+   "solo_micro": 98,
+   "dron": 100,
+   "posible": 0,
+   "nada": 0
+  },
+  "5\" lenta": {
+   "solo_radio": 23,
+   "solo_micro": 13,
+   "dron": 18,
+   "posible": 8,
+   "nada": 73
+  },
+  "10\" lenta": {
+   "solo_radio": 60,
+   "solo_micro": 48,
+   "dron": 60,
+   "posible": 5,
+   "nada": 35
+  }
+ }
+}

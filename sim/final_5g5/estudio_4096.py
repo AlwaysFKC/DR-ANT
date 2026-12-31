@@ -2,6 +2,7 @@
 1) tabla de cada estado (openEMS escalado): cargas, reflexion, haz, nulo -> estados_4096.csv
 2) 1000 salas al azar: se evaluan los 4096 estados en cada una y se compara el mejor de todos con el que encuentra el metodo de 64 + 40 mediciones
 3) lo mismo con la antena de NEC-2 (estados_4096_nec.npz, 4096 simulaciones directas), con su tabla y con una tabla equivocada (la de openEMS)
+En UNA sola frecuencia: comprueba el metodo, no la limpieza esperable en un canal real (eso es comunicacion_fina.py).
 Regla comun: la senal deseada A pierde como mucho 5 dB frente al estado que mas la recibe.
 Uso: GHZ=5.5 python estudio_4096.py   (usa estados_4096_nec.npz)"""
 import csv
@@ -43,7 +44,7 @@ def salas(g, M, semilla, malas={}):
     Z = lambda *s: (r.normal(size=s) + 1j * r.normal(size=s)) / 2 ** .5
     gg = np.concatenate([g, g[:, :1]], 1)
     sonda = r.choice(4096, NP, replace=False)
-    T = {'metodo 64+40': M * (1 + .05 * Z(*M.shape)), **malas}
+    T = {'metodo 64+40': M * (1 + .10 * Z(*M.shape)), **malas}
     P = {}
     for x, m in T.items():
         X = m[sonda]
@@ -54,7 +55,7 @@ def salas(g, M, semilla, malas={}):
         p = np.r_[az, r.uniform(0, 360, 6)] % 360 / 5
         i = p.astype(int)
         return (gg[:, i] * (1 - p + i) + gg[:, i + 1] * (p - i)) @ np.r_[1, 10 ** (-13 / 20) * Z(6)]
-    mide = lambda p, i: p[i] * 10 ** (r.normal(0, .3, len(i)) / 10)
+    mide = lambda p, i: p[i] * 10 ** (r.normal(0, 1, len(i)) / 10)
     R = {x: [] for x in ('mejor de los 4096', *T)}
     H = {x: [] for x in T}
     gana = np.zeros(4096, int)

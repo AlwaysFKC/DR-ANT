@@ -16,10 +16,11 @@ from PyNEC import nec_context
 R = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(R / 'sim'), str(R / 'sim/ems')]
 import espar_nec as E  # noqa: E402
+import modelo_antena as MA  # noqa: E402
 
 F = 5.5e9
 G = E.Geometry(f0=F, ring_lambda=.25, height_lambda=.235, rod_radius=.45e-3, ground_lambda=.5, skirt_lambda=.25, grid_radius=.6e-3 / 2.2523)
-ZS = E.termination_set('sp4t:2.2:1.0', F)
+ZS = MA.cargas(F)                                                       # mismas cargas que modelo_antena.py
 COMBOS = np.array(list(itertools.product(range(4), repeat=6)))
 PH = np.arange(0, 360, 5.)
 

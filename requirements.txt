@@ -14,3 +14,6 @@ pyserial>=3.5
 PySide6>=6.12
 pyqtgraph>=0.13
 ziglang>=0.17
+# solo para los modelos de hardware/*_3d:
+# cadquery>=2.5
+# pyvista>=0.45

@@ -1,5 +1,7 @@
 # Fundamentos: lo que hay que saber para DR-ANT
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz con ESP32-S3 como receptor. Lo vigente es `spec/design.md` v1.0 (5.5 GHz, SDR y tarjeta Wi-Fi); si algo no coincide, manda ese archivo.
+
 Este documento resume la lectura **completa** de las fuentes de `docs/referencias.md` (columna "leído" = C). Cada sección termina con la consecuencia para el diseño. Las cifras propias salen de `sim/` y se marcan como "modelo NEC" o "modelo de escena". Son simulaciones, no mediciones.
 
 ---

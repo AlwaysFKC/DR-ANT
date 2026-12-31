@@ -1,0 +1,40 @@
+# Placa de la antena, rev. A (KiCad 10)
+
+**Diseño completo, no fabricado.** ERC: 0 avisos. DRC con comparación contra el esquema: 0 avisos y 0 conexiones pendientes (30 dic 2026). Eso revisa conexiones y distancias, no el comportamiento a 5.5 GHz.
+
+| Archivo | Contenido |
+|---|---|
+| `DR-ANT_antenna.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | Proyecto de KiCad. Se abre el `.kicad_pro` |
+| `DR-ANT_antenna_esquema.pdf` | Esquema en PDF |
+| `vista_arriba.png`, `vista_abajo.png` | Vistas |
+| `netlist.py` | Componentes y conexiones: única fuente del esquema y de la placa |
+| `genera_esquema.py`, `genera_placa.py`, `trazador.c` | Generan todo |
+
+## Diseño
+
+- Disco de 53.9 mm, dos capas, 0.8 mm. Arriba, tierra continua con holgura de 1.5 mm de radio en cada varilla. Abajo, componentes. Borde sin máscara para soldar el faldón.
+- Seis BGSA143GL10, cada uno con su pin común a 1 mm de la varilla. RF1 = corto, RF2 = 2.2 nH, RF3 = 1.0 pF, RF4 sin uso; con control 100 quedan los cuatro apagados.
+- **Tensiones.** El interruptor admite como máximo 2.85 V en sus pines de control y siempre menos que su alimentación. Por eso va a 3.3 V y los registros a 2.5 V (AP2127K-2.5).
+- Tres registros 74LVC595A en cadena: tres señales del ESP32-S3 (`SCK`, `DAT`, `LAT`) mueven los seis interruptores.
+
+**Orden de los bits.** El registro *r* (0, 1, 2) mueve las varillas 2*r*+1 y 2*r*+2. Salidas B, C y D: CTL0, CTL1 y CTL2 de la primera; F, G y H: las de la segunda; A y E, libres. Se envían 24 bits y el primero termina en la salida H del tercer registro. El firmware actual usa otro orden (v0.2) y hay que cambiarlo en `ant_ctrl.c` y `dr_ant/antenna.py`.
+
+## Antes de pedirla
+
+1. Incluir en la simulación de onda completa a 5.5 GHz las pistas entre interruptor y cargas (cerca de 1 mm cada una) y las vías a tierra. El modelo actual no las tiene y pueden correr el valor útil de L y C.
+2. Medir un interruptor suelto.
+3. Confirmar en las hojas de datos del registro y del regulador la tolerancia a 3.3 V en las entradas y el orden de pines: esas dos no se revisaron en esta auditoría. La del interruptor sí (rev. 2.2).
+4. Comparar la huella del SMA con el conector que se compre.
+5. Pedir precio: pista y separación mínimas de 0.15 y 0.127 mm, vía de 0.5/0.25 mm.
+
+## Repetir
+
+```powershell
+$k='C:\Program Files\KiCad\10.0\bin'
+zig cc -O2 -shared -o trazador.dll trazador.c      # zig viene en el paquete ziglang
+& "$k\python.exe" genera_placa.py                  # cerca de 40 s
+& "$k\python.exe" genera_esquema.py
+& "$k\kicad-cli.exe" sch erc --severity-all DR-ANT_antenna.kicad_sch
+& "$k\kicad-cli.exe" pcb drc --schematic-parity --severity-all DR-ANT_antenna.kicad_pcb
+& "$k\kicad-cli.exe" pcb export gerbers -o gerbers\ DR-ANT_antenna.kicad_pcb
+```

@@ -74,7 +74,7 @@ Estimación para la ESPAR (T2.1), a confirmar:
 
 | Paquete | Uso |
 |---|---|
-| pytest, hypothesis | pruebas (`python -m pytest`, 60 pruebas) |
+| pytest, hypothesis | pruebas (`python -m pytest`, 68 pruebas del código v0.2 a 2.4 GHz) |
 | pyserial | `dr_ant/serialrx.py`, `tools/capture.py` |
 | PySide6, pyqtgraph | `dashboard/` |
 | **ziglang** | trae `zig cc`, un compilador de C que se usa para compilar y ejecutar en el PC las pruebas del firmware (`tests/test_firmware_host.py`). No hay otro compilador de C instalado en este equipo |

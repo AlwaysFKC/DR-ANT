@@ -1,5 +1,7 @@
 # csi-probe: captura pasiva de CSI para DR-ANT
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz con ESP32-S3 como receptor. Lo vigente es `spec/design.md` v1.0 (5.5 GHz, SDR y tarjeta Wi-Fi); si algo no coincide, manda ese archivo.
+
 Firmware ESP-IDF para el **ESP32-S3** que escucha Wi-Fi y envía por el puerto serie las tramas con CSI, y que (opcionalmente) maneja la antena. **Solo recibe**: no se conecta, no escanea, no envía pings ni ESP-NOW.
 
 Protocolo: `../PROTOCOL.md`. Herramientas del PC: `tools/capture.py` y `tools/traffic_gen.py`. Plan: tareas T0.2 y T0.2b de `continuidad/plan-de-trabajo.md`.
@@ -10,7 +12,7 @@ Protocolo: `../PROTOCOL.md`. Herramientas del PC: `tools/capture.py` y `tools/tr
 |---|---|
 | Protocolo (`protocol.c`) | **Verificado en el PC**: reproduce byte a byte las tramas del decodificador Python |
 | Control de antena y comandos (`ant_ctrl.c`, `cmd.c`) | **Verificados en el PC** con cabeceras simuladas: palabras de control, índices de estado, recorrido programado y cada comando |
-| Captura Wi-Fi/CSI (`capture.c`) y salida serie (`serial_out.c`) | **Escritos, sin compilar ni ejecutar**: usan ESP-IDF y hace falta un ESP32-S3 |
+| Captura Wi-Fi/CSI (`capture.c`) y salida serie (`serial_out.c`) | **Compilan** con ESP-IDF 5.5.7; sin ejecutar: hace falta un ESP32-S3 |
 
 Las pruebas del PC se ejecutan con `pytest tests/test_firmware_host.py` (necesita `pip install ziglang`, que trae un compilador de C), o a mano con `gcc` o `cl` como indica `host_test/test_protocol.c`.
 

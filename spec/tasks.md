@@ -15,20 +15,21 @@ El diseño vigente es `spec/design.md` (5.5 GHz). Las tareas de abajo conservan 
 
 | Hasta | Tarea nueva | Si falla |
 |---|---|---|
-| 31 dic | [ ] **V1.** Número IEEE en la copia que se envía, carta firmada y envío por un estudiante | |
-| ene | [ ] **V2.** Cotizar todo con envío e impuestos. El total no puede llegar a US$1,500 | ESP32-C5 en vez de tarjeta Wi-Fi |
+| 31 dic | [ ] **V1.** Número IEEE (ya puesto en la copia que se envía), carta firmada y envío por un estudiante | |
+| 10 ene | [ ] **V2.** Cotizar todo con envío e impuestos y **pedir el SDR** (USB 3.0, tipo B210 con AD9361): importado tarda semanas. Los routers deben ofrecer el canal 100 y estar certificados en Japón. El total no puede llegar a US$1,500 | ESP32-C5 en vez de tarjeta Wi-Fi |
 | 7 feb | [ ] **V3.** Dos antenas simples y el SDR ven una hélice real a 1–2 m. No se pide ninguna placa antes. Reemplaza la puerta G0 | Hélice de carbono o de 10", menos distancia |
-| antes de fabricar | [ ] **V4.** Simulación de onda completa a 5.5 GHz con placa de 0.8 mm | Ajustar medidas y cargas |
-| antes de fabricar | [ ] **V5.** Placa en KiCad: 6 SP4T, cargas de 2.2 nH y 1.0 pF, lógica y SMA | |
+| 31 ene | [ ] **V4.** Simulación de onda completa a 5.5 GHz con placa de 0.8 mm, e interruptor con la pérdida de la hoja de datos | Ajustar medidas y cargas |
+| 7 feb | [ ] **V5.** Placa lista para pedir el mismo día en que pase V3. **Hecho 2026-12-30:** esquema y trazado rev. A en `hardware/pcb/`, 0 avisos de ERC y DRC. Falta ajustarla con V4 y pedir precio | |
+| 31 ene | [ ] **V5b.** Medir **un interruptor solo** a 5.5 GHz: es la mayor duda de la antena y define las cargas de la placa | Hacer la primera placa con las cargas del modelo |
 | 7 mar | [ ] **V6.** Primera placa: adaptación, haces y nulos. Medir una vez los 4096 estados (VNA y plataforma giratoria) y compararlos con `sim/final_5g5/estados_4096.csv` | Corregir cargas; hay segunda versión |
-| 11 abr | [ ] **V7.** Captura con SDR, tarjeta Wi-Fi y control de la antena; los dos modos en lazo cerrado, con video, personas y ventilador | Vigilancia de dos estados; tramas en vez de video |
-| 10 may | [ ] **V8.** 100 pruebas contadas; un estudiante externo repite la guía | Quitar funciones, nunca agregar |
+| 11 abr | [ ] **V7.** Captura con SDR, tarjeta Wi-Fi y control de la antena; los dos modos en lazo cerrado, con video, personas y ventilador. **Antes:** comprobar que las tramas de A y B se enciman; curva de compromiso con unos 20 estados medidos y el resto predicho | Menos sectores; tramas en vez de video |
+| 10 may | [ ] **V8.** Todas las pruebas contadas de `spec/design.md`, sección 5; un estudiante externo repite la guía | Quitar funciones, nunca agregar |
 
 ## Plazos duros
 
 | Fecha | Hito |
 |---|---|
-| **2026-12-31, 23:59 GMT-10** (= 2027-01-01, 04:59 en Colombia, UTC−5) | Propuesta de 4 páginas y carta del mentor, en el portal Wizehive. La sube un estudiante. **Meta interna: 30 de diciembre** |
+| **2026-12-31, 23:59 GMT-10** (hora supuesta: las bases solo dan el día y la zona) (= 2027-01-01, 04:59 en Colombia, UTC−5) | Propuesta de 4 páginas y carta del mentor, en el portal Wizehive. La sube un estudiante. **Meta interna: 31 de diciembre antes del mediodía de Bogotá** |
 | 2027-01-22 | Semifinalistas (reciben US$1,500) |
 | 2027-05-24 | Video ≤ 10 min, instrucciones ≤ 5 págs, reporte ≤ 5 págs IEEE TAP |
 | 2027-06-20 a 25 | Simposio en Kioto (viajan los dos) |
@@ -37,12 +38,12 @@ El diseño vigente es `spec/design.md` (5.5 GHz). Las tareas de abajo conservan 
 
 | Etapa | Ventana | Dueño | Resultado | Puerta |
 |---|---|---|---|---|
-| F1 Propuesta | 27 a 30 dic | M + P | PDF y carta enviados | G1 |
-| F0 Viabilidad | 2 a 21 ene | P (M apoya) | Tasa de CSI pasiva y rotor medidos | G0 |
-| F2 Diseño y simulación | 23 ene a 20 feb | M | PCB lista | G2 |
+| F1 Propuesta | 27 a 31 dic | M + P | PDF y carta enviados | G1 |
+| F0 Viabilidad | 2 ene a 7 feb | P (M apoya) | Hélice real vista con el SDR (V3) | V3 |
+| F2 Diseño y simulación | 2 ene a 7 feb | M | PCB lista | G2 |
 | F5 Firmware y algoritmos | 23 ene a 30 abr | P | Captura, control, lazos, detectores | |
-| F3 Construcción | 21 feb a 20 mar | M | Antena y electrónica | |
-| F4 Caracterización | 21 mar a 15 abr | M | E1 a E3 | G3 |
+| F3 Construcción | 7 feb a 7 mar | M | Primera placa (V6) | |
+| F4 Caracterización | 7 mar a 11 abr | M | E1 a E3 | G3 |
 | F6 Sistema y experimentos | 1 abr a 10 may | P + M | E4 a E8, panel | G4 |
 | F7 Material educativo | 15 abr a 15 may | M + P | Guía, teoría, prueba con usuario | |
 | F8 Entrega final | 10 a 24 may | M + P | Video, instrucciones, reporte | G5 |
@@ -63,7 +64,9 @@ El diseño vigente es `spec/design.md` (5.5 GHz). Las tareas de abajo conservan 
 
 **Puerta G1:** PDF de ≤ 4 páginas, toda cifra con fuente o marcada como simulada u objetivo, carta firmada con número AP-S.
 
-## F0. Viabilidad (antes del 22 de enero, con presupuesto propio de ~US$70)
+## F0. Viabilidad
+
+> Las tareas T0.x son del receptor ESP32-S3 a 2.4 GHz. Las reemplaza V3, con el SDR.
 
 - [ ] **T0.1** Comprar un ESP32-S3-DevKitC-1U, un motor sin escobillas con ESC y probador de servo, y una hélice de carbono de 10".
 - [ ] **T0.2** Firmware de captura pasiva: `WIFI_MODE_NULL`, promiscuo, CSI y marca de tiempo. Tráfico generado por un portátil que hace streaming por el router. Medir paquetes por segundo, jitter y pérdidas durante 10 min. Registrar `agc_gain` y `fft_gain`. **Avance 2026-12-28:** firmware `firmware/csi-probe/` escrito. Protocolo, control de antena y comandos verificados en el PC. **Compila** con ESP-IDF 5.5.7 para ESP32-S3 (`tools/idf_build.ps1`, `docs/software-firmware.md`); falta flashearlo y probar la captura Wi-Fi/CSI con la placa. Herramientas del PC en `tools/capture.py` y `tools/traffic_gen.py`.
@@ -81,7 +84,7 @@ El diseño vigente es `spec/design.md` (5.5 GHz). Las tareas de abajo conservan 
 - [ ] **T2.4** KiCad (instalado: 10.0.9): tierra, 6 SP4T con vías cortas, expansores, conector al ESP32, LEDs de estado. Archivos para PCBA, exportados con `kicad-cli` para que sean reproducibles.
 - [ ] **T2.5** Libro de códigos final y patrones exportados para el PPCC.
 
-**Puerta G2:** RL > 6 dB en ≥ 300 estados y contraste ≥ 15 dB a 120° en openEMS.
+**Puerta G2 (v0.2, 2.4 GHz; no aplica a la v1.0. En la v1.0 decide V4: al menos 250 estados bajo −6 dB y 10 dB de contraste mediano a 120°):** RL > 6 dB en ≥ 300 estados y contraste ≥ 15 dB a 120° en openEMS.
 
 ## F5. Firmware y algoritmos (P)
 
@@ -133,4 +136,4 @@ El diseño vigente es `spec/design.md` (5.5 GHz). Las tareas de abajo conservan 
 - Datos de portada: nombre de equipo, universidad y correos.
 - Subir la propuesta en Wizehive (un estudiante).
 - Compras de F0.
-- Preguntas al comité (design §10) por correo con el asunto "2027 IEEE AP-S Design Contest DR-ANT".
+- Preguntas al comité (design §8) por correo con el asunto "2027 IEEE AP-S Design Contest DR-ANT".

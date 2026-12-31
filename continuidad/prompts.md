@@ -5,7 +5,7 @@
 Para retomar el trabajo si se cierra la conversación. Cada prompt va en un bloque para copiar y pegar. Los textos entre `<…>` se reemplazan antes de enviar.
 
 **Cómo usarlos:**
-1. En Kiro, abre como espacio de trabajo la carpeta `C:\Users\marti\OneDrive\Documentos\competicion-antena`. El repo ya no tiene carpeta `.kiro`, así que **nada se carga solo**: el prompt P00 hace que el asistente lea la guía y los documentos.
+1. En Kiro, abre como espacio de trabajo la carpeta del repositorio. El repo ya no tiene carpeta `.kiro`, así que **nada se carga solo**: el prompt P00 hace que el asistente lea la guía y los documentos.
 2. En cada sesión nueva, envía primero **P00**. Después, el prompt de la tarea.
 3. Al terminar una tarea, envía **P90** para dejar todo registrado y subido.
 4. El orden recomendado sigue `continuidad/plan-de-trabajo.md`. Los identificadores (T1.3, T0.2…) son los de `spec/tasks.md`.
@@ -19,7 +19,7 @@ El código de varias tareas ya existe (ver `continuidad/contexto.md` §5.3). Est
 ### P11b Compilar y depurar el firmware con la placa (T0.2)
 
 ```text
-Sigue las reglas de P00. Ya existe firmware/csi-probe/ (protocolo y control de antena verificados en el PC; capture.c y serial_out.c sin compilar). Con ESP-IDF 5.5 instalado: compila (idf.py set-target esp32s3, build), corrige los errores de compilación sin cambiar el protocolo (firmware/PROTOCOL.md), y ayúdame a grabarlo y a comprobar, con tools/capture.py, la lista de verificaciones de firmware/csi-probe/README.md: CSI en WIFI_MODE_NULL (o en STA sin conectar), número de secuencia desde info->hdr, tasa real y contadores drop_queue/drop_serial. Registra cada resultado en docs/medidas/f0-tasa-ganancia.md. Si hay que tocar protocol.c, regenera los vectores con tools/gen_vectors.py y corre pytest.
+Sigue las reglas de P00. Ya existe firmware/csi-probe/ (protocolo y control de antena verificados en el PC; todo compila con ESP-IDF 5.5.7). Con ESP-IDF 5.5 instalado: compila (idf.py set-target esp32s3, build), corrige los errores de compilación sin cambiar el protocolo (firmware/PROTOCOL.md), y ayúdame a grabarlo y a comprobar, con tools/capture.py, la lista de verificaciones de firmware/csi-probe/README.md: CSI en WIFI_MODE_NULL (o en STA sin conectar), número de secuencia desde info->hdr, tasa real y contadores drop_queue/drop_serial. Registra cada resultado en docs/medidas/f0-tasa-ganancia.md. Si hay que tocar protocol.c, regenera los vectores con tools/gen_vectors.py y corre pytest.
 ```
 
 ### P12b Primera captura real (T0.3)
@@ -47,15 +47,14 @@ Sigue las reglas de P00. dashboard/ ya existe con SimBackend (dashboard/backend.
 ```text
 Vamos a continuar el proyecto DR-ANT para el 2027 IEEE AP-S Student Design Contest. Antes de hacer nada, lee en este orden:
 0. continuidad/guia-rapida.md (reglas y datos clave en una página)
-1. continuidad/contexto.md (contexto completo y estado)
-2. continuidad/plan-de-trabajo.md (cómo se hace cada tarea)
-3. spec/tasks.md (casillas de estado)
-4. spec/design.md y requirements.md
-5. docs/fundamentos.md (solo las secciones relevantes para la tarea de hoy)
+1. spec/design.md (diseño vigente, v1.0) y sim/final_5g5/README.md (resultados)
+2. spec/tasks.md (casillas de estado) y spec/requirements.md
+3. docs/bom.md (materiales y presupuesto)
+Historia de la versión de 2.4 GHz, solo si hace falta: continuidad/contexto.md, continuidad/plan-de-trabajo.md y docs/fundamentos.md. Si contradicen a spec/design.md, manda spec/design.md.
 
 Reglas permanentes:
 - Respóndeme en español. Lo que se entregue al comité va en inglés.
-- El ESP32 nunca transmite (nada de ping, ESP-NOW, sondas ni escaneo activo).
+- El SDR, la tarjeta Wi-Fi y el ESP32 nunca transmiten (nada de ping, ESP-NOW, sondas ni escaneo activo).
 - Toda cifra de simulación se presenta como modelo; nada se declara medido sin datos.
 - Spec primero: si cambia el diseño, actualiza spec/design.md antes de implementar.
 - Python del proyecto: .venv (3.12). openEMS solo en .venv-ems (3.13) y cada script fija CSXCAD_INSTALL_PATH=C:\openEMS antes de importar.
@@ -84,31 +83,31 @@ Sigue las reglas de P00. Tarea T1.6. Estos son los datos de la portada:
 - país: <país>
 - mentor: <nombre completo>
 - número IEEE / AP-S: <número>
-Actualízalos en proposal/team.json, ejecuta .venv\Scripts\python.exe proposal\build.py --final y muéstrame el resumen. Si algo falla (páginas, fuente, presupuesto, campos), corrígelo sin cambiar el contenido técnico y explícame qué cambiaste. Revisa las vistas previas en proposal/out/preview/ y dime si la portada se ve bien.
+Ponlos solo en la copia que se envía, nunca en este repo (es público). Compila proposal/DR-ANT_proposal.tex, ejecuta .venv\Scripts\python.exe proposal\check.py y muéstrame el resumen. Si algo falla (páginas, fuente, presupuesto, campos), corrígelo sin cambiar el contenido técnico y explícame qué cambiaste. Revisa el PDF de proposal/out/ y dime si la portada se ve bien.
 ```
 
 ### P03 Revisión crítica como jurado
 
 ```text
-Sigue las reglas de P00. Actúa como revisor del comité del AP-S Student Design Contest. Lee proposal/content.md y las bases (continuidad/contexto.md §1). Califica de 1 a 10 cada uno de los 4 criterios (creatividad y justificación; reconfigurabilidad y dos modos; montaje experimental y resultados; valor educativo) y también la "probabilidad de lograr el objetivo". Para cada criterio, dame las 3 debilidades más serias y una corrección concreta que quepa en 4 páginas. Verifica que cada cifra coincida con proposal/README.md ("De dónde salen las cifras") y con sim/out/*.json. No edites nada todavía: dame la lista priorizada.
+Sigue las reglas de P00. Actúa como revisor del comité del AP-S Student Design Contest. Lee proposal/DR-ANT_proposal.tex y las bases (continuidad/contexto.md §1). Califica de 1 a 10 cada uno de los 4 criterios (creatividad y justificación; reconfigurabilidad y dos modos; montaje experimental y resultados; valor educativo) y también la "probabilidad de lograr el objetivo". Para cada criterio, dame las 3 debilidades más serias y una corrección concreta que quepa en 4 páginas. Verifica que cada cifra coincida con sim/final_5g5/README.md y sus resultados_*.json. No edites nada todavía: dame la lista priorizada.
 ```
 
 ### P04 Aplicar los cambios de revisión
 
 ```text
-Sigue las reglas de P00. Aplica en proposal/content.md estos cambios de revisión: <pegar la lista o los comentarios del DOCX>. Mantén el texto en inglés claro, sin exagerar cifras. Reconstruye con build.py, confirma 4 páginas y que todo esté en Times New Roman 12, y muéstrame un resumen de lo que cambió. Si un cambio no cabe, propón qué recortar.
+Sigue las reglas de P00. Aplica en proposal/DR-ANT_proposal.tex estos cambios de revisión: <pegar la lista o los comentarios>. Mantén el texto en inglés claro, sin exagerar cifras. Compila el .tex, ejecuta check.py, confirma 4 páginas y que todo esté en Times New Roman 12, y muéstrame un resumen de lo que cambió. Si un cambio no cabe, propón qué recortar.
 ```
 
 ### P05 Verificación final y envío
 
 ```text
-Sigue las reglas de P00. Tarea T1.7. Ejecuta build.py --final. Recorre la lista de envío de proposal/README.md punto por punto y dime cuáles están cumplidos y cuáles dependen de mí (carta del mentor, subida a Wizehive). Recuérdame la hora límite en hora de Colombia. Cuando te confirme que se envió, crea docs/envio-propuesta.md con la fecha, la hora y quién lo subió, marca T1.7 y haz commit.
+Sigue las reglas de P00. Tarea T1.7. Compila el .tex y ejecuta check.py. Recorre la lista de envío de proposal/README.md punto por punto y dime cuáles están cumplidos y cuáles dependen de mí (carta del mentor, subida a Wizehive). Recuérdame la hora límite en hora de Colombia. Cuando te confirme que se envió, crea docs/envio-propuesta.md con la fecha, la hora y quién lo subió, marca T1.7 y haz commit.
 ```
 
 ### P06 Correo de preguntas al comité
 
 ```text
-Sigue las reglas de P00. Redacta en inglés un correo breve al comité del contest con el asunto "2027 IEEE AP-S Design Contest DR-ANT". Debe preguntar lo de design.md §10: si el equipo propio cuenta en el costo, si se permite un rotor de banco con protector y fuente de red, y si se aceptan mediciones de patrón hechas en el laboratorio propio. Tono formal y corto. Déjalo en docs/correo-comite.md para que yo lo envíe.
+Sigue las reglas de P00. Redacta en inglés un correo breve al comité del contest con el asunto "2027 IEEE AP-S Design Contest DR-ANT". Debe preguntar lo de design.md §8: si el equipo propio cuenta en el costo, si se permite un rotor de banco con protector y fuente de red, y si se aceptan mediciones de patrón hechas en el laboratorio propio. Tono formal y corto. Déjalo en docs/correo-comite.md para que yo lo envíe.
 ```
 
 ---
@@ -309,7 +308,7 @@ Sigue las reglas de P00. Tarea T7.1. Escribe en inglés 1 a 2 páginas de teorí
 ### P61 Instrucciones paso a paso (T7.2)
 
 ```text
-Sigue las reglas de P00. Tarea T7.2. Redacta en inglés las instrucciones de ≤ 5 páginas para replicar DR-ANT en un aula: partes con proveedores y costos (de docs/bom.md), pedido de PCBA con los archivos de hardware/, montaje, firmware, panel, calibración y las prácticas B1 a B3 de 15 minutos. Genera el PDF con un script parecido a proposal/build.py, que verifique ≤ 5 páginas y ≤ 5 MB.
+Sigue las reglas de P00. Tarea T7.2. Redacta en inglés las instrucciones de ≤ 5 páginas para replicar DR-ANT en un aula: partes con proveedores y costos (de docs/bom.md), pedido de PCBA con los archivos de hardware/, montaje, firmware, panel, calibración y las prácticas B1 a B3 de 15 minutos. Genera el PDF con un script parecido a proposal/check.py, que verifique ≤ 5 páginas y ≤ 5 MB.
 ```
 
 ### P70 Reporte final IEEE TAP (T8.1)
@@ -347,19 +346,19 @@ Sigue las reglas de P00. Fase F9. Ayúdame a planear el viaje a Kioto (20 a 25 d
 ### P90 Cerrar una tarea
 
 ```text
-Sigue las reglas de P00. Terminé la tarea <ID>. Verifica que se cumple su criterio de aceptación en continuidad/plan-de-trabajo.md y dime cómo lo comprobaste. Luego: marca la casilla en spec/tasks.md; actualiza continuidad/contexto.md (§5, §8 y §9 si aplica), design.md si cambió el diseño, y las cifras afectadas en proposal/content.md o en el reporte; haz commit con Conventional Commits y push a main; y dime cuál es la siguiente tarea.
+Sigue las reglas de P00. Terminé la tarea <ID>. Verifica que se cumple su criterio de aceptación en continuidad/plan-de-trabajo.md y dime cómo lo comprobaste. Luego: marca la casilla en spec/tasks.md; actualiza continuidad/contexto.md (§5, §8 y §9 si aplica), design.md si cambió el diseño, y las cifras afectadas en proposal/DR-ANT_proposal.tex o en el reporte; haz commit con Conventional Commits y push a main; y dime cuál es la siguiente tarea.
 ```
 
 ### P91 Un modelo cambió: propagar cifras
 
 ```text
-Sigue las reglas de P00. Cambié <modelo o parámetro>. Vuelve a ejecutar los scripts afectados de sim/ (espar_design.py, isac_scene.py, proposal_figs.py), compara las cifras nuevas con las de continuidad/contexto.md §5.1 y proposal/README.md ("De dónde salen las cifras"), y actualiza todos los documentos donde aparezcan. Dame una tabla de antes y después.
+Sigue las reglas de P00. Cambié <modelo o parámetro>. Vuelve a ejecutar los scripts afectados de sim/final_5g5/, compara las cifras nuevas con las de sim/final_5g5/README.md y la propuesta, y actualiza todos los documentos donde aparezcan. Dame una tabla de antes y después.
 ```
 
 ### P92 Auditoría de honestidad
 
 ```text
-Sigue las reglas de P00. Revisa <proposal/content.md | report/ | docs/edu/> y lista cada cifra o afirmación técnica con su fuente (archivo de datos, documento de medición o referencia). Marca las que no tienen fuente, las que presentan como medido algo simulado y las que exageran. Propón correcciones.
+Sigue las reglas de P00. Revisa <proposal/DR-ANT_proposal.tex | report/ | docs/edu/> y lista cada cifra o afirmación técnica con su fuente (archivo de datos, documento de medición o referencia). Marca las que no tienen fuente, las que presentan como medido algo simulado y las que exageran. Propón correcciones.
 ```
 
 ### P93 Retomar tras un error del terminal o del entorno

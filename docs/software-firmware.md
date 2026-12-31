@@ -1,4 +1,6 @@
-﻿# Software necesario para compilar el firmware (csi-probe)
+# Software necesario para compilar el firmware (csi-probe)
+
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz con ESP32-S3 como receptor. Lo vigente es `spec/design.md` v1.0 (5.5 GHz, SDR y tarjeta Wi-Fi); si algo no coincide, manda ese archivo.
 
 Este documento cubre lo trabajado el 2026-12-27/28: primera compilación de `firmware/csi-probe` con ESP-IDF. La lista general de herramientas del proyecto sigue en `docs/software.md`.
 

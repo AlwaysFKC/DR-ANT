@@ -51,7 +51,7 @@ Conclusión: apuntar un haz ya no diferencia. La diferencia está en la parte IS
 
 ## 2. Equipo y personas
 
-- **Martin Acevedo**, estudiante de pregrado. Dueño de esta carpeta. Git: `martinacevedo0811@outlook.es`. Habla español.
+- **Martin Acevedo**, estudiante de pregrado. Dueño de esta carpeta. Habla español.
 - **Compañero**, estudiante de pregrado. Su nombre todavía no está en `proposal/team.json`. Fue quien propuso la idea del dron.
 - **Mentor:** un docente ya asignado. **Falta confirmar** que sea miembro de AP-S y obtener su número.
 - Universidad: sin dato todavía. No tiene licencias de CST ni HFSS.
@@ -278,7 +278,7 @@ Pedida por el compañero para la propuesta. Antes de meterla en `proposal/conten
 
 | Elemento | Detalle |
 |---|---|
-| Carpeta local | `C:\Users\marti\OneDrive\Documentos\competicion-antena` (dentro de OneDrive) |
+| Carpeta local | la del clon de cada uno (en el equipo de Martín, dentro de OneDrive) |
 | Repo | https://github.com/AlwaysFKC/DR-ANT, rama `main`, público. Identidad git local: Martin Acevedo |
 | PC | i5-10300H (4 núcleos y 8 hilos), 11.8 GB de RAM, Windows, MS Word instalado |
 | `.venv` (Python 3.12) | numpy 2.5, scipy 1.18, matplotlib 3.11, PyNEC 2.4.1, necpp, python-docx 1.2, pypdf, beautifulsoup4, pymupdf |

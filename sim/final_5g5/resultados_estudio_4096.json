@@ -2,73 +2,73 @@
  "tabla openEMS": {
   "estados": 4096,
   "formas_distintas_salvo_giro_y_espejo": 430,
-  "S11_menor_que_menos6dB": 325,
-  "ganancia_max_al_menos_4dBi": 466,
-  "contraste_al_menos_10dB": 3384,
-  "contraste_al_menos_20dB": 1079,
-  "ganancia_max_mediana_dBi": 1.7,
-  "mejor_ganancia_dBi": 5.4,
+  "S11_menor_que_menos6dB": 296,
+  "ganancia_max_al_menos_4dBi": 4,
+  "contraste_al_menos_10dB": 3070,
+  "contraste_al_menos_20dB": 774,
+  "ganancia_max_mediana_dBi": 0.5,
+  "mejor_ganancia_dBi": 4.1,
   "direcciones_de_haz_distintas": 72
  },
  "salas, antena openEMS": {
   "mejor de los 4096": {
-   "mediana": 32.9,
-   "peor_decimo": 22.5
+   "mediana": 31.8,
+   "peor_decimo": 17.8
   },
   "metodo 64+40": {
-   "mediana": 32.3,
-   "peor_decimo": 21.5,
-   "eligio_exactamente_el_mejor": 0.809,
-   "a_menos_de_1dB_del_mejor": 0.884,
-   "lo_que_cede_p90_dB": 1.6,
-   "perdida_de_A_mediana_dB": 3.4,
-   "pierde_mas_de_6dB": 0.0
+   "mediana": 29.6,
+   "peor_decimo": 15.6,
+   "eligio_exactamente_el_mejor": 0.508,
+   "a_menos_de_1dB_del_mejor": 0.622,
+   "lo_que_cede_p90_dB": 6.7,
+   "perdida_de_A_mediana_dB": 3.3,
+   "pierde_mas_de_6dB": 0.001
   },
   "ganadores": {
    "salas": 1000,
-   "estados_distintos": 816,
+   "estados_distintos": 828,
    "veces_del_mas_repetido": 6,
-   "ganadores_que_antes_se_descartaban": 0.92
+   "ganadores_que_antes_se_descartaban": 0.96
   }
  },
  "comprobacion: 4096 simulaciones directas NEC-2 contra 7 senales": {
-  "diferencia_maxima_reflexion": 1.008013764642894e-14,
-  "diferencia_maxima_campo_relativa": 3.590980019098794e-08,
+  "diferencia_maxima_reflexion": 8.347489366400396e-15,
+  "diferencia_maxima_campo_relativa": 4.141168695311385e-08,
   "rango_de_la_matriz_4096x72": 7
  },
  "salas, antena NEC-2 directa": {
   "mejor de los 4096": {
-   "mediana": 32.4,
-   "peor_decimo": 22.9
+   "mediana": 31.9,
+   "peor_decimo": 16.6
   },
   "metodo 64+40": {
-   "mediana": 32.0,
-   "peor_decimo": 22.0,
-   "eligio_exactamente_el_mejor": 0.83,
-   "a_menos_de_1dB_del_mejor": 0.903,
-   "lo_que_cede_p90_dB": 0.9,
-   "perdida_de_A_mediana_dB": 3.6,
-   "pierde_mas_de_6dB": 0.0
+   "mediana": 29.9,
+   "peor_decimo": 15.1,
+   "eligio_exactamente_el_mejor": 0.517,
+   "a_menos_de_1dB_del_mejor": 0.651,
+   "lo_que_cede_p90_dB": 6.3,
+   "perdida_de_A_mediana_dB": 3.3,
+   "pierde_mas_de_6dB": 0.001
   },
   "tabla equivocada (openEMS, sin calibrar)": {
-   "mediana": 32.6,
-   "peor_decimo": 23.4,
-   "eligio_exactamente_el_mejor": 0.758,
-   "a_menos_de_1dB_del_mejor": 0.925,
-   "lo_que_cede_p90_dB": 0.2,
-   "perdida_de_A_mediana_dB": 3.8,
-   "pierde_mas_de_6dB": 0.004
+   "mediana": 31.2,
+   "peor_decimo": 16.0,
+   "eligio_exactamente_el_mejor": 0.618,
+   "a_menos_de_1dB_del_mejor": 0.779,
+   "lo_que_cede_p90_dB": 3.5,
+   "perdida_de_A_mediana_dB": 3.6,
+   "pierde_mas_de_6dB": 0.001
   },
   "ganadores": {
    "salas": 1000,
-   "estados_distintos": 830,
+   "estados_distintos": 806,
    "veces_del_mas_repetido": 4,
-   "ganadores_que_antes_se_descartaban": 0.91
+   "ganadores_que_antes_se_descartaban": 0.94
   }
  },
  "openEMS contra NEC-2": {
-  "diferencia_mediana_ganancia_max_dB": 1.0,
-  "p90": 2.3,
-  "estados_con_S11_menor_que_menos6dB_NEC": 207
+  "diferencia_mediana_ganancia_max_dB": 0.8,
+  "p90": 1.6,
+  "estados_con_S11_menor_que_menos6dB_NEC": 123
  }
 }

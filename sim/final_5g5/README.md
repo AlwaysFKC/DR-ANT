@@ -1,103 +1,124 @@
 # Simulaciones de la versión final (5.5 GHz)
 
-**Simulado, no medido.** Cada escena tiene dos personas caminando y un ventilador. 50 escenas por caso (margen de hasta ±14 puntos), 9 s de observación para todas las antenas y umbral fijado en 5% de falsas alarmas.
+**Simulado, no medido.** Cifras corregidas el 30 de diciembre de 2026 tras auditar todo el proyecto. Las anteriores eran optimistas y están en [`archivo/v1.0_antes_de_la_auditoria`](../../archivo/v1.0_antes_de_la_auditoria/README_resultados.md): **no citarlas**.
 
-## Detección
+## Qué se corrigió
 
-| Hélice de plástico | Fija | Dos estados | Barrido |
-|---|---:|---:|---:|
-| 5", 2.5 m, constante o variable | 100% | 100% | 100% |
-| 5", 2.5 m, intermitente | 100% | 98% | 100% |
-| 5", 6 m, constante | 72% | 90% | 88% |
-| 5", 6 m, intermitente | 16% | **50%** | **52%** |
-| 5", 10 m, constante | 22% | 38% | 48% |
-| 5", 10 m, intermitente | 18% | 10% | 22% |
-| 10", 10 m, intermitente | 100% | 100% | 100% |
-| 5" lenta, 2.5 m | 12% | 20% | 18% |
-| 10" lenta, 2.5 m | 32% | 40% | 38% |
-| 5", router B en el mismo canal, 2.5 m | 2% | 12% | 10% |
+| Error | Corrección |
+|---|---|
+| El interruptor perdía 2% de la potencia: se usaba su resistencia en continua (1.15 Ω) | Su hoja de datos da 2.05 dB de pérdida típica a 5–6 GHz. El modelo la carga toda al chip: 13 Ω, el caso prudente |
+| La matriz de la antena no cumplía del todo reciprocidad y simetría | Se corrige antes de calcular (`modelo_antena.py`) |
+| La antena fija de comparación era mala («todo apagado») y escuchaba menos tiempo | Las seis varillas en 2.2 nH y el mismo tiempo que DR-ANT |
+| La limpieza se calculaba en una sola frecuencia | Canal de 20 MHz completo, con ecos de 20 ns |
+| La dirección suponía que todos los estados veían el mismo instante y sin ecos de pared del propio eco | Cada estado tiene su instante, su ruido y su multitrayecto |
+| El router transmitía sin pausas | Pausas aleatorias entre tramas, rellenadas con un interpolador óptimo |
 
-**Mejora adoptada después de esa tabla (`deteccion_fina.py`, 100 escenas nuevas por caso; falsas alarmas en 200 escenas aparte):** elegir entre los 4096 estados con la búsqueda del nulo sobre el router, y escuchar 27 s.
+## Antena (`antena_5ghz.py`)
 
-| Hélice de plástico | Barrido anterior, 9 s | 4096 y nulo, 9 s | Barrido anterior, 27 s | **4096 y nulo, 27 s** |
+| Dato | 13 Ω (se usa) | 1.15 Ω (optimista) |
+|---|---:|---:|
+| Estados con reflexión menor de −6 dB | 296 | 488 |
+| Ganancia de los 12 haces | 2.5–3.9 dBi | 4.3–5.3 dBi |
+| Contraste mediano a 60 / 90 / 120 / 180° | 6 / 10 / 12 / 19 dB | 8 / 13 / 18 / 27 dB |
+
+El contraste se mide en estados a menos de 1.5 dB de la mejor ganancia. Con 10% de error independiente en cada pieza, el peor de 20 casos da 2.0 dBi y 11.7 dB a 120°.
+
+## Detección (`sensado_final.py`, `resumen_sensado.py`)
+
+Dos personas caminando, un ventilador y ecos de pared. Umbral de 5% de falsas alarmas, calibrado siempre en escenas que no juzga. 200 escenas vacías y 60 por caso a 2.5 m; 300 y 100 a 6 y 10 m. Entre corchetes, intervalo del 95%.
+
+| Hélice de plástico | Fija, 9 s | DR-ANT, 9 s | Fija, 27 s | **DR-ANT, 27 s** |
 |---|---:|---:|---:|---:|
-| 5", 6 m, constante | 93% | 95% | 99% | **98%** |
-| 5", 6 m, intermitente | 56% | 68% | 80% | **82%** |
-| 5", 10 m, constante | 45% | 49% | 63% | **71%** |
-| 5", 10 m, intermitente | 14% | 21% | 24% | **29%** |
-| 5", 15 m, constante | 7% | 7% | 13% | **11%** |
-| 10", 15 m, intermitente | 87% | 91% | 98% | **98%** |
-| Falsas alarmas (6 / 10 / 15 m) | 5 / 5 / 6% | 3 / 6 / 4% | 8 / 6 / 8% | 4 / 6 / 4% |
+| 5", 2.5 m, constante, variable o intermitente | 100% | 100% | 100% | **100%** |
+| 5", 6 m, constante | 72% | 90% | 92% [87–98] | **98%** [95–100] |
+| 5", 6 m, intermitente | 24% | 56% | 60% [49–70] | **78%** [70–85] |
+| 5", 10 m, constante | 26% | 38% | 44% [34–55] | **63%** [55–74] |
+| 5", 10 m, intermitente | 12% | 2% | 16% [11–26] | 13% [7–24] |
+| 10", 10 m, intermitente | 99% | 100% | 100% | 100% |
+| 5" lenta, 2.5 m | 13% | 22% | 17% [6–26] | 26% [17–38] |
+| 10" lenta, 2.5 m | 48% | 59% | 50% [37–62] | 62% [51–74] |
+| 5" constante, router B en el mismo canal, 2.5 m | 6% | 5% | 8% [2–18] | 10% [3–18] |
 
-  La mayor parte de la ganancia viene del tiempo; los 4096 ayudan sobre todo en 9 s. Margen: hasta ±10 puntos. La antena fija no se probó con 27 s: para compararla, usar la tabla de 9 s. Se probaron otras 19 formas de decidir con los mismos datos y ninguna ganó de forma consistente.
-- **Techo de la dirección a 2.5 m:** con 0.5 dB de error en la tabla, 0.7–1.1° de mediana; con tabla perfecta, 0.6–1.1°. A 6 m, ni la tabla perfecta baja de 4–6°.
-- **Dirección, solo barrido:** los 2° de `resultados_5ghz_antena.json` suponen una tabla de patrones **perfecta**. Con 1 dB de error son 5–6° a 2.5 m y 12–20° a 6 m.
-- **Dirección fina (`rumbo_fino.py`, 60 escenas, dos enfoques, 1 dB de error):**
+La ventaja a 27 s es clara en dos casos: +18 puntos [6–30] a 6 m intermitente y +20 [8–32] a 10 m constante. **A 2.5 m la antena fija detecta igual:** ahí DR-ANT aporta la dirección. El interpolador es necesario: con uno lineal, la detección a 2.5 m caía a 8–21%.
 
-| Hélice de plástico | Solo barrido, mediana | Fina, mediana | Fina, 90% dentro de |
-|---|---:|---:|---:|
-| 5", 2.5 m, constante | 6.4° | **1.7°** | 4.5° |
-| 5", 2.5 m, variable | 6.1° | **1.6°** | 3.6° |
-| 5", 2.5 m, intermitente | 5.4° | **2.3°** | 11.4° |
-| 5", 6 m, constante | 11.9° | 5.8° | 26° |
-| 5", 6 m, intermitente | 20° | 10.8° | 61° |
-| 5", 10 m, constante | 46° | 36° | 145° (**no sirve**) |
-| 10", 10 m, intermitente | 7.2° | 2.6° | 10° |
+## Dirección
 
-  Con 2 dB de error en la tabla, a 2.5 m: 5–8° de mediana. Supone que el cambio entre estados es tan rápido que todos ven la misma actividad de la hélice. Las detecciones de este script no tienen falsas alarmas comprobadas aparte: no citarlas.
-- **Comunicación (`comunicacion_fina.py`, 300 salas, A/B):** mediana de −1 dB fija, 6 dB solo haz, 20 dB con el método anterior (325 estados) y **33 dB** con la búsqueda del nulo en los 4096; peor décimo, 7 y **21 dB**. Con la tabla al 20% de error: 29 y 21 dB. Con una reflexión nueva de −25 dB después de elegir: 28 y 19 dB. A pierde 3.5 dB.
-- **Los 4096 estados (`estudio_4096.py`):** se calcularon todos; la tabla está en `estados_4096.csv` (cargas, reflexión, haz, nulo y contraste de cada uno).
+Mediana / 90% dentro de, solo en escenas detectadas y con 1 dB de error en la tabla de patrones.
+
+| Hélice de plástico | Solo barrido | Con el método de los bordes |
+|---|---:|---:|
+| 5", 2.5 m, constante | 8.4° / 28° | **4.4° / 14°** |
+| 5", 2.5 m, variable | 11.2° / 42° | **5.4° / 19°** |
+| 5", 2.5 m, intermitente | 9.4° / 48° | **5.7° / 34°** |
+| 5", 6 m, constante | 11.8° / 48° | 5.8° / 40° |
+| 5", 6 m, intermitente | 25° / 119° | 10.9° / 102° |
+| 5", 10 m, constante | 23° / 126° | 12.3° / 160° (**no confiable**) |
+| 10", 10 m, intermitente | 13° / 58° | 5.7° / 27° |
+
+## Comunicación (`comunicacion_fina.py`)
+
+300 salas con routers iguales, canal de 20 MHz, ecos de 20 ns y 10% de error en la tabla.
+
+| Relación A/B | Mediana | Peor décimo |
+|---|---:|---:|
+| Antena fija | 0 dB | −4.5 dB |
+| Solo haz | 6.3 dB | 1.6 dB |
+| **Búsqueda del nulo, 64 + 40 mediciones** | **17.5 dB** | **10.3 dB** |
+| Mejor de los 4096, sin error | 18.1 dB | 11.6 dB |
+
+A pierde 3.5 dB. Los ecos ponen el techo: 20.4 dB con 10 ns y 14.6 dB con 40 ns o con 40 MHz. Con 20% de error en la tabla: 17.0 dB. En una sola frecuencia salen 31.5 dB, pero un canal real no se comporta así.
+
+## Los 4096 estados (`estudio_4096.py`, tabla completa en `estados_4096.csv`)
 
 | Los 4096 estados, modelo openEMS escalado | Cantidad |
 |---|---:|
 | Formas distintas, sin contar giros ni espejos | 430 |
-| Reflexión menor de −6 dB | 325 |
-| Ganancia máxima de 4 dBi o más (con la reflexión incluida) | 466 |
-| Contraste entre máximo y mínimo de 10 dB o más | 3384 |
-| Contraste de 20 dB o más | 1079 |
+| Reflexión menor de −6 dB | 296 |
+| Contraste entre máximo y mínimo de 10 dB o más | 3070 |
+| Contraste de 20 dB o más | 774 |
 
-| 1000 salas, A/B mediana / peor décimo | openEMS | NEC-2 directo |
-|---|---:|---:|
-| Mejor de los 4096, sin error | 32.9 / 22.5 dB | 32.4 / 22.9 dB |
-| Método de 64 + 40 mediciones | 32.3 / 21.5 dB | 32.0 / 22.0 dB |
-| El método elige exactamente el mejor | 81% | 83% |
-| El método queda a menos de 1 dB del mejor | 88% | 90% |
+En 1000 salas, **en una sola frecuencia** (sirve para comparar métodos, no para citar), el método de 64 + 40 mediciones queda 2.2 dB por debajo del mejor posible en la mediana (29.6 contra 31.8 dB). Ganaron 828 estados distintos y el más repetido ganó 6 veces: no hay lista corta.
 
-  Ganaron 816 estados distintos y el más repetido ganó 6 veces: no hay lista corta. El 92% de los ganadores tiene reflexión mayor de −6 dB y antes se descartaba.
-  **Comprobación:** `estados_4096_nec.py` hizo 4096 simulaciones directas en NEC-2. Coinciden con el álgebra de 7 puertos: 1 × 10⁻¹⁴ en reflexión y 4 × 10⁻⁸ en campo. Esto prueba el álgebra, no la antena real. Entre openEMS y NEC-2 la ganancia máxima difiere 1.0 dB de mediana y 2.3 dB en el 10% peor: por eso hay que medir los 4096 en la placa real.
-- **Controles que no son Wi-Fi:** 100% con 150–500 paquetes/s y 70–95% con 50 (38% con señal débil). 0 falsas en 2000 pruebas.
-- **Micrófono (niveles supuestos), sala de 45 dB:** la hélice lenta de 5" sale como «dron» o «posible» en 70%, contra 14% solo con radio. Sin dron: 2% «dron» y 10% «posible». A 65 dB no ayuda.
+**Comprobación:** 4096 simulaciones directas en NEC-2 coinciden con el álgebra de 7 señales (8 × 10⁻¹⁵ en reflexión, 4 × 10⁻⁸ en campo). Eso prueba el álgebra, no la antena real. Entre openEMS y NEC-2 la ganancia máxima difiere 0.8 dB de mediana y 1.6 dB en el 10% peor, y solo 123 estados bajan de −6 dB en NEC-2: por eso hay que medir los 4096 en la placa real.
 
-**Supuestos por medir primero:** fluctuación residual de la señal directa de −73 dB y eco de la hélice de 5" cerca de 4 × 10⁻⁶ m². El modelo es de dos dimensiones.
+## Radio y micrófono
+
+- **Controles que no son Wi-Fi (`radio_control.py`):** 100% con 150–500 paquetes/s y 70–95% con 50 (38% con señal débil). 0 falsas en 2000 pruebas.
+- **Micrófono (`respuestas_final.py`, niveles supuestos, 9 s), sala de 45 dB:** la hélice lenta de 5" sale como «dron» o «posible» en 73%, contra 23% solo con radio. Sin dron: 2% «dron» y 9% «posible». A 65 dB no ayuda.
+
+**Por medir primero:** fluctuación residual de la señal directa (−73 dB en 10 kHz), eco de la hélice de 5" (cerca de 4 × 10⁻⁶ m²) y pérdida real del interruptor. El modelo es de dos dimensiones.
 
 ## Archivos
 
 | Archivo | Qué hace |
 |---|---|
-| `antena_5ghz.py` | Ganancia, nulos, tolerancias y comunicación → `resultados_antena_5ghz.json` |
-| `escenas_5ghz.py` | Genera las escenas (unos minutos por grupo; no se guardan en git) |
-| `analisis_5ghz.py` | Tablas de detección y de tres respuestas → `resultados_5ghz_*.json` |
+| `modelo_antena.py` | Modelo corregido que usan todos los demás |
+| `antena_5ghz.py` | Ganancia, contraste y tolerancias → `resultados_antena_5ghz.json` |
+| `sensado_final.py` | Detección y dirección, un grupo de escenas por corrida |
+| `resumen_sensado.py` | Une los cuatro grupos, cruza umbrales y calcula intervalos → `resultados_sensado.json` |
+| `respuestas_final.py` | Radio más micrófono → `resultados_respuestas.json` |
+| `comunicacion_fina.py` | Búsqueda del nulo → `resultados_comunicacion_fina.json` |
+| `estados_4096_nec.py` | 4096 simulaciones directas en NEC-2 → `estados_4096_nec.npz` |
+| `estudio_4096.py` | Tabla de los 4096 y 1000 salas → `estados_4096.csv`, `resultados_estudio_4096.json` |
 | `radio_control.py` | Etiqueta de radio en 2.4 GHz → `resultados_radio_control.json` |
-| `comunicacion_fina.py` | Búsqueda del nulo con 7 señales → `resultados_comunicacion_fina.json` |
-| `estados_4096_nec.py` | 4096 simulaciones directas en NEC-2 (unos 6 min con 8 procesos) → `estados_4096_nec.npz` |
-| `estudio_4096.py` | Tabla de los 4096 y comparación en 1000 salas → `estados_4096.csv`, `resultados_estudio_4096.json` |
-| `deteccion_fina.py` | Detección con los 4096 y 27 s → `resultados_deteccion_fina.json` reúne las tres distancias |
-| `rumbo_fino.py` | Dirección fina (unos minutos por grupo) → `resultados_rumbo_fino.json` reúne las cuatro corridas |
 | `figuras_propuesta.py` | Figura 2 de la propuesta |
-| `version_unida.py`, `casos_dificiles.py`, `k_dron_mejorado.py` | Modelo de la escena, la hélice y el detector |
+| `version_unida.py`, `casos_dificiles.py`, `k_dron_mejorado.py` | Escena, hélice y detector |
 
-## Repetir (desde esta carpeta, con el `.venv` del proyecto)
+## Repetir (desde esta carpeta)
 
 ```powershell
-$env:GHZ='5.5'; $env:ECO_DB='11'; $env:PYTHONUTF8='1'
-python antena_5ghz.py
-python escenas_5ghz.py mesa 4 escenas        # y también: lejos6, lejos10, mismo_canal (crear antes la carpeta escenas)
-python analisis_5ghz.py antena escenas
-python analisis_5ghz.py respuestas escenas
-python radio_control.py
-python comunicacion_fina.py
-python estados_4096_nec.py 8
-python estudio_4096.py
-python rumbo_fino.py mesa 5                   # y también: lejos6, lejos10; con $env:CAL='2' para otra tabla
-python figuras_propuesta.py
+$env:GHZ='5.5'; $env:ECO_DB='11'; $env:PYTHONUTF8='1'; $env:OMP_NUM_THREADS='1'; $env:OPENBLAS_NUM_THREADS='1'
+$py='..\..\.venv\Scripts\python.exe'; mkdir escenas -Force
+& $py antena_5ghz.py
+# escenas vacias (NZ) y con helice (ND) usadas en los resultados publicados; unos 5 min cada grupo
+$env:NZ='200'; $env:ND='60';  foreach ($g in 'mesa','mismo_canal') { & $py sensado_final.py $g 8 escenas }
+$env:NZ='300'; $env:ND='100'; foreach ($g in 'lejos6','lejos10') { & $py sensado_final.py $g 8 escenas }
+& $py resumen_sensado.py escenas
+& $py respuestas_final.py escenas
+& $py comunicacion_fina.py
+& $py radio_control.py
+& $py estados_4096_nec.py 8
+& $py estudio_4096.py
+& $py figuras_propuesta.py
+& $py figura_montaje.py
 ```

@@ -46,8 +46,8 @@ Without instruments: with the firmware running, the six LEDs (one per rod) shoul
 
 1. Install VS Code and the **ESP-IDF** extension (version 5.5), as in `docs/software.md`.
 2. Open `firmware/csi-probe/`, choose the ESP32-S3, then *Build* and *Flash*.
-3. Install Python 3.12 and run `pip install -r requirements.txt` **[to create]**.
-4. Start the program with `python dashboard/app.py --port COMx`.
+3. Install Python 3.12 and run `pip install -r requirements.txt`.
+4. Start the program with `python dashboard/app.py` (simulated data; the live receiver option is still to be written).
 
 ## 7. First run
 

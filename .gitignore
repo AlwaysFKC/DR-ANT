@@ -21,3 +21,12 @@ firmware/csi-probe/sdkconfig.old
 # escenas simuladas a 5.5 GHz (se regeneran)
 sim/final_5g5/escenas/
 proposal/out/*.log
+*.pdb
+
+# KiCad
+*.kicad_prl
+*.dll
+*.pdb
+hardware/pcb/gerbers/
+fp-info-cache
+*-backups/

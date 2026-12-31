@@ -1,5 +1,7 @@
 # Protocolo serie DR-ANT (versión 1)
 
+> **Aviso (30 dic 2026):** este documento describe la versión anterior a 2.4 GHz con ESP32-S3 como receptor. Lo vigente es `spec/design.md` v1.0 (5.5 GHz, SDR y tarjeta Wi-Fi); si algo no coincide, manda ese archivo.
+
 El ESP32-S3 envía al PC una secuencia de **tramas binarias**. Todo es *little-endian*. Cada trama se arma así:
 
 1. Se construye el cuerpo `raw` (cabecera y datos).

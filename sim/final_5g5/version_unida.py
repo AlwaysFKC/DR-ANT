@@ -12,7 +12,8 @@ import k_dron_mejorado as K
 import isac_scene as S
 from ems_antenna import EmsAntenna
 from espar_nec import termination_set as TS
-FG=float(os.environ.get('GHZ',2.442));ES=FG/2.442                     # GHZ=5.5: antena escalada; mismo tiempo, muestreo y bandas escalados
+import modelo_antena as MA
+FG=float(os.environ.get('GHZ',2.442));ES=FG/2.442;FIJA=MA.FIJA if ES>1.01 else [3]*6                     # GHZ=5.5: antena escalada; mismo tiempo, muestreo y bandas escalados
 lam=3e8/(FG*1e9);K.k=2*np.pi/lam;k=K.k
 if ES>1.01:K.fr=22500;K.n=6750;K.t=np.arange(K.n)/K.fr;K.BASE=np.exp(2j*np.pi*np.outer(K.t,np.arange(-180,181,3.)))
 n,fr,t,Z=K.n,K.fr,K.t,K.Z;AV=2000*1e4/fr                              # promedio de ruido por muestra
@@ -23,7 +24,7 @@ FAN=float(os.environ.get('VENTILADOR',1))   # 0 = ventilador apagado
 _A={}
 def ant(m):
     if m not in _A:
-        a=S.Antenna() if m=='nec' else EmsAntenna(npz=R/'sim/out/espar_ems_15.npz',zs=TS('sp4t:2.2:1.0',FG*1e9) if ES>1.01 else None)
+        a=S.Antenna() if m=='nec' else MA.Antena(R/'sim/out/espar_ems_15.npz',MA.cargas(FG*1e9)) if ES>1.01 else EmsAntenna(npz=R/'sim/out/espar_ems_15.npz')
         a.idx=np.where(a.ok)[0];a.gs=np.stack([a.pattern(a.idx,p) for p in SEC]);_A[m]=a
     return _A[m]
 def punta(y):
@@ -56,7 +57,7 @@ def escena(r,c,h):
         cost=abs(est)**2*fl**2+(abs(gb(a.idx)*bb)**2).sum(-1)/2000+N/2000
         gs=abs(a.gs)*10**(r.normal(0,1,a.gs.shape)/20)                             # patron calibrado con 1 dB de error
         W['reconf_'+m]=(a,a.idx[(gs**2/cost).argmax(1)])
-    a=ant('ems');W['fija_omni']=(a,np.array([a.index([3]*6)]*6));W['haz_fijo']=(a,np.array([a.idx[abs(a.gs[0]).argmax()]]*6))
+    a=ant('ems');W['fija_omni']=(a,np.array([a.index(FIJA)]*6));W['haz_fijo']=(a,np.array([a.idx[abs(a.gs[0]).argmax()]]*6))
     o={x:np.zeros(6) for x in W}
     for tr in range(3):
         comp=[]
@@ -93,7 +94,7 @@ def corre(nom):
         q=np.array([i[x] for i in z]);u=np.quantile(q[:100],.95);s+=f'| {x} {100*np.mean([i[0][x]>u for i in d]):3.0f}% (fa {100*np.mean(q[100:]>u):2.0f}%) '
     return s+f'| error angulo mediano {np.median([i[1] for i in d]):.0f} gr'
 def esp32(a):
-    nom,pk=a;S.TGT=S.polar(60,2.5);S.RNG=np.random.default_rng(5);an=ant('ems');fr_=S.front(*S.pareto(an),an.ok);st={'omni':an.index([3]*6),'sensado':fr_[-1]};s=f'ESP32, mesa 2.5 m, {nom:20s}'
+    nom,pk=a;S.TGT=S.polar(60,2.5);S.RNG=np.random.default_rng(5);an=ant('ems');fr_=S.front(*S.pareto(an),an.ok);st={'omni':an.index(FIJA),'sensado':fr_[-1]};s=f'ESP32, mesa 2.5 m, {nom:20s}'
     for x,i in st.items():
         def q(sg):
             rp=S.RNG.uniform(4500,9000);t_,y=S.rotor_series(an,i,500,2.,sg,rp,sigma_body=0,agc='lock');v,f0,_,_=S.comb_snr(t_,y,60,320);return v,abs(f0-rp/30)<=4

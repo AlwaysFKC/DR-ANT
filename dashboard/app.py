@@ -1,4 +1,4 @@
-"""DR-ANT real-time dashboard (PySide6 + pyqtgraph).
+"""DR-ANT real-time dashboard (PySide6 + pyqtgraph). Version v0.2, 2.4 GHz: not yet adapted to spec/design.md v1.0.
 
     .venv\\Scripts\\python.exe dashboard\\app.py                 # simulated room (model data)
     .venv\\Scripts\\python.exe dashboard\\app.py --smoke         # headless: draw 12 ticks, save a PNG

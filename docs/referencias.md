@@ -67,6 +67,13 @@ Los textos descargados están en `refs/raw/`, que es local y está fuera de git 
 | [Ganadores 2015 a 2026](https://ieeeaps.org/awards/ap-s-student-awards/ap-s-student-design-contest-winners) | C |
 | [Bases 2026](https://2026.apsursi.org/sdc.php) (comparación: estipendio de US$6,000 frente a US$10,000 en 2027) | C |
 
+## Citadas en la propuesta v1.0
+
+- [1] UNMAS Colombia, "Flash Update: Uncrewed Aircraft System (UAS) Attacks carrying Explosive Ordnance in Colombia, 2026", 1 ene–30 nov 2026: 376 incidentes, 497 víctimas, 5 drones guiados por fibra.
+- [2] T. Martelli et al., "Detection and 3D localization of ultralight aircrafts and drones with a WiFi-based passive radar", Int. Conf. Radar Systems, 2017.
+- [3] C. Sun et al., IEEE TAP 52(7), 2004. [4] R. Schlub, J. Lu y T. Ohira, IEEE TAP 51(11), 2003.
+- Interruptor: hoja de datos Infineon BGSA143GL10, rev. 2.2 (2025-04-22). A 5–6 GHz: 2.05 dB de inserción típica (3.2 máx.) y 7.3 dB de retorno.
+
 ## Cálculos propios
 
 - `sim/espar_model.py`: modelo analítico de primer orden (tierra infinita), solo para orientarse.

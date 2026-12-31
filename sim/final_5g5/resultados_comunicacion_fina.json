@@ -1,43 +1,206 @@
 {
- "antena fija": {
-  "mediana": -0.7,
-  "peor_decimo": -7.2,
-  "tras_cambio_mediana": -0.5,
-  "tras_cambio_peor_decimo": -6.9
+ "principal: 20 ns, 20 MHz, tabla 10%": {
+  "antena fija": {
+   "mediana": -0.0,
+   "peor_decimo": -4.5,
+   "tras_cambio_mediana": 0.1,
+   "tras_cambio_peor_decimo": -4.5
+  },
+  "solo haz": {
+   "mediana": 6.3,
+   "peor_decimo": 1.6,
+   "tras_cambio_mediana": 6.3,
+   "tras_cambio_peor_decimo": 1.9
+  },
+  "busqueda del nulo": {
+   "mediana": 17.5,
+   "peor_decimo": 10.3,
+   "tras_cambio_mediana": 17.0,
+   "tras_cambio_peor_decimo": 10.2
+  },
+  "mejor de los 4096": {
+   "mediana": 18.1,
+   "peor_decimo": 11.6,
+   "tras_cambio_mediana": 17.7,
+   "tras_cambio_peor_decimo": 11.9
+  },
+  "ganancia sobre la fija": {
+   "mediana": 17.2,
+   "peor_decimo": 10.5
+  },
+  "perdida_de_A": {
+   "mediana": 3.5,
+   "p90": 4.9
+  }
  },
- "solo haz": {
-  "mediana": 5.8,
-  "peor_decimo": -0.5,
-  "tras_cambio_mediana": 5.9,
-  "tras_cambio_peor_decimo": -0.4
+ "10 ns, 20 MHz": {
+  "antena fija": {
+   "mediana": 0.1,
+   "peor_decimo": -5.2,
+   "tras_cambio_mediana": 0.2,
+   "tras_cambio_peor_decimo": -5.3
+  },
+  "solo haz": {
+   "mediana": 6.4,
+   "peor_decimo": 1.6,
+   "tras_cambio_mediana": 6.1,
+   "tras_cambio_peor_decimo": 1.5
+  },
+  "busqueda del nulo": {
+   "mediana": 20.4,
+   "peor_decimo": 13.2,
+   "tras_cambio_mediana": 19.9,
+   "tras_cambio_peor_decimo": 12.8
+  },
+  "mejor de los 4096": {
+   "mediana": 21.2,
+   "peor_decimo": 13.7,
+   "tras_cambio_mediana": 20.5,
+   "tras_cambio_peor_decimo": 13.3
+  },
+  "ganancia sobre la fija": {
+   "mediana": 20.5,
+   "peor_decimo": 12.5
+  },
+  "perdida_de_A": {
+   "mediana": 3.6,
+   "p90": 4.7
+  }
  },
- "metodo anterior (325 estados)": {
-  "mediana": 20.1,
-  "peor_decimo": 7.0,
-  "tras_cambio_mediana": 18.9,
-  "tras_cambio_peor_decimo": 6.6
+ "40 ns, 20 MHz": {
+  "antena fija": {
+   "mediana": -0.1,
+   "peor_decimo": -3.3,
+   "tras_cambio_mediana": -0.0,
+   "tras_cambio_peor_decimo": -3.6
+  },
+  "solo haz": {
+   "mediana": 5.9,
+   "peor_decimo": 1.6,
+   "tras_cambio_mediana": 6.0,
+   "tras_cambio_peor_decimo": 1.8
+  },
+  "busqueda del nulo": {
+   "mediana": 14.6,
+   "peor_decimo": 9.4,
+   "tras_cambio_mediana": 14.3,
+   "tras_cambio_peor_decimo": 9.3
+  },
+  "mejor de los 4096": {
+   "mediana": 15.5,
+   "peor_decimo": 10.4,
+   "tras_cambio_mediana": 15.2,
+   "tras_cambio_peor_decimo": 10.3
+  },
+  "ganancia sobre la fija": {
+   "mediana": 14.7,
+   "peor_decimo": 9.3
+  },
+  "perdida_de_A": {
+   "mediana": 3.4,
+   "p90": 4.7
+  }
  },
- "siete senales, tabla 5%": {
-  "mediana": 32.6,
-  "peor_decimo": 21.4,
-  "tras_cambio_mediana": 28.0,
-  "tras_cambio_peor_decimo": 19.4
+ "20 ns, 40 MHz": {
+  "antena fija": {
+   "mediana": -0.1,
+   "peor_decimo": -3.3,
+   "tras_cambio_mediana": -0.0,
+   "tras_cambio_peor_decimo": -3.6
+  },
+  "solo haz": {
+   "mediana": 5.9,
+   "peor_decimo": 1.6,
+   "tras_cambio_mediana": 6.0,
+   "tras_cambio_peor_decimo": 1.8
+  },
+  "busqueda del nulo": {
+   "mediana": 14.6,
+   "peor_decimo": 9.4,
+   "tras_cambio_mediana": 14.3,
+   "tras_cambio_peor_decimo": 9.3
+  },
+  "mejor de los 4096": {
+   "mediana": 15.5,
+   "peor_decimo": 10.4,
+   "tras_cambio_mediana": 15.2,
+   "tras_cambio_peor_decimo": 10.3
+  },
+  "ganancia sobre la fija": {
+   "mediana": 14.7,
+   "peor_decimo": 9.3
+  },
+  "perdida_de_A": {
+   "mediana": 3.4,
+   "p90": 4.7
+  }
  },
- "siete senales, tabla 10%": {
-  "mediana": 31.6,
-  "peor_decimo": 21.4,
-  "tras_cambio_mediana": 27.9,
-  "tras_cambio_peor_decimo": 19.6
+ "una sola frecuencia": {
+  "antena fija": {
+   "mediana": 0.2,
+   "peor_decimo": -6.1,
+   "tras_cambio_mediana": 0.2,
+   "tras_cambio_peor_decimo": -6.2
+  },
+  "solo haz": {
+   "mediana": 6.5,
+   "peor_decimo": 1.1,
+   "tras_cambio_mediana": 6.6,
+   "tras_cambio_peor_decimo": 1.4
+  },
+  "busqueda del nulo": {
+   "mediana": 31.5,
+   "peor_decimo": 18.7,
+   "tras_cambio_mediana": 27.3,
+   "tras_cambio_peor_decimo": 17.2
+  },
+  "mejor de los 4096": {
+   "mediana": 32.6,
+   "peor_decimo": 20.2,
+   "tras_cambio_mediana": 27.5,
+   "tras_cambio_peor_decimo": 18.0
+  },
+  "ganancia sobre la fija": {
+   "mediana": 30.4,
+   "peor_decimo": 20.3
+  },
+  "perdida_de_A": {
+   "mediana": 3.5,
+   "p90": 4.8
+  }
  },
- "siete senales, tabla 20%": {
-  "mediana": 29.4,
-  "peor_decimo": 20.6,
-  "tras_cambio_mediana": 27.0,
-  "tras_cambio_peor_decimo": 18.9
- },
- "costo": {
-  "perdida_de_A_mediana_dB": 3.5,
-  "perdida_de_A_p90_dB": 4.6,
-  "S11_mediana_dB": -3.0
+ "tabla 20%": {
+  "antena fija": {
+   "mediana": -0.0,
+   "peor_decimo": -4.5,
+   "tras_cambio_mediana": 0.1,
+   "tras_cambio_peor_decimo": -4.5
+  },
+  "solo haz": {
+   "mediana": 6.3,
+   "peor_decimo": 1.6,
+   "tras_cambio_mediana": 6.3,
+   "tras_cambio_peor_decimo": 1.9
+  },
+  "busqueda del nulo": {
+   "mediana": 17.0,
+   "peor_decimo": 10.3,
+   "tras_cambio_mediana": 16.7,
+   "tras_cambio_peor_decimo": 10.2
+  },
+  "mejor de los 4096": {
+   "mediana": 18.1,
+   "peor_decimo": 11.6,
+   "tras_cambio_mediana": 17.7,
+   "tras_cambio_peor_decimo": 11.9
+  },
+  "ganancia sobre la fija": {
+   "mediana": 17.0,
+   "peor_decimo": 10.2
+  },
+  "perdida_de_A": {
+   "mediana": 3.3,
+   "p90": 5.1
+  }
  }
 }

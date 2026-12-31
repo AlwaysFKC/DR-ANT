@@ -4,4 +4,4 @@
 - `DR-ANT_antena_5.5GHz.stl`: malla.
 - `antena_3d.py`: genera todo (necesita `cadquery` y `pyvista`).
 
-Las medidas de varillas, anillo, disco y faldón son las del diseño. Son **orientativos** el espesor del faldón, la holgura de las varillas y la posición de interruptores y conector. No es el plano de fabricación: falta la placa en KiCad.
+Las medidas de varillas, anillo, disco y faldón son las del diseño. Son **orientativos** el espesor del faldón, la holgura de las varillas y la posición de interruptores y conector. No es el plano de fabricación: la placa real está en `hardware/pcb/`.

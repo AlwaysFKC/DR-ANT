@@ -49,7 +49,7 @@ def escena(a):
     hs=g(A.idx,az)@hh;est=hs+Z(r,len(hs))*.1*np.sqrt(np.mean(abs(hs)**2));cost=abs(est)**2*F**2+(abs(g(A.idx,bz)*bb)**2).sum(-1)/AV+N/AV
     gs=abs(A.gs)*10**(r.normal(0,1,A.gs.shape)/20);lg=gs**2/cost                              # (6 sectores, estados)
     v1=np.log(lg).mean(0).argmax();v2=np.log(np.maximum(lg,lg[:,[v1]])).mean(0).argmax()      # vigilancia: dos patrones anchos y complementarios que anulan el router
-    st=np.r_[A.idx[lg.argmax(1)],A.idx[[v1,v2]],A.index([3]*6)]
+    st=np.r_[A.idx[lg.argmax(1)],A.idx[[v1,v2]],A.index(V.FIJA)]
     vt=r.uniform(35,50) if pf=='lenta' else r.uniform(130,170) if pf=='rapida' else r.uniform(60,120)
     E=dict(w=vt/Rp,q=r.uniform(1,5),p=r.uniform(0,6),qv=r.uniform(.5,2),fase=r.uniform(0,6));b=[0.];v=[0.];on=r.random()<.4
     while b[-1]<9.5:
@@ -89,6 +89,7 @@ G={'5 GHz contra 2.4':(-35,1,[('5"','constante'),('5"','variable'),('5"','interm
    'router B en el mismo canal':(-5,1,[('5"','constante'),('10"','constante'),('10"','intermitente')]),
    'receptor 10 dB peor':(-35,3.16,[('5"','constante'),('10"','constante'),('10"','intermitente')])}
 if __name__=='__main__':
+    if len(sys.argv)<4:sys.exit('Uso: python casos_dificiles.py <caso 0..%d> <semilla> <procesos>'%(len(G)-1))
     g=list(G)[int(sys.argv[1])];S0=int(sys.argv[2]);ib,Fx,CS=G[g];ND=50;NZ=160;np_=int(sys.argv[3])
     J=[(S0+i,0,.1,'',ib,Fx) for i in range(NZ)]+[(S0+5000+i,*Q[h],p,ib,Fx) for h,p in CS for i in range(ND)]
     with Pool(np_) as p:D=p.map(escena,J,10)

@@ -1,25 +1,26 @@
 """Modelo 3D de la antena DR-ANT a 5.5 GHz (mm). Genera STEP, STL y las vistas de la propuesta.
-Medidas del modelo electromagnetico: varilla 12.8 x 0.9, anillo 13.6, disco 54.5, faldon 13.6, placa 0.8.
+Medidas del modelo electromagnetico: varilla 12.8 x 0.9, anillo 13.6, disco 54.5, faldon 13.6 bajo la placa, placa 0.8.
 Orientativo (no sale de la simulacion): espesor del faldon, holgura de las varillas, posicion exacta de interruptores y conector.
 Requiere cadquery y pyvista. Uso: python antena_3d.py"""
 from pathlib import Path
 import math, cadquery as cq, pyvista as pv
 O=Path(__file__).resolve().parent
 RD,HV,RA,DD,HF,TP=0.45,12.8,13.6,54.5,13.6,0.8          # radio y alto de varilla, anillo, disco, faldon, placa
+DSW=1.5                                                  # interruptor pegado a la varilla: 1 mm mas de pista cambia las cargas
 CU=0.035;HOL=1.5                                         # cobre y radio de la holgura
 pos=[(RA*math.cos(math.radians(60*i)),RA*math.sin(math.radians(60*i))) for i in range(6)]
 cil=lambda r,z0,z1,p=[(0,0)]:cq.Workplane('XY',origin=(0,0,z0)).pushPoints(p).circle(r).extrude(z1-z0)
 P={}
 P['placa']=(cil(DD/2-.3,-TP-CU,-CU).cut(cil(RD,-2,1,pos+[(0,0)])),'#2F6B4F')
 P['tierra_cobre']=(cil(DD/2-.3,-CU,0).cut(cil(HOL,-1,1,pos+[(0,0)])),'#C98B5E')
-P['faldon']=(cil(DD/2,-HF,0).cut(cil(DD/2-.3,-HF-1,1)),'#C98B5E')
+P['faldon']=(cil(DD/2,-TP-HF,0).cut(cil(DD/2-.3,-TP-HF-1,1)),'#C98B5E')
 P['varilla_central']=(cil(RD,-TP-.6,HV),'#C8501E')
 P['varillas_parasitas']=(cil(RD,-TP-.6,HV,pos),'#D9B44A')
 sw=pads=None
 for i in range(6):
-    b=cq.Workplane('XY').box(1.5,1.1,.55).translate((RA+3.2,0,-TP-CU-.28)).rotate((0,0,0),(0,0,1),60*i)
+    b=cq.Workplane('XY').box(1.5,1.1,.55).translate((RA+DSW,0,-TP-CU-.28)).rotate((0,0,0),(0,0,1),60*i)
     c=cq.Workplane('XY')
-    c=cq.Workplane('XY').pushPoints([(RA+5.4,-1.1),(RA+5.4,1.1)]).box(1.0,.5,.5).translate((0,0,-TP-CU-.25)).rotate((0,0,0),(0,0,1),60*i)
+    c=cq.Workplane('XY').pushPoints([(RA+DSW+1.5,-.6),(RA+DSW+1.5,.6)]).box(1.0,.5,.5).translate((0,0,-TP-CU-.25)).rotate((0,0,0),(0,0,1),60*i)
     sw=b if sw is None else sw.union(b);pads=c if pads is None else pads.union(c)
 P['interruptores_SP4T']=(sw,'#1B1F24');P['bobinas_y_condensadores']=(pads,'#D8D3C5')
 P['conector_SMA']=(cq.Workplane('XY').box(6.35,6.35,1.6).translate((0,0,-TP-CU-1.4)).union(cil(3.1,-12,-TP-CU-2)),'#D4B25A')
@@ -43,7 +44,7 @@ def vista(f,cam,foco,zoom):
     # coordenadas de pantalla de puntos utiles para poner rotulos
     p.show(auto_close=False);p.screenshot(str(O/f));
     ren=p.renderer;out={}
-    for k,q in {'fed':(0,0,HV),'fed0':(0,0,0),'par':(*pos[1],HV),'par0':(*pos[1],0),'p0':(*pos[0],0),'p0t':(*pos[0],HV),'p5t':(*pos[5],HV),'p5':(*pos[5],0),'p3t':(*pos[3],HV),'sw':((RA+3.2)*math.cos(math.radians(300)),(RA+3.2)*math.sin(math.radians(300)),-1.4),'sma':(0,0,-12)}.items():
+    for k,q in {'fed':(0,0,HV),'fed0':(0,0,0),'par':(*pos[1],HV),'par0':(*pos[1],0),'p0':(*pos[0],0),'p0t':(*pos[0],HV),'p5t':(*pos[5],HV),'p5':(*pos[5],0),'p3t':(*pos[3],HV),'sw':((RA+DSW)*math.cos(math.radians(300)),(RA+DSW)*math.sin(math.radians(300)),-1.4),'sma':(0,0,-12)}.items():
         ren.SetWorldPoint(*q,1);ren.WorldToDisplay();d=ren.GetDisplayPoint();out[k]=(round(d[0]),round(1200-d[1]))
     p.close();return out
 import json

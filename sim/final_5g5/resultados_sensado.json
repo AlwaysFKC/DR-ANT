@@ -1,0 +1,590 @@
+{
+ "mesa": {
+  "escenas": {
+   "sin_helice": 200,
+   "por_caso": 60
+  },
+  "5\" constante": {
+   "fija, 9 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    0,
+    0,
+    0
+   ],
+   "direccion": {
+    "alarmas": 60,
+    "barrido": {
+     "mediana": 8.4,
+     "p90": 27.9,
+     "hasta_15_grados": 63
+    },
+    "enfoque 1": {
+     "mediana": 4.5,
+     "p90": 15.7,
+     "hasta_15_grados": 87
+    },
+    "enfoque 2": {
+     "mediana": 4.4,
+     "p90": 13.9,
+     "hasta_15_grados": 90
+    }
+   }
+  },
+  "5\" variable": {
+   "fija, 9 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    0,
+    0,
+    0
+   ],
+   "direccion": {
+    "alarmas": 60,
+    "barrido": {
+     "mediana": 11.2,
+     "p90": 41.6,
+     "hasta_15_grados": 70
+    },
+    "enfoque 1": {
+     "mediana": 4.6,
+     "p90": 25.8,
+     "hasta_15_grados": 85
+    },
+    "enfoque 2": {
+     "mediana": 5.4,
+     "p90": 18.5,
+     "hasta_15_grados": 85
+    }
+   }
+  },
+  "5\" intermitente": {
+   "fija, 9 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    0,
+    0,
+    0
+   ],
+   "direccion": {
+    "alarmas": 60,
+    "barrido": {
+     "mediana": 9.4,
+     "p90": 47.5,
+     "hasta_15_grados": 65
+    },
+    "enfoque 1": {
+     "mediana": 7.4,
+     "p90": 35.9,
+     "hasta_15_grados": 70
+    },
+    "enfoque 2": {
+     "mediana": 5.7,
+     "p90": 33.9,
+     "hasta_15_grados": 77
+    }
+   }
+  },
+  "5\" lenta": {
+   "fija, 9 s": {
+    "deteccion": 13,
+    "intervalo_95": [
+     6,
+     24
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 17,
+    "intervalo_95": [
+     6,
+     26
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 22,
+    "intervalo_95": [
+     12,
+     34
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 26,
+    "intervalo_95": [
+     17,
+     38
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    -1,
+    12,
+    25
+   ]
+  },
+  "10\" lenta": {
+   "fija, 9 s": {
+    "deteccion": 48,
+    "intervalo_95": [
+     36,
+     60
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 50,
+    "intervalo_95": [
+     37,
+     62
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 59,
+    "intervalo_95": [
+     47,
+     72
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 62,
+    "intervalo_95": [
+     51,
+     74
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    3,
+    13,
+    23
+   ]
+  }
+ },
+ "lejos6": {
+  "escenas": {
+   "sin_helice": 300,
+   "por_caso": 100
+  },
+  "5\" constante": {
+   "fija, 9 s": {
+    "deteccion": 72,
+    "intervalo_95": [
+     61,
+     81
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 92,
+    "intervalo_95": [
+     87,
+     98
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 90,
+    "intervalo_95": [
+     84,
+     96
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 98,
+    "intervalo_95": [
+     95,
+     100
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    -1,
+    5,
+    12
+   ],
+   "direccion": {
+    "alarmas": 98,
+    "barrido": {
+     "mediana": 11.8,
+     "p90": 48.3,
+     "hasta_15_grados": 60
+    },
+    "enfoque 1": {
+     "mediana": 6.7,
+     "p90": 38.5,
+     "hasta_15_grados": 74
+    },
+    "enfoque 2": {
+     "mediana": 5.8,
+     "p90": 40.2,
+     "hasta_15_grados": 73
+    }
+   }
+  },
+  "5\" intermitente": {
+   "fija, 9 s": {
+    "deteccion": 24,
+    "intervalo_95": [
+     15,
+     40
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 60,
+    "intervalo_95": [
+     49,
+     70
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 56,
+    "intervalo_95": [
+     48,
+     68
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 78,
+    "intervalo_95": [
+     70,
+     85
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    6,
+    18,
+    30
+   ],
+   "direccion": {
+    "alarmas": 77,
+    "barrido": {
+     "mediana": 24.8,
+     "p90": 119.0,
+     "hasta_15_grados": 38
+    },
+    "enfoque 1": {
+     "mediana": 14.7,
+     "p90": 118.6,
+     "hasta_15_grados": 51
+    },
+    "enfoque 2": {
+     "mediana": 10.9,
+     "p90": 102.4,
+     "hasta_15_grados": 58
+    }
+   }
+  }
+ },
+ "lejos10": {
+  "escenas": {
+   "sin_helice": 300,
+   "por_caso": 100
+  },
+  "5\" constante": {
+   "fija, 9 s": {
+    "deteccion": 26,
+    "intervalo_95": [
+     18,
+     34
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 44,
+    "intervalo_95": [
+     34,
+     55
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 38,
+    "intervalo_95": [
+     28,
+     49
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 63,
+    "intervalo_95": [
+     55,
+     74
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    8,
+    20,
+    32
+   ],
+   "direccion": {
+    "alarmas": 63,
+    "barrido": {
+     "mediana": 23.1,
+     "p90": 126.0,
+     "hasta_15_grados": 32
+    },
+    "enfoque 1": {
+     "mediana": 14.8,
+     "p90": 150.6,
+     "hasta_15_grados": 52
+    },
+    "enfoque 2": {
+     "mediana": 12.3,
+     "p90": 159.8,
+     "hasta_15_grados": 52
+    }
+   }
+  },
+  "5\" intermitente": {
+   "fija, 9 s": {
+    "deteccion": 12,
+    "intervalo_95": [
+     7,
+     20
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 16,
+    "intervalo_95": [
+     11,
+     26
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 2,
+    "intervalo_95": [
+     0,
+     10
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 13,
+    "intervalo_95": [
+     7,
+     24
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    -14,
+    -3,
+    9
+   ],
+   "direccion": {
+    "alarmas": 15,
+    "barrido": {
+     "mediana": 31.9,
+     "p90": 163.8,
+     "hasta_15_grados": 20
+    },
+    "enfoque 1": {
+     "mediana": 32.3,
+     "p90": 151.7,
+     "hasta_15_grados": 20
+    },
+    "enfoque 2": {
+     "mediana": 48.3,
+     "p90": 161.8,
+     "hasta_15_grados": 40
+    }
+   }
+  },
+  "10\" intermitente": {
+   "fija, 9 s": {
+    "deteccion": 99,
+    "intervalo_95": [
+     97,
+     100
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     98,
+     100
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 100,
+    "intervalo_95": [
+     100,
+     100
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    0,
+    0,
+    0
+   ],
+   "direccion": {
+    "alarmas": 100,
+    "barrido": {
+     "mediana": 13.0,
+     "p90": 57.8,
+     "hasta_15_grados": 52
+    },
+    "enfoque 1": {
+     "mediana": 8.3,
+     "p90": 35.5,
+     "hasta_15_grados": 69
+    },
+    "enfoque 2": {
+     "mediana": 5.7,
+     "p90": 26.7,
+     "hasta_15_grados": 81
+    }
+   }
+  }
+ },
+ "mismo_canal": {
+  "escenas": {
+   "sin_helice": 200,
+   "por_caso": 60
+  },
+  "5\" constante": {
+   "fija, 9 s": {
+    "deteccion": 6,
+    "intervalo_95": [
+     1,
+     12
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 8,
+    "intervalo_95": [
+     2,
+     18
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 5,
+    "intervalo_95": [
+     1,
+     16
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 10,
+    "intervalo_95": [
+     3,
+     18
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    -10,
+    1,
+    12
+   ]
+  },
+  "5\" intermitente": {
+   "fija, 9 s": {
+    "deteccion": 8,
+    "intervalo_95": [
+     2,
+     18
+    ]
+   },
+   "fija, 27 s": {
+    "deteccion": 8,
+    "intervalo_95": [
+     2,
+     16
+    ]
+   },
+   "barrido, 9 s": {
+    "deteccion": 2,
+    "intervalo_95": [
+     0,
+     8
+    ]
+   },
+   "barrido, 27 s": {
+    "deteccion": 8,
+    "intervalo_95": [
+     2,
+     18
+    ]
+   },
+   "barrido menos fija, 27 s": [
+    -9,
+    0,
+    11
+   ]
+  }
+ }
+}

@@ -18,7 +18,7 @@ El firmware, `dr_ant/` y `dashboard/` son de la versión anterior (ESP32-S3 a 2.
 
 | Hito | Fecha | Estado |
 |---|---|---|
-| Propuesta de 4 páginas y carta del mentor | **2026-12-31 (GMT-10)** | Propuesta final en `proposal/out/DR-ANT_proposal.pdf`. Falta el número IEEE del mentor y enviarla |
+| Propuesta de 4 páginas y carta del mentor | **2026-12-31 (GMT-10)** | Propuesta final en `proposal/out/DR-ANT_proposal.pdf`. El número IEEE del mentor va solo en la copia que se envía. Falta enviarla |
 | Semifinalistas | 2027-01-22 | |
 | Primera prueba con una hélice real | 2027-02-07 | |
 | Entrega final | 2027-05-24 | |
@@ -28,12 +28,15 @@ El firmware, `dr_ant/` y `dashboard/` son de la versión anterior (ESP32-S3 a 2.
 
 | Ruta | Contenido |
 |---|---|
-| `continuidad/` | **Para retomar el trabajo (empezar aquí).** `guia-rapida.md` (reglas y datos clave), `contexto.md` (contexto completo y estado), `plan-de-trabajo.md` (plan detallado por tarea), `prompts.md` (prompts para un asistente de IA; P00 siempre primero) |
+| `continuidad/` | **Para retomar el trabajo (empezar aquí).** `guia-rapida.md` (reglas y datos clave), `contexto.md` y `plan-de-trabajo.md` (historia de la versión de 2.4 GHz), `prompts.md` (prompts para un asistente de IA; P00 siempre primero) |
 | `proposal/` | **Propuesta final**: LaTeX, PDF en `out/`, comprobador `check.py` y lista de envío en `README.md` |
 | `spec/design.md` | **Diseño vigente, v1.0** |
 | `sim/final_5g5/` | **Simulaciones de la versión final** y sus resultados |
 | `hardware/antenna_3d/` | Modelo 3D de la antena (STEP, STL) |
-| `archivo/` | Propuesta y diseño anteriores a 2.4 GHz. No vigentes |
+| `hardware/pcb/` | **Placa en KiCad**, rev. A: esquema y trazado. No fabricada |
+| `hardware/montaje_3d/` | Modelo 3D del montaje completo |
+| `sim/matlab/` | Script de MATLAB para contrastar la antena |
+| `archivo/` | Versiones anteriores: 2.4 GHz y la de 5.5 GHz previa a la auditoría. No vigentes |
 | `docs/fundamentos.md` | Lo que hay que saber: ESPAR, tierra finita, conmutadores, CSI, micro-Doppler, ESP32 |
 | `docs/evaluacion.md` | Evaluación de la idea original contra los criterios |
 | `docs/carta-mentor-plantilla.md` | Plantilla de la carta del mentor |
@@ -48,11 +51,14 @@ El firmware, `dr_ant/` y `dashboard/` son de la versión anterior (ESP32-S3 a 2.
 ## Reproducir
 
 ```powershell
-uv venv .venv
-uv pip install --python .venv\Scripts\python.exe numpy scipy matplotlib PyNEC python-docx pypdf beautifulsoup4 pymupdf
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+.venv\Scripts\python.exe -m pytest -q             # pruebas
 .venv\Scripts\python.exe sim\espar_design.py     # NEC-2: diseño y libro de códigos (~2 min)
 .venv\Scripts\python.exe sim\isac_scene.py       # escena: Pareto y rotor
 ```
+
+`tests/test_final_5g5.py` cubre el diseño vigente; las otras 68 pruebas son del código de 2.4 GHz.
 
 La versión final se repite siguiendo `sim/final_5g5/README.md`, y la propuesta con `proposal/README.md`.
 

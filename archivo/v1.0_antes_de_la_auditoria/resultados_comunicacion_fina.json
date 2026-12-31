@@ -1,0 +1,43 @@
+{
+ "antena fija": {
+  "mediana": -0.7,
+  "peor_decimo": -7.2,
+  "tras_cambio_mediana": -0.5,
+  "tras_cambio_peor_decimo": -6.9
+ },
+ "solo haz": {
+  "mediana": 5.8,
+  "peor_decimo": -0.5,
+  "tras_cambio_mediana": 5.9,
+  "tras_cambio_peor_decimo": -0.4
+ },
+ "metodo anterior (325 estados)": {
+  "mediana": 20.1,
+  "peor_decimo": 7.0,
+  "tras_cambio_mediana": 18.9,
+  "tras_cambio_peor_decimo": 6.6
+ },
+ "siete senales, tabla 5%": {
+  "mediana": 32.6,
+  "peor_decimo": 21.4,
+  "tras_cambio_mediana": 28.0,
+  "tras_cambio_peor_decimo": 19.4
+ },
+ "siete senales, tabla 10%": {
+  "mediana": 31.6,
+  "peor_decimo": 21.4,
+  "tras_cambio_mediana": 27.9,
+  "tras_cambio_peor_decimo": 19.6
+ },
+ "siete senales, tabla 20%": {
+  "mediana": 29.4,
+  "peor_decimo": 20.6,
+  "tras_cambio_mediana": 27.0,
+  "tras_cambio_peor_decimo": 18.9
+ },
+ "costo": {
+  "perdida_de_A_mediana_dB": 3.5,
+  "perdida_de_A_p90_dB": 4.6,
+  "S11_mediana_dB": -3.0
+ }
+}

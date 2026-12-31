@@ -1,70 +1,74 @@
 {
  "nominal": {
-  "estados": 325.0,
-  "ganancia_min": 4.3,
-  "ganancia_max": 5.1,
-  "contraste_60": 16.3,
-  "contraste_90": 20.3,
-  "contraste_120": 23.5,
-  "contraste_180": 25.7
+  "estados": 296.0,
+  "ganancia_min": 2.5,
+  "ganancia_max": 3.9,
+  "contraste_60": 6.1,
+  "contraste_90": 10.2,
+  "contraste_120": 12.2,
+  "contraste_180": 19.1
  },
- "comunicacion": {
-  "antena fija": {
-   "mediana": 0.1,
-   "peor_decimo": -6.3
-  },
-  "solo haz": {
-   "mediana": 6.9,
-   "peor_decimo": 1.2
-  },
-  "haz y nulo": {
-   "mediana": 21.9,
-   "peor_decimo": 8.7
-  }
+ "interruptor de 1.15 ohm": {
+  "estados": 488.0,
+  "ganancia_min": 4.3,
+  "ganancia_max": 5.3,
+  "contraste_60": 7.6,
+  "contraste_90": 12.5,
+  "contraste_120": 17.5,
+  "contraste_180": 26.9
+ },
+ "interruptor de 5 ohm": {
+  "estados": 440.0,
+  "ganancia_min": 3.7,
+  "ganancia_max": 4.9,
+  "contraste_60": 7.2,
+  "contraste_90": 11.8,
+  "contraste_120": 15.9,
+  "contraste_180": 26.4
  },
  "via -0.3 nH": {
-  "estados": 197.0,
-  "ganancia_min": 4.4,
-  "ganancia_max": 5.1,
-  "contraste_60": 12.6,
-  "contraste_90": 14.4,
-  "contraste_120": 17.6,
-  "contraste_180": 19.8
+  "estados": 183.0,
+  "ganancia_min": 2.5,
+  "ganancia_max": 3.7,
+  "contraste_60": 6.0,
+  "contraste_90": 9.3,
+  "contraste_120": 11.4,
+  "contraste_180": 16.0
  },
  "via +0.2 nH": {
-  "estados": 477.0,
-  "ganancia_min": 4.3,
-  "ganancia_max": 5.1,
-  "contraste_60": 18.3,
-  "contraste_90": 22.0,
-  "contraste_120": 24.1,
-  "contraste_180": 26.7
+  "estados": 470.0,
+  "ganancia_min": 2.6,
+  "ganancia_max": 3.9,
+  "contraste_60": 7.1,
+  "contraste_90": 9.9,
+  "contraste_120": 13.0,
+  "contraste_180": 20.3
  },
  "via +0.4 nH": {
-  "estados": 679.0,
-  "ganancia_min": 4.5,
-  "ganancia_max": 5.2,
-  "contraste_60": 16.4,
-  "contraste_90": 18.8,
-  "contraste_120": 20.2,
-  "contraste_180": 22.4
+  "estados": 641.0,
+  "ganancia_min": 2.9,
+  "ganancia_max": 4.2,
+  "contraste_60": 7.3,
+  "contraste_90": 11.0,
+  "contraste_120": 13.7,
+  "contraste_180": 21.1
  },
  "via +0.8 nH": {
-  "estados": 1344.0,
-  "ganancia_min": 4.5,
-  "ganancia_max": 5.4,
-  "contraste_60": 18.2,
-  "contraste_90": 20.5,
-  "contraste_120": 23.5,
-  "contraste_180": 24.2
+  "estados": 1334.0,
+  "ganancia_min": 3.3,
+  "ganancia_max": 4.2,
+  "contraste_60": 8.6,
+  "contraste_90": 11.8,
+  "contraste_120": 14.4,
+  "contraste_180": 20.1
  },
  "L y C 10% rms, peor de 20": {
-  "estados": 227.0,
-  "ganancia_min": 4.2,
-  "ganancia_max": 4.8,
-  "contraste_60": 14.7,
-  "contraste_90": 18.8,
-  "contraste_120": 21.9,
-  "contraste_180": 24.0
+  "estados": 267.0,
+  "ganancia_min": 2.0,
+  "ganancia_max": 3.8,
+  "contraste_60": 5.8,
+  "contraste_90": 9.7,
+  "contraste_120": 11.7,
+  "contraste_180": 18.4
  }
 }
