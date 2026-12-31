@@ -1,14 +1,11 @@
-"""Modelo 3D del montaje completo de la demostracion (mm). Genera STEP, vista PNG y rotulos.json (puntos para las etiquetas).
+"""Modelo 3D del montaje completo de la demostracion (mm). Genera el STEP; el render sale de render_montaje.py.
 La antena usa sus medidas reales. Lo demas son cajas con medidas tipicas: muestra que va y donde, no es plano de fabricacion.
 Origen: base del mastil, sobre la mesa. Visto desde la antena: A a 163 grados y 1.45 m, B a 213 y 0.68 m (50 grados entre los dos), helice a 189 y 2.05 m.
-Requiere cadquery y pyvista. Uso: python montaje_3d.py"""
-import json
+Requiere cadquery. Uso: python montaje_3d.py"""
 import math
 from pathlib import Path
 
 import cadquery as cq
-import numpy as np
-import pyvista as pv
 
 O = Path(__file__).resolve().parent
 P = {}
@@ -117,33 +114,7 @@ cable('cables', [(385, -290, 10), (480, -220, 6), (560, -60, 8)])
 cable('cables', [(237, 210, 8), (400, 160, 6), (480, 40, 10)])
 cable('cables', [(-1660, 200, 8), (-1590, 230, 6), (A[0] - 60, A[1] - 40, 20)], 4, '#C8501E')
 
-M = {}
-for n, (s, c) in P.items():
-    v, t = (s.val() if len(s.vals()) == 1 else cq.Compound.makeCompound(s.vals())).tessellate(.6, .15)
-    M[n] = (pv.PolyData(np.array([q.toTuple() for q in v]), np.hstack([[3, *q] for q in t])), c)
 As = cq.Assembly(name='DR-ANT_montaje')
 for n, (s, c) in P.items():
     As.add(s, name=n, color=cq.Color(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))))
 As.export(str(O / 'DR-ANT_montaje.step'))
-
-p = pv.Plotter(off_screen=True, window_size=(3400, 960), lighting='three lights')
-p.set_background('white')
-for n, (m, c) in M.items():
-    p.add_mesh(m, color=c, smooth_shading=True, split_sharp_edges=True, specular=.15, ambient=.32, diffuse=.72)
-    if n not in ('cables', 'varillas'):
-        p.add_mesh(m.extract_feature_edges(40), color='#3A3F44', line_width=1.8 if n != 'jaula' else 1)
-foco = (-735, 0, 110)
-p.camera_position = [(foco[0] + 250, foco[1] - 5200, foco[2] + 2700), foco, (0, 0, 1)]
-p.camera.parallel_projection = True
-p.camera.parallel_scale = 458
-p.enable_anti_aliasing('ssaa')
-p.show(auto_close=False)
-p.screenshot(str(O / 'vista_montaje.png'))
-Q = dict(A=(*A, 270), A0=(*A, 60), B=(*B, 270), B0=(*B, 60), helice=(D[0], D[1], zd - 20), jaula=(D[0] + R, D[1], zd), antena=(0, 0, H + 5), mastil=(0, 0, 150), pantalla=(B[0] - 150, B[1] + 110, 300), sdr=(330, -60, 40), divisor=(150, -60, 20),
-         wifi=(330, -325, 10), esp=(200, 210, 16), mic=(330, 260, 215), ref=(-230, 250, 285), portatil=(640, 200, 235), camara=(-1635, D[1] + 20, 330), portatil2=(-1830, 330, 235), motor=(D[0], D[1] - R, zd), celular=(-1230, -250, 9), ventilador=(-900, 250, 435))
-r = p.renderer
-o = {}
-for k, q in Q.items():
-    r.SetWorldPoint(*q, 1); r.WorldToDisplay(); d = r.GetDisplayPoint(); o[k] = (round(d[0]), round(960 - d[1]))
-json.dump(o, open(O / 'rotulos.json', 'w'), indent=1)
-print(o)
