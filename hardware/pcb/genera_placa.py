@@ -346,7 +346,7 @@ def main():
         z.SetLayer(l); z.SetNet(net('GND')); poli(z, 26.7)
         z.SetLocalClearance(mm(.2)); z.SetMinThickness(mm(.2)); z.SetThermalReliefGap(mm(.2)); z.SetThermalReliefSpokeWidth(mm(.3)); z.SetIslandRemovalMode(P.ISLAND_REMOVAL_MODE_ALWAYS)
         b.Add(z)
-    for x, y in [(0, 0)] + [loc(k, 0, -DS) for k in range(6)]:           # holgura de 1.5 mm de radio, como en el modelo
+    for x, y in [(0, 0)] + [loc(k, 0, -DS) for k in range(6)]:           # holgura de 1.5 mm de radio; openEMS usa tierra continua, falta igualarlos
         z = P.ZONE(b)
         z.SetIsRuleArea(True); z.SetDoNotAllowZoneFills(True); z.SetDoNotAllowTracks(False); z.SetDoNotAllowVias(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
         z.SetLayer(P.F_Cu); poli(z, 1.5, x, y, 60); b.Add(z)

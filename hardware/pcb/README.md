@@ -12,7 +12,7 @@
 
 ## Diseño
 
-- Disco de 53.9 mm, dos capas, 0.8 mm. Arriba, tierra continua con holgura de 1.5 mm de radio en cada varilla. Abajo, componentes. Borde sin máscara para soldar el faldón.
+- Disco de 53.9 mm, dos capas, 0.8 mm. Arriba, tierra casi continua (con tramos cortos de pista) y holgura de 1.5 mm de radio en cada varilla. Abajo, componentes. Borde sin máscara para soldar el faldón.
 - Seis BGSA143GL10, cada uno con su pin común a 1 mm de la varilla. RF1 = corto, RF2 = 2.2 nH, RF3 = 1.0 pF, RF4 sin uso; con control 100 quedan los cuatro apagados.
 - **Tensiones.** El interruptor admite como máximo 2.85 V en sus pines de control y siempre menos que su alimentación. Por eso va a 3.3 V y los registros a 2.5 V (AP2127K-2.5).
 - Tres registros 74LVC595A en cadena: tres señales del ESP32-S3 (`SCK`, `DAT`, `LAT`) mueven los seis interruptores.
@@ -26,6 +26,26 @@
 3. Confirmar en las hojas de datos del registro y del regulador la tolerancia a 3.3 V en las entradas y el orden de pines: esas dos no se revisaron en esta auditoría. La del interruptor sí (rev. 2.2).
 4. Comparar la huella del SMA con el conector que se compre.
 5. Pedir precio: pista y separación mínimas de 0.15 y 0.127 mm, vía de 0.5/0.25 mm.
+
+## Pendiente para la rev. B
+
+Resultado de una revisión con cinco lectores (30 dic 2026). No fijar L y C hasta la onda completa: el resultado depende mucho de inductancias y capacitancias que nadie ha medido.
+
+**Comprobado en el archivo**
+
+- C20 y C21 están intercambiados: C20 (entrada del regulador) quedó junto a la salida y C21 (salida), junto a la entrada.
+- Base de cada varilla: la tierra empieza a 1.50 mm del eje arriba y a 0.90 mm abajo. En openEMS la tierra es continua: hay que igualar el modelo y la placa.
+- Borde: el cobre termina a 0.5 mm del filo; falta cobre para soldar bien el faldón.
+- Agujero de 1.0 mm para varilla de 0.9 mm: puede inclinarse unos 7°. Hace falta una guía o un agujero más justo.
+- La tierra de abajo queda en 26 trozos, unidos solo por vías.
+
+**Sugerido, sin comprobar**
+
+- J2 horizontal apunta al faldón: usar la versión vertical y rotularla en su cara.
+- Definir cómo se une la varilla central al pin del SMA.
+- Confirmar la referencia de la bobina: `LQW15AN2N2` no apareció en la lista de Murata consultada.
+- Resistencias de 1 kΩ en las líneas de control y 100 Ω en cada alimentación de interruptor; filtro en J2; agujeros de fijación, puntos de prueba y cupón de calibración.
+- Alejar las vías de las patas U10.2 y C21.2.
 
 ## Repetir
 
